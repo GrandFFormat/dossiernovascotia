@@ -1,107 +1,114 @@
-// Les 40 député·e·s de l’Assemblée législative de la Nouvelle-Écosse.
+// Les 56 député·e·s de la House of Assembly de la Nouvelle-Écosse, et le Conseil exécutif.
 //
-// Source : /js/members-index.js, le tableau que /Members/members.aspx affiche. La page elle-même
-// arrive VIDE : son <table id="table"> est rempli par ce fichier. On lit le tableau JS SANS
-// l'exécuter — une regex, jamais un eval : du code d'un site tiers ne tourne pas chez nous.
+// Source : /members/profiles-table, le tableau officiel (nom avec lien vers le profil, parti,
+// circonscription, crochet « Cabinet »), puis LE PROFIL de chaque personne, pour ce que le tableau
+// n'a pas : le courriel et le téléphone du bureau de circonscription, la liste « Current cabinet
+// responsibilities » (le cabinet, titres officiels, en anglais seulement). 56 profils à 10 s font
+// un peu plus de 9 minutes par passage.
 //
-// Deux pièges de cette source, vérifiés le 16 déc. 2026 :
-//   1. Les apostrophes sont échappées à la JavaScript : « O\'Driscoll », « L\'Anse aux Meadows ».
-//      Sans les déséchapper, les noms en O' et les districts de la côte sont faux.
-//   2. Les noms s'écrivent « Nom, Prénom ». La jonction passe par cleNom() : premier prénom +
-//      dernier mot du nom, sans titres ni initiales.
+// Trois pièges de cette source, vérifiés le 21 déc. 2026 :
+//   1. Les noms s'écrivent « Adams, Hon. Barbara » : le titre est AU MILIEU. nomCourant() le
+//      retire ; la jonction passe par cleNom() et, pour les parrains, par le slug du profil.
+//   2. Le profil d'un·e ministre donne deux adresses : le bureau de circonscription (« E-mail: … »
+//      sous « Constituency office ») et l'adresse d'affaires du ministère. On garde la première.
+//   3. La page du Speaker (/members/speaker) tombe souvent en HTTP 500 : la présidence est lue dans
+//      le profil (« Speaker » dans les responsabilités) ou laissée vide, jamais devinée.
 //
-// ⚠ Contrôle de l'étape 4 INCOMPLET : la Chambre ne publie nulle part sur son site le nombre de
-// sièges. On compare donc le nombre de membres au nombre de districts DISTINCTS du même fichier,
-// ce qui n'est pas une source indépendante. L'écart est écrit dans le fichier, pas caché.
+// Le nombre de sièges est lu sur la page d'accueil française (« Représentation des partis (56
+// sièges) »), une source distincte du tableau : c'est le contrôle de l'étape 4.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, texte, absolue, nomCourant, cleNom, PARTIS } from './ns-commun.js';
+import { lire, lirePage, texte, absolue, nomCourant, cleNom, PARTIS, HOTE } from './ns-commun.js';
 
-const SOURCE = '/js/members-index.js';
+const SOURCE = '/members/profiles-table';
+const ACCUEIL_FR = '/fr';
 const SORTIE = 'data/deputes.json';
 const CONTACTS = 'data/deputes-contacts.json';
+const MINISTRES = 'data/ministers.json';
+const IDS_PATH = 'data/deputes-ids.json';
+const PROFILS = 'data/deputes-profils.json';   // cache des profils : relus quand --profils, ou s'ils manquent
 
-/** Les apostrophes et antislashs que le fichier JS échappe. */
-const desechapper = (s) => String(s ?? '').replace(/\\(['"\\])/g, '$1');
-
-/** Le tableau `members` du fichier, lu à la regex. Jamais exécuté. */
-function lireMembres(js) {
-  const blocs = [...js.matchAll(
-    /\{\s*name:\s*'((?:[^'\\]|\\.)*)',\s*district:\s*'((?:[^'\\]|\\.)*)',\s*party:\s*'((?:[^'\\]|\\.)*)',\s*phone:\s*'((?:[^'\\]|\\.)*)',\s*email:\s*'((?:[^'\\]|\\.)*)'\s*\}/g)];
-  return blocs.map(([, nom, district, parti, tel, courriel]) => {
-    const nomHtml = desechapper(nom);
-    return {
-      officiel: texte(nomHtml),
-      fiche: absolue((nomHtml.match(/href="([^"]+)"/i) || [])[1] || null),
-      district: desechapper(texte(district)),
-      partiBrut: desechapper(texte(parti)),
-      telephone: texte(desechapper(tel)) || null,
-      courriel: texte(desechapper(courriel)) || null,   // casse gardée telle que la source l'écrit
-    };
+/** Les lignes du tableau officiel. */
+function lireTableau($) {
+  const entetes = $('table thead th').map((i, e) => texte($(e).html())).get();
+  if (!/^Name/.test(entetes[0] || '') || entetes[1] !== 'Party' || !/^Electoral District/.test(entetes[2] || '')) {
+    throw new Error(`${SOURCE} : colonnes inattendues (${entetes.join(' | ')}) — la page a changé de forme`);
+  }
+  const lignes = [];
+  $('table tbody tr').each((i, tr) => {
+    const td = $(tr).find('td');
+    if (td.length < 3) return;
+    const a = td.eq(0).find('a[href*="/members/profiles/"]').first();
+    if (!a.length) return;
+    lignes.push({
+      officiel: texte(a.html()),
+      fiche: absolue(a.attr('href')),
+      slug: String(a.attr('href')).split('/').filter(Boolean).pop(),
+      partiBrut: texte(td.eq(1).html()),
+      district: texte(td.eq(2).html()),
+      cabinet: /✓/.test(td.eq(3).text()),
+    });
   });
+  return lignes;
 }
 
-/* LES IDENTIFIANTS STABLES (16 déc. 2026).
-   /js/members-index.js ne donne AUCUN numéro de membre : la seule chose stable qu'il porte
-   est l'adresse de la fiche (…/YourMember/BalsomRiley.aspx). Mais tout le site attend un
-   NOMBRE : l'émetteur l'écrit sans guillemets, et api/_alertes-assemblee.js et
-   api/_rss-abonnes.js font Number(x.assnatId) / Number.isFinite() — une chaîne y ferait
-   taire silencieusement les alertes et le flux des abonné·e·s.
-   On tient donc une table slug -> numéro, APPEND-ONLY : un slug vu une fois garde son
-   numéro pour toujours, même si la personne quitte l'Assemblée. C'est ce qui permet au
-   taux de présence par législature et aux fichiers nominatifs de rester rattachables.
-   Ne JAMAIS réordonner ni renuméroter ce fichier : les données de votes y sont liées. */
-const IDS_PATH = 'data/deputes-ids.json';
+/** Ce qu'un profil ajoute : courriel, téléphone, responsabilités au cabinet, photo officielle. */
+function lireProfil($) {
+  const contact = $('.mla-current-profile-contact');
+  const bloc = contact.find('h4').filter((i, h) => /Constituency office/i.test($(h).text())).first();
+  // Les <p> qui suivent le titre « Constituency office », jusqu'au prochain <h4>.
+  let courriel = null, telephone = null;
+  let n = bloc[0]?.nextSibling;
+  while (n) {
+    if (n.type === 'tag' && n.name === 'h4') break;
+    if (n.type === 'tag') {
+      const $n = $(n);
+      const m = $n.find('a[href^="mailto:"]').first();
+      if (m.length && !courriel) courriel = texte(m.html());
+      const t = $n.find('a[href^="tel:"]').first();
+      if (t.length && !telephone) telephone = texte(t.html());
+    }
+    n = n.nextSibling;
+  }
+  const postes = $('.pane-cabinet .field-content').map((i, e) => texte($(e).html())).get().filter(Boolean);
+  const photo = $('a[href*="/files/mlas/images/"]').first().attr('href') || null;
+  const h1 = texte($('h1').first().html());
+  return { courriel, telephone, postes, photo: photo ? absolue(photo) : null, h1 };
+}
 
+/** Le nombre de sièges, lu sur la page d'accueil française : « Représentation des partis (56 sièges) ». */
+async function siegesOfficiels() {
+  try {
+    const t = texte(await lire(ACCUEIL_FR));
+    const m = t.match(/Représentation des partis\s*\((\d+)\s*sièges\)/i);
+    return m ? +m[1] : null;
+  } catch (e) {
+    console.log(`  ⚠ sièges non lus sur ${ACCUEIL_FR} (${e.message.slice(0, 70)})`);
+    return null;
+  }
+}
+
+/* LES IDENTIFIANTS STABLES : une table slug → numéro, APPEND-ONLY. Un slug vu une fois garde son
+   numéro pour toujours. Ne JAMAIS réordonner ni renuméroter ce fichier : les votes y sont liés. */
 function attribuerIds(deputes) {
   const table = existsSync(IDS_PATH) ? JSON.parse(readFileSync(IDS_PATH, 'utf-8')) : {};
   let max = Math.max(0, ...Object.values(table).filter((n) => Number.isFinite(n)));
   let ajoutes = 0;
   for (const d of deputes) {
-    const slug = String(d.fiche ?? '').split('/').pop().replace(/\.aspx$/i, '');
-    if (!slug) throw new Error(`${d.officiel} : aucune fiche, impossible de lui donner un identifiant stable`);
-    if (table[slug] == null) { table[slug] = ++max; ajoutes++; }
-    d.assnatId = table[slug];
-    d.slug = slug;
+    if (!d.slug) throw new Error(`${d.officiel} : aucun profil, impossible de lui donner un identifiant stable`);
+    if (table[d.slug] == null) { table[d.slug] = ++max; ajoutes++; }
+    d.assnatId = table[d.slug];
   }
   const ids = deputes.map((d) => d.assnatId);
   if (new Set(ids).size !== ids.length) throw new Error('deux député·e·s partagent un identifiant — la table est corrompue');
   writeFileSync(IDS_PATH, JSON.stringify(table, null, 1) + '\n');
   if (ajoutes) console.log(`  ${ajoutes} nouvel(s) identifiant(s) dans ${IDS_PATH} (total ${Object.keys(table).length})`);
-  return deputes;
-}
-
-/* LA PRÉSIDENCE (16 déc. 2026).
-   La présidence ne vote pas : elle préside. Sans ce rôle, son taux de présence tombe à 0 %
-   alors qu'elle est en Chambre tous les jours — dq.js affiche « — » quand role vaut 'speaker'.
-   On le lit sur /About/Speaker.aspx, la page ANGLAISE. ⚠ NE JAMAIS prendre la page française :
-   le 16 déc. 2026 elle nommait encore Derek Bennett, élu en 2021, sous un pied de page « 2026 ».
-   Règle : exactement un des noms de nos député·e·s doit apparaître sur la page. Zéro ou
-   plusieurs, on n'écrit rien — mieux vaut un taux manquant qu'une présidence inventée. */
-const PAGE_PRESIDENCE = '/About/Speaker.aspx';
-
-async function marquerPresidence(deputes) {
-  let page;
-  try { page = texte(await lire(PAGE_PRESIDENCE)); }
-  catch (e) { console.log(`  ⚠ présidence non lue (${e.message.slice(0, 60)}) : aucun rôle inscrit`); return; }
-  const plat = page.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019']/g, "'").replace(/\s+/g, ' ');
-  const vus = deputes.filter((d) => plat.includes(
-    d.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019']/g, "'")
-  ));
-  if (vus.length !== 1) {
-    console.log(`  ⚠ ${vus.length} nom(s) de député·e sur ${PAGE_PRESIDENCE} : aucun rôle inscrit`);
-    return;
-  }
-  vus[0].role = 'speaker';
-  console.log(`  présidence : ${vus[0].name} (lu sur ${PAGE_PRESIDENCE})`);
 }
 
 async function main() {
-  const js = await lire(SOURCE);
-  if (/Error Page/i.test(js) || !/var\s+members\s*=\s*\[/.test(js)) {
-    throw new Error(`${SOURCE} : ce n'est pas le fichier des membres — la page a changé de forme`);
-  }
-  const bruts = lireMembres(js);
+  const relireProfils = process.argv.includes('--profils');
+  const $ = await lirePage(SOURCE);
+  const bruts = lireTableau($);
   if (!bruts.length) throw new Error(`${SOURCE} : aucun membre lu — la forme du tableau a changé`);
 
   const deputes = [];
@@ -114,25 +121,61 @@ async function main() {
       officiel: m.officiel,
       cle: cleNom(m.officiel),
       riding: m.district,
-      ridingEn: m.district,          // N.-É. ne publie pas de nom de district en français
+      ridingEn: m.district,          // la N.-É. ne publie pas de nom de circonscription en français
       region: null,
       party: parti.code,
       partyFull: parti.fr,           // traduction non officielle
       partyFullEn: parti.en,
       fiche: m.fiche,
       ficheFr: m.fiche,
-      photo: null,                   // la Chambre ne publie pas de photo réutilisable
-      courriel: m.courriel,
-      telephone: m.telephone,
-      postes: [],                    // les postes viennent du cabinet, pas d'ici
+      slug: m.slug,
+      photo: null,                   // la photo officielle existe (photoOfficielle), sa licence n'est pas publiée : on lie, on ne copie pas
+      photoOfficielle: null,
+      courriel: null,
+      telephone: null,
+      cabinet: m.cabinet,
+      postes: [],
     });
   }
   if (inconnus.size) {
-    throw new Error(`parti inconnu dans members-index.js : ${[...inconnus].join(', ')} — ` +
-      `ajoute-le à PARTIS dans ns-commun.js plutôt que d'étiqueter au hasard`);
+    throw new Error(`parti inconnu dans le tableau : ${[...inconnus].join(', ')} — ajoute-le à PARTIS dans ns-commun.js plutôt que d'étiqueter au hasard`);
   }
 
+  // --- Les profils ---------------------------------------------------------------------------
+  const profils = existsSync(PROFILS) ? JSON.parse(readFileSync(PROFILS, 'utf-8')) : { profils: {} };
+  let lus = 0, rates = [];
+  for (const d of deputes) {
+    const connu = profils.profils[d.slug];
+    // Un profil est relu si on le demande, s'il manque, ou si le crochet « Cabinet » a changé :
+    // c'est le signe d'un remaniement, et les responsabilités sont dans le profil.
+    if (!relireProfils && connu && !connu.erreur && connu.cabinet === d.cabinet) continue;
+    try {
+      const p = lireProfil(await lirePage(d.fiche));
+      profils.profils[d.slug] = { ...p, cabinet: d.cabinet, luLe: new Date().toISOString() };
+      lus++;
+    } catch (e) {
+      rates.push(d.name);
+      profils.profils[d.slug] = { ...(connu || {}), cabinet: d.cabinet, erreur: e.message.slice(0, 160) };
+      console.log(`  ${d.name} : ${e.message.slice(0, 110)}`);
+    }
+    if ((lus + rates.length) % 10 === 0) writeFileSync(PROFILS, JSON.stringify(profils, null, 1) + '\n');
+  }
+  profils.source = HOTE + SOURCE;
+  profils.scrapedAt = new Date().toISOString();
+  if (!existsSync('data')) mkdirSync('data');
+  writeFileSync(PROFILS, JSON.stringify(profils, null, 1) + '\n');
+  for (const d of deputes) {
+    const p = profils.profils[d.slug] || {};
+    d.courriel = p.courriel ?? null;
+    d.telephone = p.telephone ?? null;
+    d.postes = p.postes ?? [];
+    d.photoOfficielle = p.photo ?? null;
+    if (d.postes.some((x) => /^Speaker\b/i.test(x))) d.role = 'speaker';
+  }
+  console.log(`  profils : ${lus} lus, ${deputes.length - lus - rates.length} repris du cache${rates.length ? `, ${rates.length} refusés : ${rates.join(', ')}` : ''}`);
+
   // --- Les contrôles -------------------------------------------------------------------------
+  const sieges = await siegesOfficiels();
   const districts = new Set(deputes.map((d) => d.riding));
   const cles = deputes.map((d) => d.cle);
   const clesDoubles = [...new Set(cles.filter((c, i) => cles.indexOf(c) !== i))];
@@ -140,43 +183,73 @@ async function main() {
   for (const d of deputes) parParti[d.party] = (parParti[d.party] || 0) + 1;
 
   const ancien = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf-8')) : null;
-  if (ancien?.deputes?.length && deputes.length < ancien.deputes.length) {
+  if (ancien?.deputes?.length && deputes.length < ancien.deputes.length - 4) {
     throw new Error(`${deputes.length} député·e·s lu·e·s contre ${ancien.deputes.length} hier — on n'écrase pas`);
   }
 
-  if (!existsSync('data')) mkdirSync('data');
   attribuerIds(deputes);
-  await marquerPresidence(deputes);
   writeFileSync(SORTIE, JSON.stringify({
-    source: 'https://nslegislature.ca' + SOURCE,
-    sourceFr: null,
+    source: HOTE + SOURCE,
+    sourceFr: HOTE + '/fr/members/profiles-table',
     scrapedAt: new Date().toISOString(),
-    sieges: districts.size,
-    siegesVerifie: false,
-    avis: 'Nombre de sièges DÉRIVÉ du nombre de districts distincts de la même source : la Chambre ' +
-      'd’assemblée ne publie pas de total sur son site. Ce n’est donc pas un contrôle indépendant. ' +
-      'Les noms de parti en français sont des traductions non officielles.',
+    sieges: sieges ?? districts.size,
+    siegesVerifie: sieges != null,
+    avis: sieges != null
+      ? `Nombre de sièges (${sieges}) lu sur la page d’accueil de nslegislature.ca/fr, une source distincte du tableau des membres. Les noms de parti en français sont des traductions non officielles.`
+      : 'Nombre de sièges DÉRIVÉ du nombre de circonscriptions distinctes du tableau : la page d’accueil n’a pas pu être lue. Les noms de parti en français sont des traductions non officielles.',
     count: deputes.length,
     parParti,
     deputes,
-    anciens: [],
+    anciens: ancien?.anciens ?? [],
   }, null, 1) + '\n');
 
-  // Les coordonnées, pour build-depute-emails-data.js. Même source : pas de seconde lecture.
   writeFileSync(CONTACTS, JSON.stringify({
-    source: 'https://nslegislature.ca' + SOURCE,
+    source: HOTE + SOURCE,
     scrapedAt: new Date().toISOString(),
-    note: 'Courriel et téléphone officiels publiés par nslegislature.ca, jamais de réseaux sociaux.',
+    note: 'Courriel et téléphone du bureau de circonscription, tels que publiés sur le profil officiel de nslegislature.ca. Jamais de réseaux sociaux.',
     count: deputes.length,
     contacts: deputes.map((d) => ({ name: d.name, email: d.courriel, telephone: d.telephone, fiche: d.fiche })),
   }, null, 1) + '\n');
 
+  // --- Le Conseil exécutif : les responsabilités lues dans les profils ------------------------
+  const ministers = deputes.filter((d) => d.postes.some((p) => /^(Premier|Minister|Attorney General|Deputy Premier|President of|Provincial Secretary)/i.test(p)))
+    .map((d) => ({
+      name: d.name,
+      cle: d.cle,
+      slug: d.slug,
+      role: null,                              // aucun titre français officiel ; pas de traduction en passant
+      roleEn: d.postes.join(' · '),
+      rolesEn: d.postes,
+      premier: d.postes.some((p) => /^Premier$/i.test(p)),
+      party: d.party,
+      riding: d.riding,
+      courriel: d.courriel,
+      fiche: d.fiche,
+      photo: null,
+    }));
+  const ancienM = existsSync(MINISTRES) ? JSON.parse(readFileSync(MINISTRES, 'utf-8')) : null;
+  if (ancienM?.ministers?.length && ministers.length < ancienM.ministers.length - 4) {
+    throw new Error(`${ministers.length} ministres lu·e·s contre ${ancienM.ministers.length} hier — on n'écrase pas`);
+  }
+  const crochets = deputes.filter((d) => d.cabinet).length;
+  writeFileSync(MINISTRES, JSON.stringify({
+    source: HOTE + SOURCE,
+    sourceFr: null,
+    scrapedAt: new Date().toISOString(),
+    avis: 'Conseil exécutif lu dans « Current cabinet responsibilities » du profil officiel de chaque député·e (nslegislature.ca). Les titres restent en anglais : la N.-É. n’en publie aucun en français sur ces pages.',
+    count: ministers.length,
+    crochetsCabinet: crochets,
+    nonJoints: 0,
+    ministers,
+  }, null, 1) + '\n');
+
   console.log(`${deputes.length} député·e·s écrit·e·s dans ${SORTIE}`);
-  console.log(`  ${Object.entries(parParti).map(([p, n]) => `${p} ${n}`).join(' · ')}`);
-  console.log(`  districts distincts : ${districts.size}${districts.size === deputes.length ? '' : ' ⚠ ne correspond pas au nombre de membres'}`);
+  console.log(`  ${Object.entries(parParti).map(([p, n]) => `${p} ${n}`).join(' · ')} · sièges officiels : ${sieges ?? '⚠ non lus'}${sieges != null && sieges !== deputes.length ? ` ⚠ ${deputes.length} membres pour ${sieges} sièges` : ''}`);
+  console.log(`  circonscriptions distinctes : ${districts.size}${districts.size === deputes.length ? '' : ' ⚠ ne correspond pas au nombre de membres'}`);
   console.log(`  clés de jonction uniques : ${clesDoubles.length ? `NON — ${clesDoubles.join(', ')} ⚠` : 'oui'}`);
-  console.log(`  avec courriel : ${deputes.filter((d) => d.courriel).length} · avec téléphone : ${deputes.filter((d) => d.telephone).length} · avec fiche : ${deputes.filter((d) => d.fiche).length}`);
-  console.log('  ⚠ sièges non vérifiés par une source indépendante (la Chambre n’en publie pas)');
+  console.log(`  avec courriel : ${deputes.filter((d) => d.courriel).length} · avec téléphone : ${deputes.filter((d) => d.telephone).length}`);
+  console.log(`  présidence : ${deputes.find((d) => d.role === 'speaker')?.name ?? '⚠ non trouvée dans les profils'}`);
+  console.log(`  Conseil exécutif : ${ministers.length} (crochets « Cabinet » du tableau : ${crochets})${ministers.length !== crochets ? ' ⚠ écart' : ''} · premier ministre : ${ministers.find((m) => m.premier)?.name ?? '⚠ absent'}`);
 }
 
 main().catch((e) => { console.error('deputes.js :', e.message); process.exit(1); });

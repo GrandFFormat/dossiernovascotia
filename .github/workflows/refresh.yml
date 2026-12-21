@@ -67,9 +67,6 @@ jobs:
         run: npm ci --omit=dev
 
       # Les procès-verbaux (motions) et les textes de projets de loi (résumés) sont des PDF.
-      - name: Installer pdftotext
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-
       - name: Rafraîchir toutes les données
         id: refresh
         env:
@@ -140,31 +137,6 @@ jobs:
       # alerté qu'une source est tombée. Le !cancelled() fait que l'étape parle aussi quand le commit
       # a été sauté ou la poussée refusée — dans ce cas, rien n'a été publié, et il ne faut pas
       # écrire le contraire : on lit l'issue de l'étape de poussée.
-      # UNE LOI VIENT D'ÊTRE PROCLAMÉE (19 déc. 2026). La veille écrit son constat dans
-      # data/veille-proclamations.json, mais un fichier dans le dépôt ne prévient personne. Une
-      # proclamation peut dormir des semaines sans qu'on la voie. On fait donc échouer le workflow
-      # exprès : c'est le seul canal que ce robot a pour joindre quelqu'un. Il envoie un
-      # courriel GitHub. La donnée du matin est déjà commitée et poussée à ce stade, alors rien
-      # n'est perdu : le rouge dit « viens voir », pas « c'est casse ».
-      # La carte reste à reprendre À LA MAIN : une loi peut être proclamée par morceaux, et
-      # data/nouvelles-lois.json est écrit par un humain.
-      - name: Alerter si une loi guettée a été proclamée
-        if: ${{ !cancelled() && hashFiles('data/veille-proclamations.json') != '' }}
-        run: |
-          node -e '
-            const v = require("./data/veille-proclamations.json");
-            if (v.aveugle) {
-              console.log("::warning::Veille des proclamations AVEUGLE : le canari du registre est introuvable, la page a change de forme. Derniere lecture sure : " + (v.derniereLectureSure ?? "jamais") + ".");
-              process.exit(0);
-            }
-            if (!v.proclamees.length) { console.log(v.guettees + " lois guettees, aucune proclamee."); process.exit(0); }
-            for (const p of v.proclamees) {
-              console.log("::error::PROCLAMEE : projet de loi " + p.num + ", en vigueur le " + (p.enVigueurLe ?? p.dateBrute ?? "?") + " (NLR " + (p.nlr ?? "?") + "). " + (p.titre ?? ""));
-            }
-            console.log("Reprendre data/nouvelles-lois.json a la main. Une loi peut etre proclamee PAR MORCEAUX : lire le decret avant de dire \u00ab en vigueur \u00bb.");
-            process.exit(1);
-          '
-
       - name: Alerter si des scrapers ont échoué
         if: ${{ !cancelled() && steps.refresh.outputs.failed != '' }}
         env:

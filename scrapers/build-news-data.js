@@ -87,7 +87,7 @@ function main() {
       date,
       text: `Motion ${m.num} (${typeFr}), ${st[0]}${sEn ? ` : « ${sEn} » (en anglais)` : ''}`,
       textEn: `Motion ${m.num} (${typeEn}), ${st[1]}${sEn ? `: ${sEn}` : ''}`,
-      link: m.sourceEn || 'https://nslegislature.ca/HouseBusiness/Hansard/',
+      link: m.sourceEn || 'https://nslegislature.ca/legislative-business/hansard-debates',
       guid: `motion-${m.type}-${m.num}-${m.statut}-${date}`,
       motion: { sourceFr: m.sourceEn || '', sourceEn: m.sourceEn || '', auteur: m.auteurEn || '', texte: m.texteEn || '' },
     });

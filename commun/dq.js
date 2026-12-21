@@ -318,13 +318,13 @@ const translations = {
     'lex.3.t':"Committee stage", 'lex.3.d':"The step where the bill is gone over clause by clause, most often in Committee of the Whole (the entire Assembly sitting as a committee), sometimes by a standing committee. Amendments can be proposed there.",
     'lex.4.t':"Third reading", 'lex.4.d':"The Assembly's final vote on the bill as a whole, once the committee stage is over.",
     'lex.5.t':"Royal Assent", 'lex.5.d':"The very last step: the Lieutenant-Governor gives official assent and the bill formally becomes a law of Nova Scotia.",
-    'lex.16.t':"Assent in batches", 'lex.16.d':"Bills are introduced over several weeks, but royal assent almost always falls on a single day, the last of the sitting. On June 2, 2026, 18 bills got assent at once. On November 26, another 17 did. A bill introduced on March 3 waited 91 days, one introduced the day before the last sitting waited 1. The second was not simpler: both caught the same train. The exception is an urgent bill, such as interim supply for departments, which gets assent on its own because the province has bills to pay on April 1.",
+    'lex.16.t':"Assent in batches", 'lex.16.d':"Bills are introduced over several weeks, but royal assent almost always falls on a single day, the last of the sitting. A bill introduced at the start of the session waits for weeks, one introduced the day before the last sitting waits a day: the second is not simpler, both caught the same train. The exception is an urgent bill, such as interim supply for departments, which gets assent on its own because the province has bills to pay on April 1.",
     'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MLAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
     'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MLAs.",
     'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. The law only requires that it be entered in the province's lobbyists' registry, which says who is lobbying, for whom and on what subject, never what was said.",
-    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA's name and choice (for or against) are written down — as opposed to a voice vote, where only the result is noted. In Nova Scotia, the Journals name both sides (« Aye » and « Nay ») and the Hansard reports the sitting. <b>But the Journals stop on May 22, 2025:</b> for the current General Assembly, only the Hansard is published. In Nova Scotia, many bills pass by voice vote, with no recorded division.",
-    'lex.8.t':"Journals", 'lex.8.d':"The official record of the House's daily business, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. On a recorded division they write « The House divided » and then each side's list of names — <b>with no numeric total</b>. <b>Note:</b> the published series stops on May 22, 2025 and does not cover the current General Assembly.",
-    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Journals, which only record the decisions. It is also the only record published for the current General Assembly.",
+    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA's name and choice (for or against) are written down — as opposed to a voice vote, where only the result is noted. In Nova Scotia, the Hansard prints each recorded vote as a two-column table, “Yeas” and “Nays”, then the Clerk announces the count (“For, 12. Against, 40.”). That is where this site reads the votes. Many bills pass by voice vote, with no recorded vote.",
+    'lex.8.t':"Journals", 'lex.8.d':"The official record of the House's daily business, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. This site does not use them: recorded votes are read in the Hansard.",
+    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Journals, which only record the decisions. In Nova Scotia, each sitting has its own page, with the video and the PDF.",
     'lex.10.t':"House leader", 'lex.10.d':"The MLA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.",
     'lex.11.t':"Whip", 'lex.11.d':"The MLA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
     'lex.12.t':"Associate Minister / Minister Responsible for", 'lex.12.d':"A minister who isn't the main head of a department, but who officially holds responsibility for a specific file within or alongside it.",
@@ -333,23 +333,21 @@ const translations = {
     'pers.sub':"The public roles we hadn't covered yet — real names, real current functions",
     'pers.g1':"Inside the Assembly",
     'pers.g2':"The Crown's representative",
-    'pers.g3':"Independent watchdogs — the statutory offices that report to the House of Assembly",
-    'pers.1.role':"Speaker of the House of Assembly", 'pers.1.desc':"Elected Speaker by colleagues on November 3, 2025. Presides over the Assembly's debates and keeps order. Independent MLA for Mount Pearl - Southlands, but the Speaker's role calls for neutrality.",
-    'pers.2.role':"Lieutenant Governor of Nova Scotia", 'pers.2.desc':"15th holder of the office, installed on November 14, 2023. She represents the King in Nova Scotia and gives the Royal Assent noted on each bill page of this site.",
+    'pers.g3':"Independent watchdogs — the offices that report to the House of Assembly",
+    'pers.1.role':"Speaker of the House of Assembly", 'pers.1.desc':"Elected Speaker by her colleagues, by secret ballot, on September 5, 2024, then re-elected on December 10, 2024 at the opening of the 65th General Assembly. Presides over the debates and keeps order. Progressive Conservative MLA for Chester-St. Margaret's, but the chair requires neutrality.",
+    'pers.2.role':"Lieutenant Governor of Nova Scotia", 'pers.2.desc':"34th holder of the office, installed on December 13, 2024. He represents the King in Nova Scotia and gives the Royal Assent noted on each bill page of this site.",
     'pers.2.badge':"Ceremonial + assent to laws",
-    'pers.3.role':"Office of the Auditor General", 'pers.3.desc':"Independently examines government spending and management. Appointed on April 22, 2021, for a ten-year term.",
-    'pers.4.role':"Office of the Citizens' Representative (ombudsman)", 'pers.4.desc':"Runs a province-wide ombudsman service: investigates matters of administration, not the political decisions of elected officials. Sworn in on May 1, 2019. Reappointed for a second term in June 2025.",
-    'pers.5.role':"Office of the Chief Electoral Officer — <b>acting</b>", 'pers.5.desc':"Heads Elections Nova Scotia: general elections, by-elections and the political finance rules. <b>Acting.</b> No Elections Nova Scotia page names a holder: this name comes from the official report on the 2025 general election, tabled on August 14, 2026.",
-    'pers.6.role':"Commissioner for Legislative Standards — <b>acting</b>", 'pers.6.desc':"Receives MLAs' private-interest disclosures, reviews their conduct under the Code of Conduct and reports each year to the Speaker. <b>Acting.</b> Does not handle lobbying: in Nova Scotia that is a separate office.",
-    'pers.7.role':"Office of the Information and Privacy Commissioner", 'pers.7.desc':"Protects and promotes the right of access to information and the right to privacy. In office since December 5, 2024.",
-    'pers.8.role':"Office of the Child and Youth Advocate", 'pers.8.desc':"Advocates, individually and system-wide, for children and youth who receive certain government services. Appointed on June 15, 2026.",
+    'pers.3.role':"Auditor General", 'pers.3.desc':"Independently examines government spending and management. In office since May 3, 2021, for a ten-year term, appointed with the unanimous approval of the House.",
+    'pers.4.role':"Ombudsman", 'pers.4.desc':"Investigates provincial and municipal administration, not the political decisions of elected officials. An independent Officer of the Legislature, appointed on January 25, 2023 for five years.",
+    'pers.5.role':"Chief Electoral Officer (Elections Nova Scotia)", 'pers.5.desc':"Heads Elections Nova Scotia: general elections, by-elections and the political finance rules. Appointment approved by the House on November 8, 2022, for a ten-year term.",
+    'pers.6.role':"Conflict of Interest Commissioner", 'pers.6.desc':"Receives the private-interest disclosures of MLAs and Executive Council members and advises them on conflicts of interest. A former Chief Justice, in office since November 12, 2019; on September 17, 2024 the House voted to reappoint him for five years, part-time. Does not handle lobbying: in Nova Scotia that is a separate registry.",
     'pers.badge.designee':"Appointed officer",
     'pers.info':"These people hold official public functions and are appointed through a legally defined process — that's what makes the information above public. That doesn't mean everything about them becomes public: I stick to their official function here, as with the rest of the site.",
     'h.lobby':"The lobbyist registry",
     'lobby.sub':"Who's paid to influence public decisions — and how to look it up",
     'pers.source':"Official source →",
-    'lobby.body':"Lobbyists covered by the Act, paid to communicate with <b>public office holders</b> (ministers, MLAs, senior officials…) to influence a decision must register in <b>Nova Scotia's Lobbyist Registry</b>, set up under the <i>Lobbyist Registration Act</i>. They declare who they work for and on what subjects. Searching it is free. A Commissioner of Lobbyists, appointed by Cabinet, investigates breaches — a separate office from the one that oversees MLAs' ethics.",
-    'lobby.note':"This site does not copy the registry: to search it, use the official tool. <b>Its search offers no bill field</b> — you search by lobbyist name, client, organization or date range. There is also a free-text box and we do not yet know what it searches. No registration is shown on any bill page for now.",
+    'lobby.body':"Lobbyists covered by the Act, paid to communicate with <b>public office holders</b> (ministers, MLAs, senior officials…) to influence a decision must register in Nova Scotia's <b>Registry of Lobbyists</b>, set up under the <i>Lobbyists' Registration Act</i>. They declare who they work for and on what subjects. Searching it is free, with no account. The registry is kept by the provincial government, not by the House — a separate thing from the Conflict of Interest Commissioner, who oversees MLAs' ethics.",
+    'lobby.note':"This site does not copy the registry: to search it, use the official tool. The registry also forbids any bulk transfer of its data, and this site respects that rule. No registration is shown on any bill page.",
     'lobby.link1':"Search the registry ↗",
     'lobby.link2':"Registry home ↗",
     'lobby.link3':"The registry, government side ↗",
@@ -358,7 +356,7 @@ const translations = {
     'pet.info':"Each petition above is reproduced as-is from the National Assembly's official list, with a link to the official page where you can find and sign it. The signature count shown is the one recorded at the last update — for the exact, current count, or to sign, use the \u201cFind and sign on assnat.qc.ca\u201d link on each card.",
     // Where this data comes from
     'apropos.sources.h':"Public sources used here",
-    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — nslegislature.ca, the list of bills for each session, in English only: stages and the date of each reading.<br><b style=\"color:var(--ink)\">Bill details</b> (type, sponsor, official text) — nslegislature.ca. The official text is the bill's own page as introduced, in HTML.<br><b style=\"color:var(--ink)\">Bill summaries</b> — generated by artificial intelligence (Claude API) from the official text as introduced (Nova Scotia publishes its bills in English only). The French summary is written directly from that English text. Each summary is labelled as such on the site.<br><b style=\"color:var(--ink)\">Recorded divisions</b> — nslegislature.ca, the Hansard of each sitting. For the current General Assembly, names are published only there, in prose, during a recorded division.<br><b style=\"color:var(--ink)\">Executive Council</b> — novascotia.ca, the Cabinet list.<br><b style=\"color:var(--ink)\">MLAs</b> — nslegislature.ca, the official list of sitting members, with their district, party, phone and email.<br><b style=\"color:var(--ink)\">Attendance (%)</b> — calculated from the recorded divisions above and from nothing else: it does not say who was in the House, only who rose during a recorded division. Whoever presides over that division is not counted absent.<br><b style=\"color:var(--ink)\">Flags</b> — Wikimedia Commons. The <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_Nova Scotia_and_Labrador.svg\" rel=\"noopener\" target=\"_blank\">flag of Nova Scotia</a> is in the public domain. The Franco-Nova Scotian flag, which belongs to the <i>Fédération des francophones de la Nouvelle-Écosse et du Labrador</i>, is taken from the <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_Franco-Terreneuviens.svg\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons file</a>, built by several contributors since 2006, of which only the sail is kept here, under a <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"noopener\" target=\"_blank\">CC BY-SA 4.0</a> licence.",
+    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — nslegislature.ca, the list of bills for each session, in English only: stages and the date of each reading.<br><b style=\"color:var(--ink)\">Bill details</b> (type, sponsor, official text) — nslegislature.ca. The official text is the bill's own page as introduced, in HTML.<br><b style=\"color:var(--ink)\">Bill summaries</b> — generated by artificial intelligence (Claude API) from the official text as introduced (Nova Scotia publishes its bills in English only). The French summary is written directly from that English text. Each summary is labelled as such on the site.<br><b style=\"color:var(--ink)\">Recorded divisions</b> — nslegislature.ca, the Hansard of each sitting, where each recorded vote appears as a table (“Yeas” / “Nays”) with the Clerk's count.<br><b style=\"color:var(--ink)\">Executive Council</b> — nslegislature.ca, the cabinet responsibilities listed on each MLA's profile, in English only.<br><b style=\"color:var(--ink)\">MLAs</b> — nslegislature.ca, the official list of sitting members, with their district, party, phone and email.<br><b style=\"color:var(--ink)\">Attendance (%)</b> — calculated from the recorded divisions above and from nothing else: it does not say who was in the House, only who rose during a recorded division. Whoever presides over that division is not counted absent.",
     'apropos.missing.h':"What's missing for a real production site",
     'apropos.missing.p':"1. <b style=\"color:var(--ink)\">A backend that queries these sources automatically</b> (e.g. a scheduled task that re-reads the vote registry and the bill feed every day) and writes them to a real database.<br>2. <b style=\"color:var(--ink)\">Hosting</b> for this backend and database (e.g. Vercel + Supabase/Postgres, or a classic Node server).<br>3. <b style=\"color:var(--ink)\">The by-MNA vote detail</b>, to be extracted from the official registry — the single biggest missing piece for fully answering \u201cwho voted for what.\u201d<br>4. <b style=\"color:var(--ink)\">An attendance proxy</b>: the Assembly doesn't publish attendance as such; the best public indicator is an MNA's participation rate in recorded votes (the method used by media outlets such as Radio-Canada and The Canadian Press).",
     'apropos.claude.p':"I can write this backend and help you deploy it when you're ready — this is exactly the kind of project where <b style=\"color:var(--ink)\">Claude Code</b> is especially useful, because it can work directly inside a repository, run sync scripts, and iterate on deployment with you.",
@@ -366,7 +364,7 @@ const translations = {
     'apercu.composition.sub':"Seats by party",
     'apercu.recent.sub':"Click a bill to see its stage, the votes and its plain-language summary.",
     'maj.h':"Site updates",
-    'sujet.apercu':"N.L.'s House of Assembly in plain language",
+    'sujet.apercu':"Nova Scotia's House of Assembly in plain language",
     'sujet.ministres':"Nova Scotia ministers and MLAs",
     'sujet.projets':"Nova Scotia bills",
     'sujet.votes':"Recorded divisions at the House of Assembly",
@@ -880,32 +878,11 @@ function applyAssemblyState(){
     : 'L\'Assemblée a été dissoute le 27 août 2026 : ces 125 personnes ne sont plus députées — ce sont les sortant·e·s de la 43e législature. Les personnes élues le 5 octobre paraîtront ici à l\'ouverture de la nouvelle Assemblée, le 17 novembre. Leur bilan de votes ci-dessous reste celui de cette législature.';
 }
 
-/* LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B. par l'Alberta, 3 déc. 2026).
-   Une seule case, celle de l'AUTRE langue. L'Alberta y mettait le drapeau franco-albertain côté FR
-   et le drapeau albertain côté EN, découpés dans les fichiers officiels d'alberta.ca.
-   N.-É. (Martin, 16 déc. 2026) : « les Franco-Terreneuviens ont un drapeau différent de
-   l'anglais », puis « en anglais le drapeau néo-écossais et en fr celui des franco ».
-   Les deux viennent de Wikimedia Commons, rendus à 120 px de large (l'affichage fait 28×14,
-   donc ça reste net sur un écran haute densité) :
-     • drapeau-ns.png — Flag of Nova Scotia.svg, DOMAINE PUBLIC.
-     • drapeau-franco-tnl.png — Flag of Franco-Terreneuviens.svg, CC BY-SA 4.0. Six versions
-//       par cinq personnes depuis 2006 : on crédite la fiche Commons, qui les liste, et
-//       non le dernier téléverseur (iiprop=user ne donne que lui).
-       ⚠ Cette licence-là EXIGE la mention : elle est dans « Sources publiques utilisées
-//       ici », qui se rend sur /lexique (clé apropos.sources.p), en FR et en EN.
-       Ne pas retirer ce crédit sans retirer l'image. Le drapeau lui-même appartient à la
-       Fédération des francophones de la Nouvelle-Écosse et du Labrador.
-   applyLanguage appelle cette fonction avant que le reste du fichier soit lu. */
-// Martin (17 déc. 2026) : « au lieu de en et fr, met leur drapeau respectif », « inspire toi
-// du nb ». Une seule case, celle de l'AUTRE langue, comme au N.-B. : le drapeau entier, plus
-// le code de la langue. L'affiche d'accueil, elle, ne porte que l'emblème (voir --nb-hero-embleme
-// dans ns.css) : le drapeau au complet ne se montre qu'ici.
-// Les deux images n'ont pas la même forme — 2:1 pour Nouvelle-Écosse, 5:3 pour le franco — et une
-// hauteur commune les déformerait.
-const DRAPEAUX_LANGUE = {
-  fr: { src: '/commun/drapeau-franco-tnl.png', l: 24, h: 14 },   // CC BY-SA 4.0, crédité au lexique
-  en: { src: '/commun/drapeau-ns.png',         l: 28, h: 14 },   // domaine public
-};
+// LA BASCULE DE LANGUE N'A PAS DE DRAPEAU EN NOUVELLE-ÉCOSSE (21 déc. 2026). Terre-Neuve montrait le
+// drapeau de l'autre langue ; ici aucun fichier de drapeau n'est dans le dépôt (le franco-néo-écossais
+// est le drapeau acadien, dont la licence n'a pas été relevée). Les deux entrées sont null : la bascule
+// n'affiche que le code de la langue. À remettre quand Martin dira quel drapeau prendre.
+const DRAPEAUX_LANGUE = { fr: null, en: null };
 function poserBasculeLangue(b){
   const fr = currentLang !== 'en';
   const d = fr ? DRAPEAUX_LANGUE.en : DRAPEAUX_LANGUE.fr;
@@ -932,7 +909,7 @@ document.getElementById('langToggle')?.addEventListener('click', ()=>{
 // Couleurs des partis — au plus proche des vraies identités visuelles, tout en
 // restant distinguables (CAQ cyan clair, PCQ bleu royal, PQ bleu foncé : trois
 // bleus séparés par la clarté, comme dans la vraie vie politique québécoise).
-const partyColors = { PC:'#1B3F8B', LIB:'#A6192E', NPD:'#E8701A', IND:'#8B8578' };   // N.-É. : PC 20, LIB 15, NPD 2, IND 3 = les 40 sieges. Couleurs conventionnelles, pas officielles.
+const partyColors = { PC:'#1B3F8B', LIB:'#A6192E', NPD:'#E8701A', IND:'#8B8578' };   // N.-É. (21 déc. 2026) : PC 43, NPD 9, LIB 3, IND 1 = les 56 sièges (nslegislature.ca/fr). Couleurs conventionnelles, pas officielles.
 // Refonte : badges de parti à fond PLEIN — couleur de texte lisible par parti
 // (noir sur cyan/orange clairs, blanc sur les foncés).
 const partyTextColors = { PC:'#fff', LIB:'#fff', NPD:'#131313', IND:'#131313' };   // Contrastes mesures : PC 9,86 et LIB 7,50 sur blanc ; NPD 5,98 et IND 5,06 sur noir. IND etait en blanc (3,67) : corrige.
@@ -942,17 +919,15 @@ function sigleParti(p){ return currentLang === 'en' && p === 'NPD' ? 'NDP' : p; 
 
 // Les groupes de l’Assemblée législative. Le nombre de sièges n'est écrit nulle part : il se
 // compte sur la liste des député·e·s (deputesRaw), lue à chaque rafraîchissement sur nslegislature.ca.
-// ⚠ 17 déc. 2026 : cette table était restée albertaine. Elle affichait « UCP 0 | NPD 2 | PTP 0 |
-// IND 3 », deux partis qui n'existent pas ici, et elle CACHAIT 35 des 40 député·e·s, dont tout le
-// caucus libéral. Elle disait aussi que le NPD, avec 2 sièges, était l'opposition officielle.
 // Les noms exacts viennent de partyFull / partyFullEn dans data/deputes.json, lu à la source.
-// « (gouvernement) » n'est accolé qu'au PC, et parce que c'est vérifiable : les 14 membres du
-// Conseil exécutif lus sur novascotia.ca sont PC. Aucun autre rôle n'est affirmé : la source lue ne
-// désigne l'opposition officielle nulle part, et un titre de plus serait une déduction, pas un fait.
+// « (gouvernement) » n'est accolé qu'au PC, et parce que c'est vérifiable : les membres du Conseil
+// exécutif lus dans les profils sont PC. Aucun autre rôle n'est affirmé : la source lue ne désigne
+// l'opposition officielle nulle part. L'ordre : le parti au pouvoir, puis par nombre de sièges
+// (nslegislature.ca/fr, 21 déc. 2026 : PC 43, NPD 9, Libéral 3, Indépendant 1).
 const seats = [
   {party:'PC',  label:'Parti progressiste-conservateur (gouvernement)', labelEn:'Progressive Conservative (government)'},
+  {party:'NPD', label:'Nouveau Parti démocratique', labelEn:'New Democratic Party'},
   {party:'LIB', label:'Parti libéral', labelEn:'Liberal'},
-  {party:'NPD', label:'Nouveau Parti démocratique', labelEn:'New Democrat'},
   {party:'IND', label:'Indépendant·e·s / non inscrit·e·s', labelEn:'Independent / Non-Affiliated'},
 ].map((s) => Object.defineProperty(s, 'n', {
   get(){ return (typeof deputesRaw !== 'undefined' ? deputesRaw : []).filter((d) => d[3] === s.party).length; },
@@ -3211,7 +3186,7 @@ function findDeputeEmail(name){
 }
 
 let partyFilter = '';
-const partyOrder = ['PC','LIB','NPD','IND'];   // le parti au pouvoir d'abord, puis par nombre de sieges
+const partyOrder = ['PC','NPD','LIB','IND'];   // le parti au pouvoir d'abord, puis par nombre de sieges
 
 function renderPartyFilters(){
   const el = document.getElementById('partyFilters');
@@ -3994,7 +3969,7 @@ const ASSEMBLY = {
   gagnant: '',
   gagnantNote: '',
   gagnantNoteEn: '',
-  ordrePartis: ['PC', 'LIB', 'NPD'],
+  ordrePartis: ['PC', 'NPD', 'LIB'],
   sieges: {},
 };
 // Phase déduite de la DATE LOCALE du visiteur, pour que le site ne dise pas

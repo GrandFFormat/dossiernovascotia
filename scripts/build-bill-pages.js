@@ -145,7 +145,7 @@ export function construirePagesProjets() {
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
     const titre = `${nomFr} (N.-É.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierNovaScotia`;
-    const titreEnPage = `${nomEn} (N.L.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNovaScotia`;
+    const titreEnPage = `${nomEn} (N.S.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNovaScotia`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);

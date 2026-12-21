@@ -7,7 +7,6 @@
   "scripts": {
     "refresh": "node scripts/refresh.js",
     "scrape:deputes": "node scrapers/deputes.js",
-    "scrape:depute-emails": "node scrapers/depute-emails.js",
     "scrape:bills": "node scrapers/bills.js",
     "scrape:resumes": "node --env-file-if-exists=api.env scrapers/ns-resumes.js",
     "scrape:votes": "node scrapers/votes.js",

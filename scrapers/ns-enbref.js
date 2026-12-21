@@ -11,7 +11,7 @@
 //     rien à démêler, rien à nettoyer.
 //  2. Les langues sont l'anglais et le français, pas l'espagnol.
 //  3. Le nom de l'assemblée est fixé dans la consigne. Le lot de résumés du 18 déc. a écrit
-//     « Assemblée législative », le terme du Québec. Ici c’est l’Assemblée législative.
+//     « Chambre d'assemblée », le terme de Terre-Neuve. Ici c’est l’Assemblée législative.
 //
 // Écrit data/bills-enbref.json : { id: { en, fr } }. Un projet qui a déjà sa phrase n'est pas refait.
 // Nécessite ANTHROPIC_API_KEY (api.env ou l'environnement, jamais écrite dans le code).
@@ -43,7 +43,7 @@ Rules:
 - Use "would" (it is a proposal, not a law). Start with who is affected or what changes, never with "This bill" or "The bill".
 - Only facts from the official title and the summary. Never invent, never judge, no loaded verbs ("attack", "protect", "crack down") unless the official text itself says so.
 - Then the same sentence in Quebec French, ${MAX_FR} characters at most, same meaning. Use "permettrait", "obligerait", "créerait".
-- In French the legislature is ALWAYS « Assemblée législative ». Never « Assemblée législative », never « Assemblée nationale »: those are other provinces.
+- In French the legislature is ALWAYS « Assemblée législative ». Never « Chambre d'assemblée », never « Assemblée nationale »: those are other provinces.
 - French punctuation: never a semicolon. Never an em dash. Never a comma before « et ». Same in English: never a comma before "and", never an em dash.
 
 Answer with JSON only: {"en": "...", "fr": "..."}.`;

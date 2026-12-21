@@ -1,183 +1,74 @@
-// Les votes nominatifs de l’Assemblée législative de la Nouvelle-Écosse.
+// Les votes nominatifs (« recorded votes ») de la House of Assembly de la Nouvelle-Écosse.
 //
-// LA SOURCE EST LE HANSARD, PAS UN PROCÈS-VERBAL (16 déc. 2026).
-// Vérifié en ouvrant les documents : l'expression « Votes and Proceedings » n'existe pas à
-// N.-É. Ce que la Chambre publie comme registre des travaux s'appelle « Journals », et la
-// série s'arrête au 22 mai 2025 — elle ne couvre PAS la 65e Assemblée générale, celle que ce
-// site suit. Pour la législature en cours, le seul compte rendu publié est le Hansard, en HTML,
-// un fichier par jour de séance : /HouseBusiness/Hansard/ga<LEG>session<SES>/AA-MM-JJ.htm
+// LA SOURCE EST LE HANSARD, EN HTML (21 déc. 2026). La Chambre ne publie pas de registre des
+// votes ; le compte rendu mot à mot de chaque séance, à
+// /legislative-business/hansard-debates/assembly-65-session-1/house_26sep18, porte chaque vote
+// nominatif dans un tableau <table class="vote"> à deux colonnes, YEAS et NAYS, un nom par ligne,
+// puis le décompte du greffier : « THE CLERK « » : For, 12. Against, 40. » (variantes relevées :
+// « For, 45. Against, zero », « For, 36 Against, zero »). Juste après, la présidence dit l'issue :
+// « The amendment is defeated. », « The resolution is carried. », « The motion is carried. »
 //
-// LA FORME D'UN VOTE NOMINATIF, relevée mot à mot dans le Hansard :
-//
-//   AN HON. MEMBER: Division.
-//   SPEAKER: Division has been called. Call in the Members.
-//   Division
-//   SPEAKER: Are House Leaders ready? All those in favour of the amendment, please rise.
-//   TABLE OFFICER (Russell): John Hogan, Lisa Dempster, … Sheilagh O'Leary.
-//   SPEAKER: All those against the amendment, please rise.
-//   TABLE OFFICER: Tony Wakeham, Lloyd Parrott, … Eddie Joyce.
-//   CLERK (Hawley George): Speaker, the ayes: 16; the nays: 21.
-//   SPEAKER: The amendment has been defeated.
-//
-// Ce qu'il faut en retenir, et qui a dicté le code :
-//   • L'ancre n'est PAS « TABLE OFFICER ». Ce rôle lit aussi le titre des projets de loi
-//     (« A bill, An Act Respecting the Disability Advocate. (Bill 1) ») et répond aux
-//     questions en comité. Trois séances en portent une sans le moindre vote. L'ancre est
-//     la formule « All those in favour … please rise/stand », suivie de sa liste.
-//   • En comité plénier, c'est le CHAIR qui préside, pas le SPEAKER.
-//   • La Chambre dit « please rise » ET « please stand » : les deux comptent.
-//   • Le greffier annonce les totaux (« the ayes: 16; the nays: 21 »), mais PAS toujours.
-//     Quand il les annonce, on les compare à ce qu'on a lu et on refuse le vote s'ils
-//     divergent. Quand il ne les annonce pas, on publie le compte lu, sans filet.
-//   • Les noms sont COMPLETS (« John Hogan »), pas des initiales. C'est ce qui permet de
-//     distinguer James Dinn de Paul Dinn, et Jim Parsons de Pam Parsons.
-//   • Le Hansard contient des coquilles : « Betina Ford » le 11 mars, « Bettina Ford » le
-//     30. On rattrape par le nom de famille SEULEMENT s'il ne désigne qu'une personne.
+// Ce qu'il faut savoir, et qui a dicté le code :
+//   • Les noms portent parfois un titre : « Hon. Brian Comer ». On le retire avant de joindre.
+//   • Le 26 février 2025, le Hansard nomme 39 personnes là où le greffier compte 40 (Marco
+//     MacLeod manque). Quand le compte lu et le compte annoncé divergent, le vote est publié
+//     avec le DÉCOMPTE DU GREFFIER en totaux et un avertissement sur la carte, jamais caché.
+//   • « [The Clerk called the roll.] » précède chaque vote nominatif : on compte ces appels et
+//     on les compare aux tableaux lus. Un écart est dit, pas passé sous silence.
+//   • La présidence ne vote pas. Le Hansard l'écrit « THE SPEAKER » sans la nommer : on prend la
+//     personne que deputes.js marque role:'speaker', ou rien.
+//   • La liste des séances est paginée (?page=0, ?page=1…) et sert souvent en HTTP 500 : les
+//     pages lues restent en cache, et une séance déjà lue n'est pas relue (sauf les récentes,
+//     dont la version révisée du Hansard arrive des semaines après).
 //
 // Le fichier de sortie garde exactement la forme attendue par scrapers/build-votes-data.js.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import { lire, lirePage, texte, HOTE } from './ns-commun.js';
+import { lire, texte, dateNS, sansTitres, HOTE, LEGISLATURE } from './ns-commun.js';
 
 const OUT_PATH = 'data/votes.json';
 const CACHE_PATH = 'data/votes-hansard.json';
-const SESSION = (leg, ses) => `/HouseBusiness/Hansard/ga${leg}session${ses}/`;
+const LISTE = (leg, ses) => `/legislative-business/hansard-debates/assembly-${leg}-session-${ses}`;
 
 /* ------------------------------------------------------------------ lecture */
 
-/**
- * Les séances d'une session, dans l'ordre.
- * Le nom de fichier COMMENCE par la date, mais ne s'y arrête pas toujours :
- * « 26-04-29Budget Day.htm » est une vraie séance. Un motif strict AA-MM-JJ.htm l'écartait
- * en silence — on accepte donc tout ce qui commence par une date et on laisse la lecture
- * décider. « 25-11-03ElectionofSpeaker.htm » entre aussi : la présidence est élue au
- * scrutin secret, la lecture n'y trouve rien, et c'est très bien ainsi.
- * (L'astérisque de l'index ne marque pas une révision : « Dates that are marked with an
- * asterisk (*) indicate that a Night Sitting took place », les deux séances étant réunies
- * dans un seul document.)
- */
-async function seances(leg, ses) {
-  const $ = await lirePage(SESSION(leg, ses));
-  const zone = $('#maincontent').length ? $('#maincontent') : $('body');
-  const vus = new Map();
-  zone.find('a[href]').each((_, a) => {
-    const href = String($(a).attr('href') || '').trim();
-    const m = href.match(/^(\d\d)-(\d\d)-(\d\d)[^/]*\.html?$/i);
-    if (m && !vus.has(href)) vus.set(href, { fichier: href, session: ses, date: `20${m[1]}-${m[2]}-${m[3]}` });
-  });
-  return [...vus.values()].sort((a, b) => a.fichier.localeCompare(b.fichier));
-}
-
-/** Le texte lisible d'une séance, espaces normalisées. */
-const texteSeance = (html) => texte(load(html)('body').html()).replace(/\s+/g, ' ').trim();
-
-/* ------------------------------------------------------------- les divisions */
-
-// « All those in favour of the amendment, please rise. » / « … please stand. »
-// L'objet est parfois absent (« All those in favour, please rise. »), et l'appel du
-// « contre » s'écrit sans « of » : « All those against the amendment, please rise. »
-const APPEL = /All those (in favour|against)(?:\s+(?:of\s+)?([^,.]{1,90}?))?\s*,?\s*please\s+(?:rise|stand)\s*\.?/gi;
-
-// QUI LIT LA LISTE. L'officier de table d'habitude, MAIS le 27 mai 2026 c'est le greffier
-// qui lit le « contre », et il enchaîne le décompte dans la même réplique. Prendre
-// « CLERK » comme simple borne d'arrêt faisait perdre ce vote en silence.
-// La casse varie aussi : « TABLE OFFICER » le 11 mars, « Table Officer » le 30.
-const LECTEUR = /(?:TABLE OFFICER|CLERK)(?:\s*\([^)]*\))?\s*:\s*/gi;
-// Un segment de liste s'arrête au prochain intervenant, ou au décompte collé derrière.
-const FIN_SEGMENT = /\b(?:SPEAKER|CHAIR|TABLE OFFICER|CLERK|SOME HON|AN HON)\b|(?:Mr\.\s*)?Speaker,\s*the ayes:/i;
-const TOTAUX = /the ayes:\s*(\d+)\s*;\s*the nays:\s*(\d+)/i;
-const ISSUE = /\bThe (amendment|motion|resolution|subamendment|bill|closure motion)\s+(?:has been|is|was)\s+(carried|defeated|lost|passed)/i;
-// Chaque vote nominatif ouvre un bloc intitulé « Division », suivi de la présidence.
-// On les compte pour savoir si on en a manqué un. On ne compte PAS « Division has been
-// called » : le 22 avril 2026, la présidence a dit « I'm assuming Division is being
-// called. I never heard anyone say the word. » — la formule manquait, le vote non.
-const BLOC_DIVISION = /\bDivision\s+(?:SPEAKER|CHAIR)\b/g;
-// QUI PRÉSIDE CE VOTE-LÀ. Le Hansard le nomme entre parenthèses (« CHAIR (Dwyer): »,
-// « SPEAKER (Lane): »). Il faut le savoir : qui préside ne vote pas, et sans ça le
-// taux de présence le compte absent. Jeff Dwyer affichait 80 % alors qu'il présidait
-// les trois votes « manqués ».
-const PRESIDE = /\b(SPEAKER|CHAIR)\s*\(([^)]{2,40})\)\s*:/g;
-
-/**
- * Les noms d'un segment : « John Hogan, Lisa Dempster, … »
- * Le titre de courtoisie qui ouvre l'annonce du décompte (« … Sheilagh O'Leary. Mr.
- * Speaker, the ayes: 22 ») se collait au dernier nom et faisait refuser tout le vote.
- */
-function nomsDeLaListe(brut) {
-  return String(brut || '')
-    .split(/,| and /)
-    .map((s) => s.replace(/[.\u2014\u2013]/g, ' ').replace(/\s+/g, ' ').trim())
-    .map((s) => s.replace(/\s+(?:Mr|Mrs|Ms|Madam|Hon|Speaker|Chair)$/i, '').trim())
-    .filter((s) => {
-      const mots = s.split(' ');
-      return mots.length >= 2 && mots.length <= 5 && /^[A-Z]/.test(s)
-        && !/^(?:Mr|Mrs|Ms|Madam|Hon|The|A|An)\s/i.test(s);
-    });
-}
-
-/**
- * Tous les noms lus dans une fenêtre, reprises comprises : le 4 novembre 2026, la liste
- * est coupée par « SOME HON. MEMBERS: Oh, oh! » puis reprise — n'en lire que la première
- * moitié donnait 13 noms contre les 15 annoncés.
- */
-function listesDe(fenetre) {
-  const noms = [];
-  let fin = 0;
-  for (const m of String(fenetre).matchAll(LECTEUR)) {
-    const reste = fenetre.slice(m.index + m[0].length);
-    const arret = reste.search(FIN_SEGMENT);
-    const trouves = nomsDeLaListe(arret >= 0 ? reste.slice(0, arret) : reste);
-    if (trouves.length) {
-      noms.push(...trouves);
-      fin = m.index + m[0].length + (arret >= 0 ? arret : reste.length);
+/** Les séances d'une session, toutes pages confondues : { fichier, date, url, numero }. */
+async function seances(leg, ses, cacheListe) {
+  const vues = new Map();
+  for (let page = 0; page < 20; page++) {
+    const chemin = `${LISTE(leg, ses)}?page=${page}`;
+    let html;
+    try { html = await lire(chemin); cacheListe[chemin] = { html: null, luLe: new Date().toISOString(), lignes: null }; }
+    catch (e) {
+      console.log(`  ${chemin} : ${e.message.slice(0, 90)}`);
+      if (cacheListe[chemin]?.lignes) { for (const l of cacheListe[chemin].lignes) vues.set(l.fichier, l); continue; }
+      break;
     }
+    const $ = load(html);
+    const lignes = [];
+    $('a[href*="/hansard-debates/assembly-"]').each((_, a) => {
+      const href = String($(a).attr('href') || '');
+      const m = href.match(/\/(house_(\d\d)([a-z]{3})(\d\d))$/i);
+      if (!m) return;
+      const date = dateNS(`20${m[2]}-${m[3][0].toUpperCase()}${m[3].slice(1)}-${m[4]}`);
+      if (!date || vues.has(m[1])) return;
+      const l = { fichier: m[1], session: ses, date, url: HOTE + href.split('#')[0] };
+      vues.set(m[1], l); lignes.push(l);
+    });
+    cacheListe[chemin].lignes = lignes;
+    const suivante = $('.pager a[href*="page=' + (page + 1) + '"]').length > 0;
+    if (!lignes.length || !suivante) break;
   }
-  return noms.length ? { noms, fin } : null;
+  return [...vues.values()].sort((a, b) => a.date.localeCompare(b.date) || a.fichier.localeCompare(b.fichier));
 }
 
-// CE QUI EST MIS AUX VOIX, dans les mots mêmes de la présidence.
-// On a d'abord essayé de remonter jusqu'au texte complet de la motion déposée. Mauvaise
-// idée : entre son dépôt et le vote, d'autres motions passent (une mise en comité, une
-// suspension), et la plus récente n'est pas celle qu'on vote. Le 30 mars 2026, le vote
-// sur un amendement se retrouvait décrit comme « this House do now stand in recess ».
-// On s'en tient donc aux trois formules que la présidence prononce JUSTE avant de voter :
-// elles sont courtes, mais elles portent sur CE vote-là et sur aucun autre.
-const QUESTION = /(?:We(?:\u2019|')re now voting on|The question is,\s*shall|Is it the pleasure of the House to adopt)\s+([^.?]{1,120}?)(?:\s+carry)?\s*[.?]/gi;
+/* ------------------------------------------------------------- les votes */
 
-/** La dernière question énoncée avant le vote. */
-function questionDe(avant) {
-  const trouves = [...String(avant).matchAll(QUESTION)]
-    .map((m) => m[1].replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-  return trouves.length ? trouves[trouves.length - 1] : null;
-}
-
-/* Les tournures que la Chambre emploie, et leur nom français. Ce sont des termes de
-   procédure parlementaire courants, pas des traductions libres. Une tournure absente de
-   cette table reste en anglais, entre guillemets : on ne traduit pas au jugé. */
-const OBJETS = [
-  // null : le Hansard ne dit rien de plus que l'étape. Mieux vaut une carte qui l'avoue
-  // qu'un titre comme « Amendement — Amendement », qui répète le mot sans rien apprendre.
-  [/^the (?:main )?budget motion$/i,                     'Motion du budget',        'Budget motion'],
-  [/^the closure motion$/i,                              'Motion de clôture',       'Closure motion'],
-  [/^the sub-?amendment$/i,                              null,                      null],
-  [/^the amendment$/i,                                   null,                      null],
-  [/^the (?:amended motion|motion as amended)$/i,        'Motion amendée',          'Motion as amended'],
-  [/^the main motion$/i,                                 'Motion principale',       'Main motion'],
-  [/^the private Member.s (?:motion|resolution)$/i,      'Motion d\u2019un·e député·e', "Private Member's motion"],
-  [/^the resolution$/i,                                  'Résolution',              'Resolution'],
-  [/^the motion$/i,                                      null,                      null],
-];
-
-/** Le nom de l'objet du vote, en français et en anglais. */
-function nommerObjet(objet) {
-  const o = String(objet || '').replace(/\s+/g, ' ').trim();
-  if (!o) return null;
-  // fr vaut null quand le Hansard ne dit rien de plus que l'étape : la carte l'écrira.
-  for (const [re, fr, en] of OBJETS) if (re.test(o)) return fr === null ? null : { fr, en };
-  return { fr: `\u00ab\u00a0${o}\u00a0\u00bb`, en: `\u201c${o}\u201d` };   // mot à mot, jamais traduit au jugé
-}
+const TOTAUX = /For,?\s*(\d+|zero|none)\.?\s*Against,?\s*(\d+|zero|none)/i;
+const ISSUE = /\bThe (amendment|sub-?amendment|motion|resolution|bill|question|closure motion)\s+(?:is|has been|was)\s+(carried|defeated|lost|passed|agreed to|negatived)\b/i;
+const APPEL = /\[The Clerk called the roll\.?\]/gi;
+const nombre = (s) => (/^(zero|none)$/i.test(s) ? 0 : Number(s));
 
 const ETAPES = {
   deuxieme: ['Deuxième lecture', 'Second Reading'],
@@ -185,102 +76,84 @@ const ETAPES = {
   amendement: ['Amendement', 'Amendment'],
   'sous-amendement': ['Sous-amendement', 'Subamendment'],
   cloture: ['Clôture du débat', 'Closure of debate'],
+  resolution: ['Résolution', 'Resolution'],
   motion: ['Motion', 'Motion'],
 };
 
-/** L'étape, déduite de l'objet de l'appel puis du texte qui précède. */
-function etapeDe(objet, avant) {
-  const o = String(objet || '').toLowerCase();
-  if (/subamendment|sub-amendment/.test(o)) return 'sous-amendement';
-  if (/amendment/.test(o)) return 'amendement';
-  if (/closure/.test(o)) return 'cloture';
-  const queue = String(avant || '').slice(-2000);
-  if (/\bbe now read a third time\b/i.test(queue)) return 'troisieme';
-  if (/\bbe now read a second time\b/i.test(queue)) return 'deuxieme';
-  if (/\bclosure motion\b/i.test(queue)) return 'cloture';
+/** L'étape, déduite de l'issue annoncée puis du texte qui précède le vote. */
+function etapeDe(issue, avant) {
+  const q = String(avant || '').slice(-2500);
+  const quoi = (issue?.quoi || '').toLowerCase();
+  if (/sub-?amendment/.test(quoi)) return 'sous-amendement';
+  if (/amendment/.test(quoi)) return 'amendement';
+  if (/closure/.test(quoi) || /\bclosure\b/i.test(q.slice(-800))) return 'cloture';
+  if (/\bread a third time\b/i.test(q) || /\bthird reading\b/i.test(q.slice(-1200))) return 'troisieme';
+  if (/\bread a second time\b/i.test(q) || /\bsecond reading\b/i.test(q.slice(-1200))) return 'deuxieme';
+  if (/resolution/.test(quoi)) return 'resolution';
   return 'motion';
 }
 
-/**
- * Le numéro du projet de loi, s'il y en a un : le plus proche AVANT le vote, et
- * SEULEMENT pour une étape de projet de loi. Sans cette réserve, un projet de loi
- * simplement nommé en passant s'accroche à la motion d'un·e député·e — le 27 mai 2026,
- * le vote sur la motion du budget se retrouvait étiqueté « projet de loi 13 ».
- */
+/** Le numéro de projet de loi le plus proche AVANT le vote, seulement pour une étape de projet. */
 function billDe(avant, etape) {
-  if (!['deuxieme', 'troisieme', 'cloture'].includes(etape)) return null;
-  const proches = [...String(avant).slice(-2500).matchAll(/\bBill\s+(\d{1,3})\b/gi)];
+  if (!['deuxieme', 'troisieme', 'cloture', 'amendement', 'sous-amendement'].includes(etape)) return null;
+  const proches = [...String(avant).slice(-3000).matchAll(/\bBill\s+(?:No\.\s*)?(\d{1,3})\b/gi)];
   return proches.length ? Number(proches[proches.length - 1][1]) : null;
 }
 
+/** Le texte lisible d'un bout de HTML du Hansard. */
+const plat = (html) => texte(String(html).replace(/<\/(p|div|tr|li|h\d)>/gi, ' $& '));
+
 /**
- * Les votes nominatifs d'une séance, plus le nombre de votes ANNONCÉS : si les deux
- * ne concordent pas, la séance est signalée au lieu d'être passée sous silence.
+ * Les votes nominatifs d'une séance, lus dans son HTML, plus le nombre d'appels nominaux
+ * (« The Clerk called the roll »), pour savoir si on en a manqué un.
  */
-export function lireVotes(t) {
-  const appels = [...t.matchAll(APPEL)];
+export function lireVotes(html) {
+  const $ = load(html);
+  const corps = $('#main-content').parent().length ? $('#main-content').parent() : $('body');
+  const brut = corps.html() || '';
   const votes = [];
-  for (let i = 0; i < appels.length; i++) {
-    const a = appels[i];
-    if (a[1].toLowerCase() !== 'in favour') continue;
-    const b = appels[i + 1];
-    if (!b || b[1].toLowerCase() !== 'against') continue;   // appel isolé : on ne devine pas
-
-    // Le « pour » se cherche ENTRE les deux appels : il ne peut pas déborder sur le « contre ».
-    const entre = t.slice(a.index + a[0].length, b.index);
-    const apresB = t.slice(b.index + b[0].length);
-    // Le « contre » s'arrête avant l'appel suivant : le 22 avril 2026, deux votes se
-    // suivent sans décompte entre eux, et une fenêtre libre faisait lire 54 noms pour 17.
-    const suivant = appels[i + 2] ? appels[i + 2].index - (b.index + b[0].length) : Infinity;
-    const zone = apresB.slice(0, Math.min(suivant, 5000));
-    const tot = zone.match(TOTAUX);
-    // Et la liste s'arrête AU DÉCOMPTE : après lui, la séance reprend son cours et
-    // l'officier de table lit autre chose (« A bill, An Act… », « Clause 1 »). Sans cette
-    // borne, ces bouts entraient dans le vote et le faisaient refuser — trois votes
-    // perdus, dont la troisième lecture du projet de loi 9.
-    const listable = (tot ? zone.slice(0, tot.index) : zone)
-      .replace(/(?:(?:Mr|Mrs|Madam)\.?\s+)?Speaker,?\s*$/i, '');
-
-    const lA = listesDe(entre);
-    const lB = listesDe(listable);
-    if (!lA || !lB) continue;                                // pas de liste : ce n'est pas un vote nominatif
-
-    const iss = zone.slice(tot ? tot.index : lB.fin).match(ISSUE);
-
-    const avant = t.slice(0, a.index);
-    // L'appel nomme souvent l'objet (« All those in favour of the amendment »). Quand il
-    // ne le nomme pas, on prend la question que la présidence vient d'énoncer.
-    const objet = (a[2] || b[2] || '').replace(/\s+/g, ' ').trim() || questionDe(avant);
-    const etape = etapeDe(objet, avant);
-
+  const tables = [...brut.matchAll(/<table class="vote"[\s\S]*?<\/table>/gi)];
+  for (const m of tables) {
+    const $t = load(m[0]);
+    const entetes = $t('th').map((i, e) => texte($t(e).html())).get();
+    if (!/^YEAS/i.test(entetes[0] || '') || !/^NAYS/i.test(entetes[1] || '')) continue;
+    const pour = [], contre = [];
+    $t('tbody tr').each((i, tr) => {
+      const td = $t(tr).find('td');
+      const a = sansTitres(texte(td.eq(0).html())), b = sansTitres(texte(td.eq(1).html()));
+      if (a) pour.push(a);
+      if (b) contre.push(b);
+    });
+    const avant = plat(brut.slice(Math.max(0, m.index - 12000), m.index));
+    const apres = plat(brut.slice(m.index + m[0].length, m.index + m[0].length + 1500));
+    const tot = apres.match(TOTAUX);
+    const iss = apres.match(ISSUE);
+    const issue = iss ? { quoi: iss[1].toLowerCase(), resultat: /carried|passed|agreed/i.test(iss[2]) ? 'adopte' : 'rejete' } : null;
+    const etape = etapeDe(issue, avant);
+    const enComite = /THE CHAIR\b[^]{0,400}$/i.test(avant.slice(-600));
+    // L'ancre de page la plus proche avant le tableau, pour un lien qui tombe sur le vote.
+    const ancre = [...brut.slice(Math.max(0, m.index - 6000), m.index).matchAll(/name="(HPage\d+)"/g)].pop()?.[1] ?? null;
     votes.push({
-      objet,
+      pour, contre,
+      annonce: tot ? { pour: nombre(tot[1]), contre: nombre(tot[2]) } : null,
+      issue,
       etape,
       billNum: billDe(avant, etape),
-      pour: lA.noms,
-      contre: lB.noms,
-      annonce: tot ? { pour: Number(tot[1]), contre: Number(tot[2]) } : null,
-      issue: iss ? { quoi: iss[1].toLowerCase(), resultat: /carried|passed/i.test(iss[2]) ? 'adopte' : 'rejete' } : null,
-      preside: /CHAIR\s*:\s*[^.]{0,120}$/i.test(t.slice(Math.max(0, a.index - 200), a.index)) ? 'comite' : 'chambre',
-      // Le dernier nommé avant le vote : la présidence peut changer en cours de séance.
-      presideNom: (() => {
-        const tous = [...avant.matchAll(PRESIDE)];
-        return tous.length ? tous[tous.length - 1][2].replace(/\s+/g, ' ').trim() : null;
+      preside: enComite ? 'comite' : 'chambre',
+      ancre,
+      // Ce que la présidence vient de mettre aux voix, pour la carte : la dernière phrase qui le dit.
+      objet: (() => {
+        const q = [...avant.matchAll(/(?:The question is[^.?]{0,160}|shall the (?:bill|motion|amendment|resolution)[^.?]{0,120}|Is it agreed[^.?]{0,120})[.?]/gi)].pop();
+        return q ? q[0].replace(/\s+/g, ' ').trim() : null;
       })(),
     });
-    i++;   // l'appel « against » est consommé
   }
-  return { votes, annonces: (t.match(BLOC_DIVISION) || []).length };
+  return { votes, annonces: (plat(brut).match(APPEL) || []).length };
 }
 
-/**
- * Le rattacheur : un nom du Hansard -> une personne.
- * Exact d'abord (nom complet plié). Sinon le nom de famille, mais UNIQUEMENT s'il ne
- * désigne qu'une seule personne — c'est ce qui absorbe « Betina » pour « Bettina » sans
- * jamais confondre James Dinn avec Paul Dinn.
- */
+/** Le rattacheur : un nom du Hansard → une personne, exact d'abord, puis par nom de famille sans ambiguïté. */
 function rattacheur(personnes) {
-  const plier = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+  const plier = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[-–—'’.]/g, ' ').replace(/\s+/g, ' ').trim();
   const parComplet = new Map();
   const parFamille = new Map();
@@ -291,18 +164,14 @@ function rattacheur(personnes) {
     parFamille.get(fam).push(p);
   }
   return (nom) => {
-    const n = plier(nom);
+    const n = plier(sansTitres(nom));
     if (parComplet.has(n)) return parComplet.get(n);
     const mots = n.split(' ');
-    // Un nom seul : c'est ainsi que le Hansard nomme la présidence (« SPEAKER (Lane): »).
-    // La boucle ci-dessous partait de k = 1 et ne voyait donc jamais ce cas — les 15 votes
-    // sortaient « présidence non relevée ».
-    const seul = mots.length === 1 ? parFamille.get(n) : null;
-    if (seul && seul.length === 1) return seul[0];
+    // « John A. MacDonald » → prénom + nom de famille, sans l'initiale.
+    if (mots.length > 2) { const court = `${mots[0]} ${mots[mots.length - 1]}`; if (parComplet.has(court)) return parComplet.get(court); }
     for (let k = 1; k < mots.length; k++) {
-      const fam = mots.slice(k).join(' ');
-      const liste = parFamille.get(fam);
-      if (liste && liste.length === 1) return liste[0];      // nom de famille sans ambiguïté
+      const liste = parFamille.get(mots.slice(k).join(' '));
+      if (liste && liste.length === 1) return liste[0];
     }
     return null;
   };
@@ -314,62 +183,60 @@ async function main() {
   const lus = JSON.parse(readFileSync('data/deputes.json', 'utf-8'));
   const personnes = [...(lus.deputes || []), ...(lus.anciens || [])];
   if (!personnes.length) throw new Error('data/deputes.json est vide — lance scrapers/deputes.js avant');
-  if (personnes.some((p) => p.assnatId == null)) {
-    throw new Error('des député·e·s n’ont pas d’identifiant : relance scrapers/deputes.js (il écrit data/deputes-ids.json)');
-  }
+  if (personnes.some((p) => p.assnatId == null)) throw new Error('des député·e·s n’ont pas d’identifiant : relance scrapers/deputes.js');
   const trouver = rattacheur(personnes);
+  const speaker = personnes.find((p) => p.role === 'speaker') ?? null;
 
-  const { bills, legislature: leg } = JSON.parse(readFileSync('data/bills.json', 'utf-8'));
+  const { bills, legislature: leg, session: sesCourante } = JSON.parse(readFileSync('data/bills.json', 'utf-8'));
   const sessions = [...new Set(bills.map((b) => b.introSession))].sort();
-  const billSession = (ses, num) => bills.find((b) => b.introSession === ses && String(b.num) === String(num)) || null;
+  const billSession = (ses, num) => bills.find((b) => b.introSession === ses && Number(b.num) === Number(num)) || null;
 
-  // Le cache garde les votes DÉJÀ LUS, pas le texte des séances. Une correction de la
-  // grammaire doit donc tout faire relire : on l'estampille. À monter d'un cran chaque
-  // fois que lireVotes() change, sinon les vieilles lectures survivent à la correction.
-  const PARSEUR = 8;
+  // Le cache garde les votes DÉJÀ LUS, pas le texte des séances. Une correction de la grammaire
+  // fait tout relire : on l'estampille.
+  const PARSEUR = 1;
   const cache = existsSync(CACHE_PATH) ? JSON.parse(readFileSync(CACHE_PATH, 'utf-8')) : {};
   if (cache.province !== 'NS' || cache.parseur !== PARSEUR || !cache.seances) {
     if (cache.seances) console.log('  la grammaire a changé : toutes les séances sont relues');
-    cache.province = 'NS'; cache.parseur = PARSEUR; cache.seances = {};
+    cache.province = 'NS'; cache.parseur = PARSEUR; cache.seances = {}; cache.listes = {};
   }
+  cache.listes ??= {};
 
   const liste = [];
-  for (const ses of sessions) liste.push(...await seances(leg, ses));
+  for (const ses of sessions) liste.push(...await seances(leg, ses, cache.listes));
   if (!liste.length) throw new Error(`aucune séance de Hansard pour la ${leg}e Assemblée générale`);
 
-  // Une séance déjà lue n'est pas relue, SAUF si elle est récente : le Hansard du soir
-  // paraît « partiellement révisé » et la version revue arrive des semaines plus tard.
-  // On relit donc par l'ÂGE, pas par le rang : garder « les trois dernières » figeait une
-  // séance de novembre dès qu'une seule séance plus récente paraissait.
   const JOURS_REVISION = 70;
   const limite = new Date(Date.now() - JOURS_REVISION * 86400e3).toISOString().slice(0, 10);
-  const aLire = liste.filter((s) => !cache.seances[s.fichier] || s.date >= limite);
-  console.log(`${liste.length} séances de la ${leg}e Assemblée générale (${aLire.length} à lire, une toutes les cinq secondes)`);
+  const max = Number((process.argv.find((a) => a.startsWith('--max=')) || '').split('=')[1]) || Infinity;
+  const aLire = liste.filter((s) => !cache.seances[s.fichier] || cache.seances[s.fichier].illisible || s.date >= limite).slice(0, max);
+  console.log(`${liste.length} séances de la ${leg}e Assemblée générale (${aLire.length} à lire, une toutes les dix secondes)`);
 
+  const illisibles = [];
   for (const s of aLire) {
-    const chemin = SESSION(leg, s.session) + s.fichier;
-    let t;
-    try { t = texteSeance(await lire(chemin)); }
-    catch (e) { console.error(`  ${s.fichier} ILLISIBLE : ${e.message.slice(0, 80)}`); continue; }
-    const v = lireVotes(t);
-    cache.seances[s.fichier] = { ...s, url: HOTE + chemin, votes: v.votes, annonces: v.annonces };
-    if (v.annonces || v.votes.length) {
-      console.log(`  ${s.fichier}  ${v.votes.length} vote(s) lu(s) sur ${v.annonces} annonce(s)`);
+    let html;
+    try { html = await lire(s.url); }
+    catch (e) {
+      console.error(`  ${s.fichier} ILLISIBLE : ${e.message.slice(0, 80)}`);
+      illisibles.push(s.fichier);
+      if (!cache.seances[s.fichier]) cache.seances[s.fichier] = { ...s, votes: [], annonces: 0, illisible: true };
+      continue;
     }
+    const v = lireVotes(html);
+    cache.seances[s.fichier] = { ...s, votes: v.votes, annonces: v.annonces, illisible: false, luLe: new Date().toISOString() };
+    if (v.annonces || v.votes.length) console.log(`  ${s.fichier}  ${v.votes.length} vote(s) lu(s) sur ${v.annonces} appel(s) nominal(aux)`);
     writeFileSync(CACHE_PATH, JSON.stringify(cache) + '\n');   // une coupure ne perd rien
   }
+  writeFileSync(CACHE_PATH, JSON.stringify(cache) + '\n');
 
   const votes = [];
   const rejetes = [];
-  // Ce qui mérite d'être dit sans empêcher la publication (ne pas mêler aux refus).
   const avertissements = [];
   const numParSession = {};
-  for (const s of Object.values(cache.seances).sort((a, b) => a.fichier.localeCompare(b.fichier))) {
+  for (const s of Object.values(cache.seances).sort((a, b) => a.date.localeCompare(b.date) || a.fichier.localeCompare(b.fichier))) {
+    if (s.illisible) { rejetes.push(`${s.fichier} : séance jamais lue (la source a refusé ou échoué)`); continue; }
     for (const v of s.votes) {
       const raisons = [];
-      if (v.annonce && (v.pour.length !== v.annonce.pour || v.contre.length !== v.annonce.contre)) {
-        raisons.push(`le greffier annonce ${v.annonce.pour} pour / ${v.annonce.contre} contre, on a lu ${v.pour.length} / ${v.contre.length}`);
-      }
+      const notes = [];
       const camp = (noms) => noms.map((n) => {
         const d = trouver(n);
         if (!d) raisons.push(`« ${n} » ne se rattache à personne (ou à plusieurs)`);
@@ -380,34 +247,26 @@ async function main() {
       const tous = [...pour, ...contre].filter(Boolean).map((p) => p.assnatId);
       if (new Set(tous).size !== tous.length) raisons.push('une même personne apparaît deux fois dans le vote');
       if (!v.pour.length && !v.contre.length) raisons.push('les deux listes sont vides');
-      // Le numéro est attribué AVANT le refus : un vote accepté plus tard ne doit pas
-      // renuméroter ceux qui le suivent — les adresses des votes resteraient instables.
+      if (v.annonce && (v.pour.length !== v.annonce.pour || v.contre.length !== v.annonce.contre)) {
+        // Publié quand même, avec le décompte du greffier : c'est lui qui fait foi. La carte le dit.
+        notes.push(`Le Hansard nomme ${v.pour.length} pour et ${v.contre.length} contre, mais le greffier a compté ${v.annonce.pour} pour et ${v.annonce.contre} contre : un ou des noms manquent au compte rendu.`);
+        avertissements.push(`${s.fichier} : noms ${v.pour.length}/${v.contre.length}, greffier ${v.annonce.pour}/${v.annonce.contre} — publié avec le décompte du greffier`);
+      }
       numParSession[s.session] = (numParSession[s.session] || 0) + 1;
       const numVote = numParSession[s.session];
       if (raisons.length) { rejetes.push(`${s.fichier} : ${raisons.join(' ; ')}`); continue; }
 
-      // La présidence du vote : on la nomme si on la rattache, et on le dit si on n'y
-      // arrive pas. Elle ne compte jamais comme absente pour CE vote.
-      const chef = v.presideNom ? trouver(v.presideNom) : null;
-      if (v.presideNom && !chef) {
-        avertissements.push(`${s.fichier} : la présidence « ${v.presideNom} » ne se rattache à personne — le vote est publié, mais son taux de présence sera faussé`);
-      }
-
       const [stage, stageEn] = ETAPES[v.etape];
       const bill = v.billNum ? billSession(s.session, v.billNum) : null;
-      const nom = nommerObjet(v.objet);
-      // null quand le Hansard ne nomme rien de plus que l'étape : la carte l'écrit en toutes
-      // lettres au lieu d'afficher un titre qui répète le mot « Motion » sans rien apprendre.
-      const subject = bill ? `Projet de loi ${bill.num}, ${bill.title || bill.titleEn}` : (nom ? nom.fr : null);
-      const subjectEn = bill ? `Bill ${bill.num}, ${bill.titleEn}` : (nom ? nom.en : null);
+      const subject = bill ? `Projet de loi ${bill.num}, ${bill.title || bill.titleEn}` : null;
+      const subjectEn = bill ? `Bill ${bill.num}, ${bill.titleEn}` : null;
+      const totals = v.annonce ? { pour: v.annonce.pour, contre: v.annonce.contre, abstentions: null } : { pour: pour.length, contre: contre.length, abstentions: null };
       votes.push({
         legislature: leg,
         session: s.session,
         num: numVote,
-        url: s.url,
+        url: s.url + (v.ancre ? `#${v.ancre}` : ''),
         date: s.date,
-        // subject vaut null quand le Hansard ne nomme que l'étape : le titre s'arrête là,
-        // sinon il sortait « Motion – null » dans les alertes, le RSS et l'export.
         title: subject ? `${stage} – ${subject}` : stage,
         titleEn: subjectEn ? `${stageEn} – ${subjectEn}` : stageEn,
         stage,
@@ -416,35 +275,31 @@ async function main() {
         subjectEn,
         extrait: v.objet,
         billNum: bill ? bill.num : v.billNum,
-        // L'issue annoncée par la présidence fait foi ; à défaut, le compte.
-        resultat: v.issue ? v.issue.resultat : (pour.length > contre.length ? 'adopte' : 'rejete'),
-        totals: { pour: pour.length, contre: contre.length, abstentions: null },
-        // Qui présidait : exclu·e du calcul de présence pour ce vote-là.
-        presidence: chef ? chef.assnatId : null,
+        resultat: v.issue ? v.issue.resultat : (totals.pour > totals.contre ? 'adopte' : 'rejete'),
+        totals,
+        presidence: v.preside === 'chambre' && speaker ? speaker.assnatId : null,
         pour,
         contre,
-        // Le Hansard ne consigne aucune abstention : qui ne se lève pas n'est pas nommé.
         abstentions: [],
+        ...(notes.length ? { avertissement: notes.join(' ') } : {}),
       });
     }
   }
 
-  // Chaque vote nominatif est annoncé dans le Hansard (« Division has been called »).
-  // Si on en a lu moins que d'annonces, on le DIT : un vote manquant ne doit pas
-  // disparaître sans trace. C'est ce contrôle qui a révélé le 27 mai 2026, où c'est le
-  // greffier et non l'officier de table qui lisait la liste.
   for (const s of Object.values(cache.seances)) {
+    if (s.illisible) continue;
     const ecart = (s.annonces ?? 0) - s.votes.length;
-    if (ecart > 0) rejetes.push(`${s.fichier} : ${ecart} vote(s) annoncé(s) que la lecture n'a pas trouvé(s)`);
-    if (ecart < 0) rejetes.push(`${s.fichier} : ${-ecart} vote(s) lu(s) de plus que les ${s.annonces} annoncé(s) — à vérifier au Hansard`);
+    if (ecart > 0) rejetes.push(`${s.fichier} : ${ecart} appel(s) nominal(aux) sans tableau de vote lisible`);
+    if (ecart < 0) rejetes.push(`${s.fichier} : ${-ecart} tableau(x) de plus que les ${s.annonces} appel(s) — à vérifier au Hansard`);
   }
 
   writeFileSync(OUT_PATH, JSON.stringify({
     legislature: leg,
-    source: `${HOTE}${SESSION(leg, Math.max(...sessions))}`,
+    source: `${HOTE}${LISTE(leg, sesCourante ?? Math.max(...sessions))}`,
     scrapedAt: new Date().toISOString(),
-    note: "Votes nominatifs lus dans le Hansard de l’Assemblée législative de la Nouvelle-Écosse, le seul compte rendu publié pour la législature en cours. Bien des projets de loi y sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
-    seancesLues: Object.keys(cache.seances).length,
+    note: "Votes nominatifs lus dans le Hansard de la House of Assembly de la Nouvelle-Écosse, séance par séance. La plupart des projets de loi y sont adoptés de vive voix : l’absence de vote nominatif ne veut pas dire l’absence de vote. Quand le Hansard nomme moins de personnes que le greffier n’en a comptées, les totaux sont ceux du greffier et la carte le dit.",
+    seancesLues: Object.values(cache.seances).filter((s) => !s.illisible).length,
+    seancesIllisibles: illisibles,
     votesNonPublies: rejetes,
     avertissements,
     count: votes.length,
@@ -452,26 +307,21 @@ async function main() {
   }, null, 1) + '\n');
 
   console.log(`${votes.length} votes nominatifs écrits dans ${OUT_PATH} — ${votes.filter((v) => v.billNum).length} sur un projet de loi`);
-  if (rejetes.length) { console.log(`  ⚠ ${rejetes.length} vote(s) NON publié(s) :`); for (const r of rejetes) console.log(`    ${r}`); }
+  if (rejetes.length) { console.log(`  ⚠ ${rejetes.length} vote(s) ou séance(s) NON publié(s) :`); for (const r of rejetes) console.log(`    ${r}`); }
   if (avertissements.length) { console.log(`  ⚠ ${avertissements.length} avertissement(s) :`); for (const a of avertissements) console.log(`    ${a}`); }
 }
 
-// Essai sur un texte déjà lu : node scrapers/votes.js --essai fichier.txt
+// Essai sur une séance déjà téléchargée : node scrapers/votes.js --essai fichier.html
 if (process.argv[2] === '--essai') {
-  const brut = readFileSync(process.argv[3], 'utf-8');
-  const t = /<\w/.test(brut.slice(0, 400)) ? texteSeance(brut) : brut.replace(/\s+/g, ' ').trim();
-  const lu = lireVotes(t);
-  console.log(`${lu.votes.length} vote(s) lu(s) sur ${lu.annonces} annonce(s)`);
+  const lu = lireVotes(readFileSync(process.argv[3], 'utf-8'));
+  console.log(`${lu.votes.length} vote(s) lu(s) sur ${lu.annonces} appel(s) nominal(aux)`);
   for (const v of lu.votes) {
-    console.log(`\n--- objet : ${v.objet ?? '(aucun)'}  [${v.preside}]  étape : ${v.etape}  bill : ${v.billNum ?? '—'}`);
-    console.log(`    pour   (${v.pour.length}) : ${v.pour.join(' | ')}`);
-    console.log(`    contre (${v.contre.length}) : ${v.contre.join(' | ')}`);
+    console.log(`\n--- étape : ${v.etape}  [${v.preside}]  bill : ${v.billNum ?? '—'}  ancre : ${v.ancre}`);
+    console.log(`    objet : ${v.objet ?? '(aucun)'}`);
+    console.log(`    pour   (${v.pour.length}) : ${v.pour.slice(0, 4).join(' | ')}…`);
+    console.log(`    contre (${v.contre.length}) : ${v.contre.slice(0, 4).join(' | ')}…`);
     console.log(`    annonce : ${v.annonce ? `${v.annonce.pour}/${v.annonce.contre}` : '(aucune)'}   issue : ${v.issue ? `${v.issue.quoi} ${v.issue.resultat}` : '(aucune)'}`);
-
   }
 } else {
-  main().catch((err) => {
-    console.error('Échec du scraper votes.js :', err.message);
-    process.exitCode = 1;
-  });
+  main().catch((err) => { console.error('Échec du scraper votes.js :', err.message); process.exitCode = 1; });
 }

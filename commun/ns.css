@@ -1,52 +1,34 @@
 :root{
-  --nb-bleu:#0033a0;
-  --nb-bleu-fonce:#00226b;
+  /* NOUVELLE-ÉCOSSE (21 déc. 2026). Aucun design livré par Martin encore : seuls les quatre jetons
+     d'accent retenus en septembre changent, le reste du moule de Terre-Neuve est gardé tel quel.
+       accent        #1B449C  le bleu du sautoir du drapeau de la Nouvelle-Écosse
+       survol        #0a255d
+       pâle (clair)  #d8e4f9     pâle (sombre)  #1f2d46
+       texte sombre  #86aaee  (le bleu qui sert d'encre sur fond sombre, contraste ≥ 3:1)
+     Les emblèmes (voile franco-terre-neuvienne, trident) sont partis : l'affiche d'accueil est un
+     aplat d'accent, sans emblème, tant que Martin n'a pas dit lequel prendre. */
+  --nb-bleu:#1B449C;
+  --nb-bleu-fonce:#0a255d;
   --nb-bleu-nuit:#243746;
-  --nb-rouge:#e4002b;   /* l'accent VIF : mot-symbole, bouton principal, bande des chiffres.
-                           Dérivé, pas officiel. Blanc dessus 5,18 ✓ · sur crème 4,63 ✓.
-                           PAS le rouge officiel #ed3626 ici : c'est la couleur de DossierOntario,
-                           et elle tomberait justement sur ce qu'on voit en premier. */
-  /* Le rouge quand il sert d’ENCRE (un lien, un chiffre, un filet) et non de fond plein : les
-     deux usages ne peuvent pas partager un jeton, puisqu’en thème sombre l’encre doit
-     s’éclaircir et le fond rester profond. */
-  --nb-rouge-encre:#dc002a;   /* ENCRE : un cran sous l'aplat, 4,6 sur le gris du site */
-  /* Deux jetons que dq.css appelle sans que personne ne les définisse — il tombait sur ses
-     replis #5B6570 et #fff, les mêmes dans les deux thèmes. */
+  --nb-rouge:#1B449C;   /* l'accent VIF (mot-symbole, bouton principal, bande des chiffres) : ici le bleu */
+  --nb-rouge-encre:#1B449C;   /* le même quand il sert d'ENCRE (lien, chiffre, filet) : 7,9 sur blanc */
   --muted:var(--slate);
   --bg:var(--card);
-  --nb-rouge-fonce:#9a001c;   /* le survol de l'accent vif (6,18 sur blanc) */
-  --nb-jaune:#ffd100;   /* OFFICIEL, Pantone 715 C — l'aplat qui appelle à l'action, encre noire dessus (7,02) */
-  --nb-surligne:#e8eefb;   /* le surligneur et la sélection */
+  --nb-rouge-fonce:#0a255d;   /* le survol de l'accent */
+  --nb-jaune:#d8e4f9;   /* l'aplat qui appelle à l'action, encre noire dessus */
+  --nb-surligne:#d8e4f9;   /* le surligneur et la sélection */
   --nb-filet:rgba(29,31,32,.16);
   --nb-titre:'Barlow Condensed', system-ui, sans-serif;
-  /* N.-É. : les emblèmes albertains (fleur de lys franco-albertaine, rose sauvage, Rocheuses)
-     acadienne ; la rose sauvage remplace les vagues sont tous retirés. Aucun n'est remplacé : inventer un emblème serait deviner. */ */
-  --nb-lys:none;   /* ⚠ la fleur de lys FRANCO-ALBERTAINE retirée. Martin (16 déc. 2026) : le
-                      drapeau franco-néo-écossais est différent de l'anglais. Aucune source
-                      officielle lue ne le publie — à remettre quand Martin dira où le prendre. */
-  --nb-roc:none;   /* ⚠ les ROCHEUSES retirées : Nouvelle-Écosse n’en a pas. Le motif
-                      géographique de la province reste à dessiner — décision de design, pas de
-                      couleur, donc elle attend Martin. */
-  /* L'AFFICHE D'ACCUEIL EST LE DRAPEAU DE LA LANGUE QU'ON LIT (Martin, 17 déc. 2026) :
-     « le hero doit etre leur drapeau respectif », « inspire toi du nb ». Au N.-B., l'affiche est
-     le champ bleu du drapeau acadien avec l'étoile qui déborde du coin. Ici, pareil, mais
-     Nouvelle-Écosse n'a pas d'étoile : c'est la voile jaune du drapeau franco (« l'espece de voile
-     bizarre », Martin).
-     LES DEUX DRAPEAUX SONT BLEU-BLANC-ROUGE (Martin : « les couleurs vont similaire »). On les
-     sépare par le champ, comme le N.-B. sépare son bleu acadien de son rouge : le français prend
-     le BLEU ROYAL franco (#001689), l'anglais le CRAMOISI néo-écossais (#ba0c2f).
-     Les deux emblèmes sortent des fichiers officiels de Wikimedia Commons, fond retiré.
-     Crédits et licences : /lexique, bloc « Sources publiques utilisées ici » (clé
-     apropos.sources.p), et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
-  --nb-hero-fond:#001689;
-  /* L'orange du trident (trident-ns.svg), repris par le bouton du héros. */
-  --nb-or:#ffa400; --nb-or-fonce:#e08c00;
-  --nb-hero-embleme:url('/commun/voile-franco.svg');
-  --nb-hero-l:380px;  --nb-hero-ratio:0.924;   /* la voile : 1856 × 2009 */
-  --nb-hero-x:-30px;  --nb-hero-y:-64px;
-  --nb-hero-symbole:none;   /* les emblèmes albertains à masque, retirés */
+  --nb-lys:none;
+  --nb-roc:none;
+  --nb-hero-fond:#1B449C;
+  --nb-or:#d8e4f9; --nb-or-fonce:#86aaee;   /* le bouton du héros, pâle sur l'accent */
+  --nb-hero-embleme:none;
+  --nb-hero-l:0px;  --nb-hero-ratio:1;
+  --nb-hero-x:0;  --nb-hero-y:0;
+  --nb-hero-symbole:none;
   --nb-hero-couleur:transparent;
-  --nb-boite-symbole:none;   /* idem : attend le symbole franco-néo-écossais */
+  --nb-boite-symbole:none;
   --nb-boite-couleur:#ffffff;
 
   --ink:#1d1f20;
@@ -59,14 +41,14 @@
   --slate:#5d5d60;
   --sur-clair:#243746;   /* le texte sur le « jaune » (bleu pâle en français) : bleu nuit */
   --sur-fonce:#ffffff;
-  --gold:#0033a0;
-  --gold-soft:#e8eefb;
-  --gold-bg:#0033a0;
-  --gold-hover:#00226b;
-  --gold-pale:#b9c8ee;
-  --gold-paler:#e8eefb;
+  --gold:#1B449C;
+  --gold-soft:#d8e4f9;
+  --gold-bg:#1B449C;
+  --gold-hover:#0a255d;
+  --gold-pale:#86aaee;
+  --gold-paler:#d8e4f9;
   --ink-bg:#243746;
-  --yellow:#e8eefb;
+  --yellow:#d8e4f9;
   --green:#2f7d2e;
   --green-soft:#dcf0db;
   --red:#ed3626;
@@ -77,7 +59,7 @@
 }
 /* Le sombre du cahier : un bleu nuit, pas un gris. */
 html[data-theme="dark"]{
-  --nb-rouge-encre:#ff8f7a;
+  --nb-rouge-encre:#86aaee;
   --nb-filet:rgba(255,255,255,.18);
   --ink:#f1f1f3;
   --ink-2:#c9cbd1;
@@ -87,14 +69,14 @@ html[data-theme="dark"]{
   --line:#f1f1f3;
   --line-soft:#2e3f4d;
   --slate:#9a9ea8;
-  --gold:#a9c0ff;
-  --gold-soft:#132a6b;
-  --gold-bg:#0033a0;
-  --gold-hover:#00226b;
-  --gold-pale:#b9c8ee;
-  --gold-paler:#e8eefb;
+  --gold:#86aaee;
+  --gold-soft:#1f2d46;
+  --gold-bg:#1B449C;
+  --gold-hover:#0a255d;
+  --gold-pale:#86aaee;
+  --gold-paler:#d8e4f9;
   --ink-bg:#243746;
-  --yellow:#e8eefb;
+  --yellow:#d8e4f9;
   --green:#7dd37a;
   --green-soft:#17351a;
   --red:#ff9a8c;
@@ -108,11 +90,11 @@ html[data-theme="dark"]{
 html[data-theme="dark"] .band-yellow{
   --ink:#1d1f20; --ink-2:#424244; --line:#1d1f20; --line-soft:#e1e1e4;
   --slate:#5d5d60; --card:#ffffff; --paper:#f2f2f3; --paper-2:#f8f8f9;
-  --gold:#0033a0; --gold-soft:#e8eefb;
+  --gold:#1B449C; --gold-soft:#d8e4f9;
   --green:#2f7d2e; --green-soft:#dcf0db; --red:#ed3626; --red-soft:#fde0dd;
   --nb-filet:rgba(29,31,32,.16);
 }
-html[data-theme="dark"] .band-blue{ --slate:#c3ccd4; --gold:#b9c8ee; }
+html[data-theme="dark"] .band-blue{ --slate:#c3ccd4; --gold:#86aaee; }
 
 /* ---------- 3. LES FILETS ---------- */
 /* ==== FILETS : début (généré par scripts/nb-filets.js, ne pas modifier à la main) ==== */
@@ -440,12 +422,7 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 @media (max-width:900px){ #view-apercu .hero-manifesto p{font-size:19px;} }
 /* Ce que le site cherche à faire, surligné au marqueur jaune (Martin, 8 nov. 2026). */
 #view-apercu .hero-manifesto p b{font-weight:700; color:var(--nb-bleu-nuit); background:linear-gradient(transparent 12%, var(--nb-surligne) 12%, var(--nb-surligne) 92%, transparent 92%); padding:0 3px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
-/* Le bouton principal du héros (18 déc. 2026, Martin : l'orange brique #e4002b était « laid »).
-   Il prend maintenant #ffa400, l'orange doré du trident de commun/trident-ns.svg, le triangle
-   posé juste à sa gauche dans le même héros. L'encre passe au bleu nuit : du blanc sur cet
-   orange tomberait à 2,1:1, illisible, alors que le bleu nuit donne 7:1.
-   --nb-rouge n'est PAS touché : il peint aussi la bande des chiffres, en texte blanc sur fond
-   plein, qui deviendrait illisible du même coup. */
+/* Le bouton principal du héros : pâle (--nb-or) sur l'accent, encre bleu nuit. */
 #view-apercu .hero-cta{
   background:var(--nb-or); color:var(--nb-bleu-nuit); border:0; box-shadow:none; padding:12px 22px;
   font-family:var(--nb-titre); font-weight:600; font-size:16px; letter-spacing:.04em;
@@ -680,7 +657,7 @@ html[data-theme="dark"] #band-mission .compare-col.compare-nous{border-left-colo
 .nb-ligne > summary::-webkit-details-marker{display:none;}
 .nb-ligne-num{font-family:var(--nb-titre); font-weight:600; font-size:24px; color:var(--nb-bleu); white-space:nowrap;}
 .nb-ligne-titre{font-size:16px; font-weight:500; line-height:1.45; color:var(--ink);}
-.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#e8eefb; color:#00226b;}
+.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:var(--gold-paler); color:var(--gold-hover);}
 .nb-ligne-etape sup{font-size:.75em; line-height:0; text-transform:none;}
 .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 .nb-ligne-arret{background:#fbe6ee; color:#9c2049;}
@@ -752,62 +729,10 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .lang-drapeaux:hover{border-color:var(--gold);}
 .lang-drapeaux:hover .lg{color:var(--gold);}
 
-/* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU NOUVEAU-BRUNSWICK (Martin, 9 nov. 2026) ----------
-   ALBERTA : l'anglais prend le bleu (#0033a0) et l'or (#ffd100) officiels du drapeau de
-   l'Alberta ; les jetons --nb-rouge* portent aussi le bleu. Tout passe par html[lang="en"], que dq.js
-   tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
-html[lang="en"]{
-  /* L'affiche en anglais : le cramoisi du drapeau de la Nouvelle-Écosse, avec son trident
-     et sa flèche. Les deux sont peints EN OR : le trident est rouge sur le drapeau, donc
-     invisible sur une affiche cramoisie, et en blanc il disparaîtrait sur la colonne blanche
-     qu'il traverse. L'or tient sur les deux fonds. */
-  --nb-hero-fond:#ba0c2f;
-  /* L'orange du trident (trident-ns.svg), repris par le bouton du héros. */
-  --nb-or:#ffa400; --nb-or-fonce:#e08c00;
-  --nb-hero-embleme:url('/commun/trident-ns.svg');
-  --nb-hero-l:370px;  --nb-hero-ratio:1.237;   /* le trident : 24494 × 19800 */
-  --nb-hero-x:-45px;  --nb-hero-y:-54px;
-  --nb-rouge-encre:#0033a0;
-  --nb-bleu:#0033a0;
-  --nb-bleu-fonce:#00226b;
-  --nb-bleu-nuit:#243746;
-  --nb-rouge:#e4002b;
-  --nb-rouge-fonce:#9a001c;
-  --nb-jaune:#ffd100;
-  --yellow:#ffd100;
-  --sur-clair:#1d1f20;
-  --gold:#0033a0;
-  --gold-soft:#e8eefb;
-  --gold-bg:#0033a0;
-  --gold-hover:#00226b;
-  --gold-pale:#b9c8ee;
-  --gold-paler:#e8eefb;
-  --ink-bg:#243746;
-  --nb-surligne:#ffd100;
-  --nb-hero-symbole:none;
-  --nb-hero-couleur:#ffffff;
-  --nb-boite-symbole:none;
-  --nb-boite-couleur:#ffffff;
-}
-/* Theme sombre, version anglaise (18 dec. 2026, Martin : « garde celle de fr »). L'anglais avait
-   ses propres fonds, dans un gris neutre, alors que le francais est en bleu nuit. Les deux
-   versions d'une meme page changeaient de teinte avec la langue. Tout ce qui doublait le bloc
-   francais est retire : l'anglais en herite maintenant. Ne restent ici que les jetons propres a
-   sa palette, le rouge etant sa couleur d'accent la ou le francais a le bleu. */
-html[lang="en"][data-theme="dark"]{
-  --gold:#a9c0ff;
-  --gold-bg:#0033a0;
-  --gold-hover:#00226b;
-  /* Ces trois-la doivent etre redits ici. Le bloc html[lang="en"] du theme CLAIR a la meme
-     specificite que html[data-theme="dark"] et vient apres lui dans le fichier, alors il
-     gagnait : en anglais sombre, --gold-soft restait un bleu pale et --yellow le jaune du
-     drapeau, tous deux poses sur des fonds sombres. Valeurs du francais. */
-  --gold-soft:#132a6b;
-  --nb-rouge-encre:#ff8f7a;
-  --yellow:#e8eefb;
-}
-html[lang="en"][data-theme="dark"] .band-yellow{--gold:#0033a0; --gold-soft:#e8eefb;}
-html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffd100;}
+/* ---------- L'ANGLAIS A LES MÊMES COULEURS QUE LE FRANÇAIS (N.-É., 21 déc. 2026) ----------
+   Terre-Neuve peignait l'anglais en cramoisi avec le trident et le français en bleu avec la
+   voile : deux drapeaux, deux affiches. La Nouvelle-Écosse n'a pas de design livré : une seule
+   palette, celle de :root, dans les deux langues. Les blocs html[lang="en"] sont partis. */
 
 /* Le lien LinkedIn, sous le mot de Martin. */
 .createur-lien{margin:18px 0 0;}
@@ -821,30 +746,21 @@ html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffd100;}
    en français, il en restait un carré bleu plein (Martin, 20 déc. 2026). */
 .brand-text .brand-title::before{content:none;}
 
-/* L'affiche : chiffres sur l'or, chapô sans surligneur. Le champ et l'emblème changent avec la
-   langue (--nb-hero-fond, --nb-hero-embleme et les quatre mesures). */
-html[lang="en"] .nb-boite.promo-accueil::after{top:-6px; right:-10px; width:130px; height:65px;}
-html[lang="en"] #view-apercu .hero-manifesto p b{background:none; padding:0; color:var(--ink);}
-html[lang="en"] #view-apercu .stat-band{background:#003865; color:#fff;}
-html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(255,255,255,.28);}
-html[lang="en"] #view-apercu .stat-cell b,
-html[lang="en"] #view-apercu .stat-cell span{color:#fff;}
-
 /* Le bandeau d'état : jaune pâle, texte rouge foncé. */
 html[lang="en"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:#00226b;}
+html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:var(--gold-hover);}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#44464a;}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat,
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#f0f0f1;}
 
 /* Les étapes des projets récents : pastille jaune pâle. */
-html[lang="en"] .nb-ligne-etape{background:#e8eefb; color:#00226b;}
+html[lang="en"] .nb-ligne-etape{background:var(--gold-paler); color:var(--gold-hover);}
 html[lang="en"] .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 
 /* Les deux boîtes : la commandite en or. */
 html[lang="en"] .nb-boite.promo-accueil .promo-compte .account-btn{background:transparent;}
 html[lang="en"] .nb-boite.nb-commandite{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:#00226b;}
+html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:var(--gold-hover);}
 html[lang="en"] .nb-boite.nb-commandite h2,
 html[lang="en"] .nb-boite.nb-commandite .promo-texte,
 html[lang="en"] .nb-commandite-villes{color:#1d1f20;}
@@ -853,7 +769,7 @@ html[lang="en"] #view-apercu .nb-boite.nb-commandite .hero-cta:hover{background:
 
 /* Le pied : filet rouge à gauche, jaune à droite. */
 html[lang="en"] footer::before{background:linear-gradient(90deg, var(--nb-rouge) 0 33.333%, transparent 33.333% 66.666%, var(--nb-jaune) 66.666%);}
-html[lang="en"][data-theme="dark"] .nb-ligne-sur{color:#f9ae5f;}
+html[lang="en"][data-theme="dark"] .nb-ligne-sur{color:#86aaee;}
 
 /* « Cities » à côté du nom, en anglais : la pastille rouge, plus grosse (Martin). */
 html[lang="en"] .brand .city-flip{height:32px; padding:0 16px; border-radius:16px !important; font-size:13px; gap:7px;}
@@ -924,7 +840,7 @@ html[data-theme="dark"] #view-apercu .ch-badge.ch-rang{color:var(--gold);}
 #band-actu .nb-motion-source a{color:var(--nb-bleu);}
 
 /* Alberta FR, thème sombre : le surligneur passe au bleu vif, texte blanc (le bleu pâle manquait de contraste). */
-html[data-theme="dark"]:not([lang="en"]){--nb-surligne:#ed3626;}
+html[data-theme="dark"]:not([lang="en"]){--nb-surligne:#86aaee;}
 html[data-theme="dark"]:not([lang="en"]) #view-apercu .hero-manifesto p b{color:#fff;}
 
 /* La fleur de lys franco-albertaine est retirée : c'était un aplat BLANC découpé par --nb-lys, et

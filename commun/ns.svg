@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierNovaScotia">
   <!--
-    Monogramme NL, la marque de DossierNovaScotia (17 décembre 2026).
-      tuile   #ba0c2f  le cramoisi néo-écossais : tient sur barre d'onglets claire ET sombre
-      lettres #f2f0ea  le crème du papier : 5,8:1 sur le cramoisi
-      bandeau #ffa400  l'or du trident : 3,3:1 sur le cramoisi
+    Monogramme NS, la marque de DossierNovaScotia (21 décembre 2026).
+      tuile   #1B449C  le bleu du sautoir du drapeau de la Nouvelle-Écosse
+      lettres #f2f0ea  le crème du papier : 7,2:1 sur le bleu
+      bandeau #d8e4f9  le bleu pâle de la charte
     Refait par scripts/fabriquer-images.mjs, pas à la main.
   -->
-  <rect width="64" height="64" fill="#ba0c2f"/>
-  <g fill="#f2f0ea" transform="translate(8,9)">
+  <rect width="64" height="64" fill="#1B449C"/>
+  <g fill="#f2f0ea" transform="translate(7,9)">
     <!-- N : hampe gauche, diagonale, hampe droite. -->
     <path d="M0,0 H8 L19,20 V0 H26 V34 H18 L7,14 V34 H0 Z"/>
-    <!-- L : hampe et pied. -->
-    <path d="M31,0 H38 V27 H48 V34 H31 Z"/>
+    <!-- S : deux arcs, tracé en polygone pour tenir à 16 px. -->
+    <path d="M50,9 Q50,0 40,0 Q31,0 31,9 Q31,15 39,18 L43,19.5 Q44,20 44,22 Q44,27 40,27 Q36,27 36,24 H30 Q30,34 40,34 Q50,34 50,24 Q50,17 42,14 L38,12.5 Q37,12 37,10 Q37,7 40,7 Q43,7 44,9 Z"/>
   </g>
-  <rect y="52" width="64" height="12" fill="#ffa400"/>
+  <rect y="52" width="64" height="12" fill="#d8e4f9"/>
 </svg>

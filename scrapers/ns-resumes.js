@@ -51,9 +51,9 @@ const VERSION_CONSIGNE = 3;        // à incrémenter quand la consigne change
 // la fin du projet puis recopient la loi en vigueur, donc de s'en méfier. Mesuré sur les 42 textes
 // de N.-É. : elles sont AVANT « BE IT ENACTED » dans 40 cas, jamais après. Elles décrivent ce
 // que le projet ferait, donc la v1 écartait la meilleure source.
-// v3 (18 déc. 2026) : le premier lot d'essai a écrit « Assemblée législative », le terme du Québec.
-// Le site dit « Assemblée législative » 468 fois. Le nom est maintenant fixé dans la consigne.
-const MAX_SIGNES = 60000;
+// v3 (18 déc. 2026, T.-N.-L.) : le premier lot d'essai avait écrit le terme du Québec ; le nom de
+// l'assemblée est fixé dans la consigne. En Nouvelle-Écosse : « Assemblée législative ».
+const MAX_SIGNES = Infinity;   // aucun plafond : la N.-É. a peu de très longs projets, et Martin a tranché pour « sans plafond »
 const MAX_PUCES = 7;
 const MAX_JETONS_SORTIE = 2000;    // deux listes de puces et un titre : jamais coupé au milieu
 const TARIF = { entree: 3, sortie: 15 };   // $ US par million de jetons, pour l'estimation seulement
@@ -68,7 +68,7 @@ Format, for each language:
 - No introduction, no conclusion, no heading — bullets only.
 - The French and English bullets say the same things, in the same order.
 - In French, translate the names of Nova Scotia acts and bodies into plain French when the translation is obvious; otherwise keep the English name.
-- In French, the legislature is ALWAYS called « Assemblée législative » (the House of Assembly). Never « Assemblée législative », never « Assemblée nationale » — those are other provinces. Someone appointed by it is « haut fonctionnaire de l’Assemblée législative ».
+- In French, the legislature is ALWAYS called « Assemblée législative » (the House of Assembly). Never « Chambre d'assemblée », never « Assemblée nationale » — those are other provinces. Someone appointed by it is « haut fonctionnaire de l’Assemblée législative ».
 
 French title (titre_fr): a faithful French translation of the English title, without the bill number, in Canadian legislative style (« Loi modifiant… », « Loi de 2026 sur… »).
 

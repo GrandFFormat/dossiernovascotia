@@ -173,7 +173,7 @@ export function plierNom(nom) {
 }
 
 /** Les titres que nslegislature.ca intercale dans un nom (« Adams, Hon. Barbara », « Hon. Iain Rankin »). */
-const TITRES = /^(Hon\.?|Honourable|The Honourable|K\.C\.|Q\.C\.|C\.M\.|O\.C\.|M\.D\.|Ph\.D\.|LL\.D\.|Dr\.?|Mr\.?|Mrs\.?|Ms\.?|Premier)$/i;
+const TITRES = /^(The|Hon\.?|Honourable|The Honourable|K\.C\.|Q\.C\.|C\.M\.|O\.C\.|M\.D\.|Ph\.D\.|LL\.D\.|Dr\.?|Mr\.?|Mrs\.?|Ms\.?|Premier)$/i;
 
 /** Retire les titres de courtoisie d'un nom déjà dans l'ordre courant : « Hon. Brian Comer » → « Brian Comer ». */
 export function sansTitres(nom) {
