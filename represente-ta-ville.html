@@ -272,39 +272,41 @@ function goToFederal(evt){
         </details>
 
 
-        <!-- Nouvelle-Écosse (20 déc. 2026, à la demande de Martin) : les quinze municipalités les
-             plus peuplées, recensement de 2021 (Statistique Canada, lu sur la liste des municipalités de
-             Wikipédia). robots.txt relevé le 20 déc. 2026 avec l'agent du site (dossier-novascotia-scraper) :
-             Stephenville (stephenville.ca) nomme ClaudeBot avec Disallow: / ; Happy Valley-Goose Bay répond 403
-             même à robots.txt ; Labrador City (labradorcity.ca) ne répond pas (nom introuvable, www en erreur TLS).
-             townofstephenville.com et labcity.ca sont des sites piratés, pas ceux des villes.
-             Conditions d'utilisation PAS relevées : pas de marque Permission tant que ce n'est pas fait. -->
-        <details class="rtv-menu"><summary class="rtv-menu-titre"><span class="fr-txt">Les villes de la Nouvelle-Écosse et leurs prix</span><span class="en-txt">Nova Scotia cities and their prices</span></summary>
-        <p class="rtv-villes-titre"><b><span class="fr-txt">Les quinze plus grandes</span><span class="en-txt">The fifteen largest</span></b>
-          <span class="rtv-archaique-legende"><span class="fr-txt">Robots.txt relevé le 20 décembre 2026. Une ville sans marque peut se lire. Les conditions d’utilisation ne sont pas encore relevées et aucun greffe n’a donné d’accord écrit. Le prix affiché est celui de la grille.</span><span class="en-txt">Robots.txt surveyed 20 December 2026. A city with no mark can be read. The terms of use have not been checked yet and no clerk has given written permission. The price shown is the grid price.</span></span></p>
+        <!-- Nouvelle-Écosse (21 déc. 2026) : les douze municipalités les plus peuplées (recensement de 2021,
+             chiffres lus sur la liste des municipalités de Wikipédia, qui cite Statistique Canada ; statcan.gc.ca
+             refuse les robots, donc NON confirmés à la source) puis sept villes. robots.txt et conditions relevés le
+             21 déc. 2026 avec l'agent du site : Lunenburg (district) et Bridgewater interdisent leurs dossiers d'ordres
+             du jour ; Annapolis et Kentville nomment ClaudeBot et les robots d'IA avec Disallow: / ; Kentville interdit
+             aussi la distribution dans ses conditions. Aucun greffe n'a donné d'accord écrit. -->
+        <details class="rtv-menu"><summary class="rtv-menu-titre"><span class="fr-txt">Les municipalités de la Nouvelle-Écosse et leurs prix</span><span class="en-txt">Nova Scotia municipalities and their prices</span></summary>
+        <p class="rtv-villes-titre"><b><span class="fr-txt">Les douze plus peuplées, puis sept villes</span><span class="en-txt">The twelve most populous, then seven towns</span></b>
+          <span class="rtv-archaique-legende"><span class="fr-txt">Robots.txt et conditions relevés le 21 décembre 2026. Une municipalité sans marque peut se lire. Aucun greffe n’a donné d’accord écrit. Le prix affiché est celui de la grille.</span><span class="en-txt">Robots.txt and terms surveyed 21 December 2026. A municipality with no mark can be read. No clerk has given written permission. The price shown is the grid price.</span></span></p>
         <table class="rtv-villes">
-          <tr><th>#</th><th><span class="fr-txt">Ville</span><span class="en-txt">City</span></th><th><span class="fr-txt">Population (2021)</span><span class="en-txt">Population (2021)</span></th><th><span class="fr-txt">Prix par mois</span><span class="en-txt">Price per month</span></th></tr>
-          <tr><td>1</td><td>St. John's</td><td><span class="fr-txt">110 525</span><span class="en-txt">110,525</span></td><td><span class="fr-txt">100 $</span><span class="en-txt">$100</span></td></tr>
-          <tr><td>2</td><td>Conception Bay South</td><td><span class="fr-txt">27 168</span><span class="en-txt">27,168</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr><td>3</td><td>Paradise</td><td><span class="fr-txt">22 957</span><span class="en-txt">22,957</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr><td>4</td><td>Mount Pearl</td><td><span class="fr-txt">22 477</span><span class="en-txt">22,477</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr><td>5</td><td>Corner Brook</td><td><span class="fr-txt">19 333</span><span class="en-txt">19,333</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr><td>6</td><td>Grand Falls-Windsor</td><td><span class="fr-txt">13 853</span><span class="en-txt">13,853</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr><td>7</td><td>Gander</td><td><span class="fr-txt">11 880</span><span class="en-txt">11,880</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr><td>8</td><td>Portugal Cove–St. Philip's</td><td><span class="fr-txt">8 415</span><span class="en-txt">8,415</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr class="rtv-bloquee"><td>9</td><td>Happy Valley-Goose Bay</td><td><span class="fr-txt">8 040</span><span class="en-txt">8,040</span></td><td><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span></td></tr>
-          <tr><td>10</td><td>Torbay</td><td><span class="fr-txt">7 852</span><span class="en-txt">7,852</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr class="rtv-bloquee"><td>11</td><td>Labrador City</td><td><span class="fr-txt">7 412</span><span class="en-txt">7,412</span></td><td><span class="rtv-etat"><span class="fr-txt">Injoignable</span><span class="en-txt">Unreachable</span></span></td></tr>
-          <tr><td>12</td><td>Clarenville</td><td><span class="fr-txt">6 704</span><span class="en-txt">6,704</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr class="rtv-bloquee"><td>13</td><td>Stephenville</td><td><span class="fr-txt">6 540</span><span class="en-txt">6,540</span></td><td><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span></td></tr>
-          <tr><td>14</td><td>Bay Roberts</td><td><span class="fr-txt">5 974</span><span class="en-txt">5,974</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
-          <tr><td>15</td><td>Marystown</td><td><span class="fr-txt">5 204</span><span class="en-txt">5,204</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><th>#</th><th><span class="fr-txt">Municipalité</span><span class="en-txt">Municipality</span></th><th><span class="fr-txt">Population (2021)</span><span class="en-txt">Population (2021)</span></th><th><span class="fr-txt">Prix par mois</span><span class="en-txt">Price per month</span></th></tr>
+          <tr><td>1</td><td>Halifax (municipalité régionale)</td><td><span class="fr-txt">439 819</span><span class="en-txt">439,819</span></td><td><span class="fr-txt">200 $</span><span class="en-txt">$200</span></td></tr>
+          <tr><td>2</td><td>Cape Breton (municipalité régionale)</td><td><span class="fr-txt">93 694</span><span class="en-txt">93,694</span></td><td><span class="fr-txt">100 $</span><span class="en-txt">$100</span></td></tr>
+          <tr><td>3</td><td>Kings (comté)</td><td><span class="fr-txt">47 918</span><span class="en-txt">47,918</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>4</td><td>Colchester (comté)</td><td><span class="fr-txt">36 044</span><span class="en-txt">36,044</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr class="rtv-bloquee"><td>5</td><td>Lunenburg (district)</td><td><span class="fr-txt">25 545</span><span class="en-txt">25,545</span></td><td><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span></td></tr>
+          <tr><td>6</td><td>East Hants</td><td><span class="fr-txt">22 892</span><span class="en-txt">22,892</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>7</td><td>Pictou (comté)</td><td><span class="fr-txt">20 676</span><span class="en-txt">20,676</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>8</td><td>Cumberland (comté)</td><td><span class="fr-txt">19 964</span><span class="en-txt">19,964</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>9</td><td>West Hants (municipalité régionale)</td><td><span class="fr-txt">19 509</span><span class="en-txt">19,509</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr class="rtv-bloquee"><td>10</td><td>Annapolis (comté)</td><td><span class="fr-txt">18 834</span><span class="en-txt">18,834</span></td><td><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span></td></tr>
+          <tr><td>11</td><td>Antigonish (comté)</td><td><span class="fr-txt">15 101</span><span class="en-txt">15,101</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>12</td><td>Inverness (comté)</td><td><span class="fr-txt">13 239</span><span class="en-txt">13,239</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>13</td><td>Truro</td><td><span class="fr-txt">12 954</span><span class="en-txt">12,954</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>14</td><td>New Glasgow</td><td><span class="fr-txt">9 471</span><span class="en-txt">9,471</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>15</td><td>Amherst</td><td><span class="fr-txt">9 404</span><span class="en-txt">9,404</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr class="rtv-bloquee"><td>16</td><td>Bridgewater</td><td><span class="fr-txt">8 790</span><span class="en-txt">8,790</span></td><td><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span></td></tr>
+          <tr><td>17</td><td>Yarmouth (ville)</td><td><span class="fr-txt">6 829</span><span class="en-txt">6,829</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr class="rtv-bloquee"><td>18</td><td>Kentville</td><td><span class="fr-txt">6 630</span><span class="en-txt">6,630</span></td><td><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span></td></tr>
+          <tr><td>19</td><td>Antigonish (ville)</td><td><span class="fr-txt">4 656</span><span class="en-txt">4,656</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
         </table>
         <ul class="rtv-legende">
-          <li class="rtv-bloquee"><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span> <span class="fr-txt">le site de la Ville refuse la lecture automatique (robots.txt ou page de vérification). On ne contourne pas : on écrit au greffe pour demander l’accès.</span><span class="en-txt">the town’s website refuses automated reading (robots.txt or a challenge page). We do not work around it: we write to the clerk to ask for access.</span></li>
-          <li class="rtv-bloquee"><span class="rtv-etat"><span class="fr-txt">Injoignable</span><span class="en-txt">Unreachable</span></span> <span class="fr-txt">le site de la Ville ne répond pas. On écrit au greffe pour savoir où sont publiées ses séances.</span><span class="en-txt">the town’s website does not answer. We write to the clerk to find out where its meetings are published.</span></li>
+          <li class="rtv-bloquee"><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span> <span class="fr-txt">le site de la municipalité refuse la lecture automatique (robots.txt ou conditions d’utilisation). On ne contourne pas : on écrit au greffe pour demander l’accès.</span><span class="en-txt">the municipality’s website refuses automated reading (robots.txt or terms of use). We do not work around it: we write to the clerk to ask for access.</span></li>
         </ul>
-        <p class="rtv-note"><span class="fr-txt">Population du recensement de 2021 (Statistique Canada). Une ville absente de cette liste compte moins de 50&nbsp;000 habitant·e·s, à 50&nbsp;$ par mois.</span><span class="en-txt">Population from the 2021 Census of Canada (Statistics Canada). Any town not on this list has fewer than 50,000 people, at $50 a month.</span></p>
+        <p class="rtv-note"><span class="fr-txt">Population du recensement de 2021, lue sur Wikipédia (qui cite Statistique Canada), à confirmer. Une municipalité absente de cette liste compte moins de 50&nbsp;000 habitant·e·s, à 50&nbsp;$ par mois.</span><span class="en-txt">Population from the 2021 Census, read on Wikipedia (which cites Statistics Canada), to be confirmed. Any municipality not on this list has fewer than 50,000 people, at $50 a month.</span></p>
         </details>
 
         <details class="rtv-menu"><summary class="rtv-menu-titre"><span class="fr-txt">Conditions</span><span class="en-txt">Terms</span></summary>

@@ -37,7 +37,7 @@
 })();
 </script>
 <title>Le Conseil exécutif de N.-É. — DossierNovaScotia</title>
-<meta name="description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 40 député·e·s de l’Assemblée législative, parti par parti.">
+<meta name="description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
 <link rel="canonical" href="https://dossiernovascotia.ca/ministres">
 <link rel="alternate" hreflang="fr-CA" href="https://dossiernovascotia.ca/ministres">
 <link rel="alternate" hreflang="en-CA" href="https://dossiernovascotia.ca/en/ministres">
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="DossierNovaScotia">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Le Conseil exécutif de N.-É. — DossierNovaScotia">
-<meta property="og:description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 40 député·e·s de l’Assemblée législative, parti par parti.">
+<meta property="og:description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
 <meta property="og:url" content="https://dossiernovascotia.ca/ministres">
 <meta property="og:image" content="https://dossiernovascotia.ca/dossiernovascotia-partage.png">
 <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Le Conseil exécutif de N.-É. — DossierNovaScotia">
-<meta name="twitter:description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 40 député·e·s de l’Assemblée législative, parti par parti.">
+<meta name="twitter:description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
 <meta name="twitter:image" content="https://dossiernovascotia.ca/dossiernovascotia-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/ns.svg">
@@ -290,17 +290,17 @@ function goToFederal(evt){
         <b class="lp-titre" data-i18n="lp.titre">Lire la présence aux votes</b>
         <a class="lp-lien" href="/lexique" data-i18n="lp.lien">Définition complète → Lexique</a>
       </div>
-      <p class="lp-formule" data-i18n="lp.formule"><b>93 %</b> : sur les votes par appel nominal relevés depuis son premier vote de la législature, la personne s'est levée dans 93 % d'entre eux — pour ou contre, peu importe le sens.</p>
+      <p class="lp-formule" data-i18n="lp.formule"><b>93 %</b> : sur les votes par appel nominal relevés depuis le début de la législature, la personne s'est levée dans 93 % d'entre eux — pour ou contre, peu importe le sens.</p>
       <div class="lp-echelle" id="lpEchelle"></div>
       <ul class="lp-notes">
-        <li data-i18n="lp.debut">Le compte part du premier vote de chacun : une personne élue en cours de mandat n'est pas comptée absente des votes tenus avant son arrivée.</li>
+        <li data-i18n="lp.debut">Le compte part du premier vote nominatif de la législature. Pour une personne élue en cours de mandat, il part de son arrivée.</li>
         <li data-i18n="lp.pres"><b>—</b> : la présidence de l'Assemblée*, qui ne se lève dans aucun des votes relevés. Un taux ne voudrait rien dire pour elle.</li>
         <li data-i18n="lp.comite">Un vote qu'une personne a <b>présidé</b> ne compte pas dans son total : ni l'Assemblée, ni le comité plénier, que préside un·e autre député·e. C'est pourquoi le dénominateur d'une personne peut être plus bas que celui d'une autre.</li>
         <li data-i18n="lp.nd"><b>n/d</b> : aucun vote enregistré pour cette personne.</li>
         <li data-i18n="lp.officiel">Ce n'est pas une mesure officielle : l'Assemblée ne publie pas d'assiduité et un vote manqué n'en dit pas la raison.</li>
       </ul>
       <p class="lp-asterisque" data-i18n="lp.aster">* La présidence de l'Assemblée n'est pas la même chose que le ou la première ministre : elle dirige les débats et reste neutre, alors que le ou la première ministre dirige le gouvernement et vote comme les autres élu·e·s. <a href="/lexique#role-presidence">Voir la présidence de l'Assemblée dans le Lexique →</a></p>
-      <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Pour la législature en cours, les votes nominatifs ne sont publiés que dans le Hansard, en prose. On les y relève séance par séance, mais la plupart des projets de loi sont adoptés de vive voix : <b>les taux ci-dessus ne portent que sur les votes par appel nominal</b>, pas sur la présence en Chambre.</p>
+      <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Pour la législature en cours, les votes nominatifs sont lus dans le Hansard, séance par séance. La plupart des projets de loi sont adoptés de vive voix : <b>les taux ci-dessus ne portent que sur les votes par appel nominal</b>, pas sur la présence en Chambre.</p>
     </div>
 
     <div class="role-group-title" id="combinedTitle" style="display:none;"></div>
@@ -311,27 +311,34 @@ function goToFederal(evt){
            d'abord ; un second clic sur la flèche active revient à l'ordre habituel. Remplie par
            updateMinistresSortLabel (commun/dq.js). -->
       <div class="tri-vote-rang"><h2 data-i18n="h.ministres2">Les ministres</h2><span class="tri-vote" id="triVoteMinistres"></span></div>
-      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction (novascotia.ca)</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
+      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction (nslegislature.ca)</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
     </div>
     <div class="grid" id="ministresGrid"></div>
     <div class="prerendu" data-prerendu="ministers">
       <ul aria-label="Conseil exécutif">
-        <li><b><a href="/ministres/tony-wakeham">Tony Wakeham</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/andrea-barbour">Andrea Barbour</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/paul-dinn">Paul Dinn</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/lela-evans">Lela Evans</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/pleaman-forsey">Pleaman Forsey</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/mike-goosney">Mike Goosney</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/loyola-o-driscoll">Loyola O'Driscoll</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/helen-conway-ottenheimer">Helen Conway Ottenheimer</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/lin-paddock">Lin Paddock</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/craig-pardy">Craig Pardy</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/lloyd-parrott">Lloyd Parrott</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/barry-petten">Barry Petten</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/chris-tibbs">Chris Tibbs</a></b> —  <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/joedy-wall">Joedy Wall</a></b> —  <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/tim-houston">Tim Houston</a></b> — Premier · President of the Executive Council · Minister of Intergovernmental Affairs · Minister of Energy · Minister of Trade <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/barbara-adams">Barbara Adams</a></b> — Deputy Premier · Deputy President of the Executive Council · Minister of Seniors and Long-term Care · Minister responsible for Military Relations <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/scott-armstrong">Scott Armstrong</a></b> — Attorney General and Minister of Justice · Provincial Secretary · Minister of Equity and Anti-Racism <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/brian-comer">Brian Comer</a></b> — Minister of Addictions and Mental Health <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/susan-corkum-greek">Susan Corkum-Greek</a></b> — Minister of Opportunities and Social Development <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/twila-grosse">Twila Grosse</a></b> — Minister of African Nova Scotian Affairs · Minister of the Public Service Commission <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/timothy-halman">Timothy Halman</a></b> — Minister of Environment and Climate Change · Minister of Service Efficiency · Chair of Treasury and Policy Board <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/colton-leblanc">Colton LeBlanc</a></b> — Minister of Growth, Development and Defence Industries · Minister of Acadian Affairs and Francophonie <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/john-a-macdonald">John A. MacDonald</a></b> — Minister of Municipal Affairs <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/brendan-maguire">Brendan Maguire</a></b> — Minister of Education and Early Childhood Development <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/leah-martin">Leah Martin</a></b> — Minister of Communications · Minister responsible for L'nu Affairs · Minister responsible for the Advisory Council on the Status of Women Act · Minister responsible for Youth <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/kim-masland">Kim Masland</a></b> — Minister of Emergency Management <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/greg-morrow">Greg Morrow</a></b> — Minister of Agriculture <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/dave-ritcey">Dave Ritcey</a></b> — Minister of Communities, Culture, Tourism and Heritage · Minister of Gaelic Affairs <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/tory-rushton">Tory Rushton</a></b> — Minister of Natural Resources <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/kent-smith">Kent Smith</a></b> — Minister of Fisheries and Aquaculture <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/michelle-thompson">Michelle Thompson</a></b> — Minister of Health and Wellness · Minister responsible for the Office of Healthcare Professionals Recruitment · Minister responsible for Healthcare Redevelopment <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/fred-tilley">Fred Tilley</a></b> — Minister of Public Works <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/john-white">John White</a></b> — Minister of Housing <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/brian-wong">Brian Wong</a></b> — Minister of Advanced Education <span class="pr-meta">(PC)</span></li>
+        <li><b><a href="/ministres/nolan-young">Nolan Young</a></b> — Minister of Labour, Skills and Immigration <span class="pr-meta">(PC)</span></li>
       </ul>
-      <p class="pr-note">Le Conseil exécutif de la Nouvelle-Écosse compte 14 membres, dont Tony Wakeham,  (au 21 décembre 2026). Source officielle : <a href="https://novascotia.ca/cabinet-ministers/" rel="noopener">novascotia.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Le Conseil exécutif de la Nouvelle-Écosse compte 21 membres, dont Tim Houston, Premier (au 21 décembre 2026). Source officielle : <a href="https://nslegislature.ca/members/profiles-table" rel="noopener">nslegislature.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
 
     <!-- N.-B. (Martin, 7 nov. 2026) : pas de bande « Finances publiques » : ses données sont celles de
@@ -344,34 +351,43 @@ function goToFederal(evt){
     <div class="grid" id="deputesList"></div>
     <div class="prerendu" data-prerendu="deputesRaw">
       <ul aria-label="Le reste de l’Assemblée">
-        <li>Riley Balsom — Carbonear - Trinity - Bay de Verde <span class="pr-meta">(PC)</span></li>
-        <li>Mark Butt — Lewisporte - Twillingate <span class="pr-meta">(PC)</span></li>
-        <li>Hal Cormier — St. George's - Humber <span class="pr-meta">(PC)</span></li>
-        <li>Bernard Davis — Virginia Waters - Pleasantville <span class="pr-meta">(LIB)</span></li>
-        <li>Lisa Dempster — Cartwright - L'Anse au Clair <span class="pr-meta">(LIB)</span></li>
-        <li>James Dinn — St. John's Centre <span class="pr-meta">(NPD)</span></li>
-        <li>Jeff Dwyer — Placentia West - Bellevue <span class="pr-meta">(PC)</span></li>
-        <li>Bettina Ford — Gander <span class="pr-meta">(LIB)</span></li>
-        <li>Sherry Gambin-Walsh — Placentia - St. Mary's <span class="pr-meta">(LIB)</span></li>
-        <li>John Hogan — Windsor Lake <span class="pr-meta">(LIB)</span></li>
-        <li>Fred Hutton — Conception Bay East - Bell Island <span class="pr-meta">(LIB)</span></li>
-        <li>Eddie Joyce — Humber - Bay of Islands <span class="pr-meta">(IND)</span></li>
-        <li>Michael King — Burgeo - La Poile <span class="pr-meta">(LIB)</span></li>
-        <li>Jamie Korab — Waterford Valley <span class="pr-meta">(LIB)</span></li>
-        <li>Paul Lane — Mount Pearl - Southlands <span class="pr-meta">(IND)</span></li>
-        <li>Elvis Loveless — Fortune Bay - Cape La Hune <span class="pr-meta">(LIB)</span></li>
-        <li>Jim McKenna — Fogo Island - Cape Freels <span class="pr-meta">(PC)</span></li>
-        <li>Sheilagh O'Leary — St. John's East - Quidi Vidi <span class="pr-meta">(NPD)</span></li>
-        <li>Jim Parsons — Corner Brook <span class="pr-meta">(LIB)</span></li>
-        <li>Pam Parsons — Harbour Grace - Port de Grave <span class="pr-meta">(LIB)</span></li>
-        <li>Paul Pike — Burin - Grand Bank <span class="pr-meta">(LIB)</span></li>
-        <li>Joseph Power — Labrador West <span class="pr-meta">(PC)</span></li>
-        <li>Keith Russell — Lake Melville <span class="pr-meta">(IND)</span></li>
-        <li>Sarah Stoodley — Mount Scio <span class="pr-meta">(LIB)</span></li>
-        <li>Lucy Stoyles — Mount Pearl North <span class="pr-meta">(LIB)</span></li>
-        <li>Keith White — St. John's West <span class="pr-meta">(LIB)</span></li>
+        <li>Jill Balser — Digby-Annapolis <span class="pr-meta">(PC)</span></li>
+        <li>Danielle Barkhouse — Chester-St. Margaret's <span class="pr-meta">(PC)</span></li>
+        <li>Trevor Boudreau — Richmond <span class="pr-meta">(PC)</span></li>
+        <li>Claude Bourgeois — Chéticamp-Margarees-Pleasant Bay <span class="pr-meta">(PC)</span></li>
+        <li>David Bowlby — Annapolis <span class="pr-meta">(PC)</span></li>
+        <li>Rick Burns — Hammonds Plains-Lucasville <span class="pr-meta">(PC)</span></li>
+        <li>Claudia Chender — Dartmouth South <span class="pr-meta">(NPD)</span></li>
+        <li>Kendra Coombes — Cape Breton Centre-Whitney Pier <span class="pr-meta">(NPD)</span></li>
+        <li>Becky Druhan — Lunenburg West <span class="pr-meta">(LIB)</span></li>
+        <li>Adegoke Fadare — Clayton Park West <span class="pr-meta">(PC)</span></li>
+        <li>Krista Gallagher — Halifax Chebucto <span class="pr-meta">(NPD)</span></li>
+        <li>Lina Hamid — Fairview-Clayton Park <span class="pr-meta">(NPD)</span></li>
+        <li>Suzy Hansen — Halifax Needham <span class="pr-meta">(NPD)</span></li>
+        <li>Nick Hilton — Yarmouth <span class="pr-meta">(PC)</span></li>
+        <li>Brad Johns — Sackville-Uniacke <span class="pr-meta">(PC)</span></li>
+        <li>Lisa Lachance — Halifax Citadel-Sable Island <span class="pr-meta">(NPD)</span></li>
+        <li>Susan Leblanc — Dartmouth North <span class="pr-meta">(NPD)</span></li>
+        <li>John Lohr — Kings North <span class="pr-meta">(PC)</span></li>
+        <li>Danny MacGillivray — Pictou Centre <span class="pr-meta">(PC)</span></li>
+        <li>Marco MacLeod — Pictou West <span class="pr-meta">(PC)</span></li>
+        <li>Kyle MacQuarrie — Inverness <span class="pr-meta">(PC)</span></li>
+        <li>Brad McGowan — Cole Harbour-Dartmouth <span class="pr-meta">(PC)</span></li>
+        <li>Derek Mombourquette — Sydney-Membertou <span class="pr-meta">(LIB)</span></li>
+        <li>Tim Outhit — Bedford Basin <span class="pr-meta">(PC)</span></li>
+        <li>Chris Palmer — Kings West <span class="pr-meta">(PC)</span></li>
+        <li>Iain Rankin — Timberlea-Prospect <span class="pr-meta">(LIB)</span></li>
+        <li>Ryan Robicheau — Clare <span class="pr-meta">(PC)</span></li>
+        <li>Melissa Sheehy-Richard — Hants West <span class="pr-meta">(PC)</span></li>
+        <li>Elizabeth Smith-McCrossin — Cumberland North <span class="pr-meta">(IND)</span></li>
+        <li>Damian Stoilov — Bedford South <span class="pr-meta">(PC)</span></li>
+        <li>Tom Taggart — Colchester North <span class="pr-meta">(PC)</span></li>
+        <li>Dianne Timmins — Victoria-The Lakes <span class="pr-meta">(PC)</span></li>
+        <li>Julie Vanexan — Kings South <span class="pr-meta">(PC)</span></li>
+        <li>Rod Wilson — Halifax Armdale <span class="pr-meta">(NPD)</span></li>
+        <li>Paul Wozney — Sackville-Cobequid <span class="pr-meta">(NPD)</span></li>
       </ul>
-      <p class="pr-note">Les 26 autres député·e·s. Source officielle : <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Les 35 autres député·e·s. Source officielle : <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
     <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Ces entrées viennent directement de la liste officielle des député·e·s en fonction à l’Assemblée législative de la Nouvelle-Écosse. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
   </section>

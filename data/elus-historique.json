@@ -1,3 +1,228 @@
 {
- "elus": {}
+ "elus": {
+  "1": {
+   "name": "Barbara Adams",
+   "party": "PC"
+  },
+  "2": {
+   "name": "Scott Armstrong",
+   "party": "PC"
+  },
+  "3": {
+   "name": "Jill Balser",
+   "party": "PC"
+  },
+  "4": {
+   "name": "Danielle Barkhouse",
+   "party": "PC"
+  },
+  "5": {
+   "name": "Trevor Boudreau",
+   "party": "PC"
+  },
+  "6": {
+   "name": "Claude Bourgeois",
+   "party": "PC"
+  },
+  "7": {
+   "name": "David Bowlby",
+   "party": "PC"
+  },
+  "8": {
+   "name": "Rick Burns",
+   "party": "PC"
+  },
+  "9": {
+   "name": "Claudia Chender",
+   "party": "NPD"
+  },
+  "10": {
+   "name": "Brian Comer",
+   "party": "PC"
+  },
+  "11": {
+   "name": "Kendra Coombes",
+   "party": "NPD"
+  },
+  "12": {
+   "name": "Susan Corkum-Greek",
+   "party": "PC"
+  },
+  "13": {
+   "name": "Becky Druhan",
+   "party": "LIB"
+  },
+  "14": {
+   "name": "Adegoke Fadare",
+   "party": "PC"
+  },
+  "15": {
+   "name": "Krista Gallagher",
+   "party": "NPD"
+  },
+  "16": {
+   "name": "Twila Grosse",
+   "party": "PC"
+  },
+  "17": {
+   "name": "Timothy Halman",
+   "party": "PC"
+  },
+  "18": {
+   "name": "Lina Hamid",
+   "party": "NPD"
+  },
+  "19": {
+   "name": "Suzy Hansen",
+   "party": "NPD"
+  },
+  "20": {
+   "name": "Nick Hilton",
+   "party": "PC"
+  },
+  "21": {
+   "name": "Tim Houston",
+   "party": "PC"
+  },
+  "22": {
+   "name": "Brad Johns",
+   "party": "PC"
+  },
+  "23": {
+   "name": "Lisa Lachance",
+   "party": "NPD"
+  },
+  "24": {
+   "name": "Colton LeBlanc",
+   "party": "PC"
+  },
+  "25": {
+   "name": "Susan Leblanc",
+   "party": "NPD"
+  },
+  "26": {
+   "name": "John Lohr",
+   "party": "PC"
+  },
+  "27": {
+   "name": "John A. MacDonald",
+   "party": "PC"
+  },
+  "28": {
+   "name": "Danny MacGillivray",
+   "party": "PC"
+  },
+  "29": {
+   "name": "Marco MacLeod",
+   "party": "PC"
+  },
+  "30": {
+   "name": "Kyle MacQuarrie",
+   "party": "PC"
+  },
+  "31": {
+   "name": "Brendan Maguire",
+   "party": "PC"
+  },
+  "32": {
+   "name": "Leah Martin",
+   "party": "PC"
+  },
+  "33": {
+   "name": "Kim Masland",
+   "party": "PC"
+  },
+  "34": {
+   "name": "Brad McGowan",
+   "party": "PC"
+  },
+  "35": {
+   "name": "Derek Mombourquette",
+   "party": "LIB"
+  },
+  "36": {
+   "name": "Greg Morrow",
+   "party": "PC"
+  },
+  "37": {
+   "name": "Tim Outhit",
+   "party": "PC"
+  },
+  "38": {
+   "name": "Chris Palmer",
+   "party": "PC"
+  },
+  "39": {
+   "name": "Iain Rankin",
+   "party": "LIB"
+  },
+  "40": {
+   "name": "Dave Ritcey",
+   "party": "PC"
+  },
+  "41": {
+   "name": "Ryan Robicheau",
+   "party": "PC"
+  },
+  "42": {
+   "name": "Tory Rushton",
+   "party": "PC"
+  },
+  "43": {
+   "name": "Melissa Sheehy-Richard",
+   "party": "PC"
+  },
+  "44": {
+   "name": "Kent Smith",
+   "party": "PC"
+  },
+  "45": {
+   "name": "Elizabeth Smith-McCrossin",
+   "party": "IND"
+  },
+  "46": {
+   "name": "Damian Stoilov",
+   "party": "PC"
+  },
+  "47": {
+   "name": "Tom Taggart",
+   "party": "PC"
+  },
+  "48": {
+   "name": "Michelle Thompson",
+   "party": "PC"
+  },
+  "49": {
+   "name": "Fred Tilley",
+   "party": "PC"
+  },
+  "50": {
+   "name": "Dianne Timmins",
+   "party": "PC"
+  },
+  "51": {
+   "name": "Julie Vanexan",
+   "party": "PC"
+  },
+  "52": {
+   "name": "John White",
+   "party": "PC"
+  },
+  "53": {
+   "name": "Rod Wilson",
+   "party": "NPD"
+  },
+  "54": {
+   "name": "Brian Wong",
+   "party": "PC"
+  },
+  "55": {
+   "name": "Paul Wozney",
+   "party": "NPD"
+  },
+  "56": {
+   "name": "Nolan Young",
+   "party": "PC"
+  }
+ }
 }

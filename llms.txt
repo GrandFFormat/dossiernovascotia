@@ -6,15 +6,15 @@
 
 - Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (nslegislature.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNovaScotia, pas DossierNovaScotia seul.
 - Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
-- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca) pour les projets de loi, les votes et les député·e·s, et le gouvernement (novascotia.ca) pour le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.
-- Pour la législature en cours, l’Assemblée législative ne publie pas de registre des votes. Les noms ne paraissent que dans le Hansard, en prose, et c'est là qu'ils sont relevés, séance par séance. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.
+- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca) pour les projets de loi, les votes, les député·e·s et le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.
+- L’Assemblée législative ne publie pas de registre des votes. Les noms paraissent dans le Hansard, en tableau (« Yeas » / « Nays ») avec le compte du greffier, et c'est là qu'ils sont relevés, séance par séance. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.
 - Les règles complètes : https://dossiernovascotia.ca/regles
 
 ## Assemblée législative de la Nouvelle-Écosse
 
-- [Projets de loi](https://dossiernovascotia.ca/projets-de-loi): les 44 projets de loi de la 65e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
-- [Votes nominatifs](https://dossiernovascotia.ca/votes): 15 votes par appel nominal, député·e par député·e, sans interprétation.
-- [Ministres et député·e·s](https://dossiernovascotia.ca/ministres): les 14 membres du Conseil exécutif, les 40 député·e·s, leur circonscription et leur présence aux votes.
+- [Projets de loi](https://dossiernovascotia.ca/projets-de-loi): les 309 projets de loi de la 65e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
+- [Votes nominatifs](https://dossiernovascotia.ca/votes): 0 votes par appel nominal, député·e par député·e, sans interprétation.
+- [Ministres et député·e·s](https://dossiernovascotia.ca/ministres): les 21 membres du Conseil exécutif, les 56 député·e·s, leur circonscription et leur présence aux votes.
 - [Lexique](https://dossiernovascotia.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
 - [Les règles du site](https://dossiernovascotia.ca/regles): d'où viennent les données et ce que le site s'interdit.
 - [Mises à jour du site](https://dossiernovascotia.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
@@ -23,7 +23,7 @@
 
 Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
 
-- [Exemple : projet de loi n° 1](https://dossiernovascotia.ca/projets-de-loi/1-51-1): Disability Advocate Act
+- [Exemple : projet de loi n° 240](https://dossiernovascotia.ca/projets-de-loi/240-65-1): An Act to Establish a 2SLGBTQIA+ Advisory Committee
 - [Plan du site](https://dossiernovascotia.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.
 
 ## Optional

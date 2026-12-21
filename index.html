@@ -259,7 +259,7 @@ function goToFederal(evt){
       <!-- N.-B. : la législature et la session en cours, posées par poserSessionAffiche(). -->
       <p class="hero-session" id="heroSession" hidden></p>
       <h1 class="hero-h1">
-        <span class="hero-sujet" data-i18n="sujet.apercu">L’Assemblée législative de T.‑N.‑L. en clair</span>
+        <span class="hero-sujet" data-i18n="sujet.apercu">L’Assemblée législative de N.‑É. en clair</span>
       </h1>
       <div class="hero-row">
         <!-- Martin (17 déc. 2026) : « le who sits tu le met dans lautre rectangel pour faire
@@ -280,20 +280,17 @@ function goToFederal(evt){
 
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
-      <div class="stat-cell"><b id="statMinistres">14</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
-      <div class="stat-cell"><b id="statProjets">44</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
-      <div class="stat-cell"><b id="statVotes">15</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
+      <div class="stat-cell"><b id="statMinistres">21</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
+      <div class="stat-cell"><b id="statProjets">309</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
+      <div class="stat-cell"><b id="statVotes">0</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
     </div>
 
     <!-- N.-B. (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
          lit .calendar-box .status : la classe reste. -->
     <div class="calendar-box nb-etat">
       <div class="status" data-i18n="cal.status">● Assemblée législative de la Nouvelle-Écosse</div>
-      <!-- ⚠ Le crédit du drapeau de l'affiche : l'Alberta créditait ici son drapeau franco-albertain
-           et son drapeau provincial. Les deux images sont retirées (16 déc. 2026), donc le crédit
-           aussi : créditer une image absente serait faux. À remettre, avec la SOURCE OFFICIELLE,
-           quand Martin aura dit d'où vient le drapeau franco-néo-écossais. Le drapeau provincial,
-           lui, est officiel : novascotia.ca/exec/files/protocol-images-nlflag.jpg -->
+      <!-- Drapeaux (21 déc. 2026) : Nouvelle-Écosse = Wikimedia Commons, Flag_of_Nova_Scotia.svg, domaine
+           public ; Acadie = dessin de DossierNBrunswick. Aucun crédit exigé. -->
     </div>
 
     <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), avec ce qu'il faut
@@ -329,10 +326,10 @@ function goToFederal(evt){
     <div id="apercuBills"></div>
     <div class="prerendu" data-prerendu="apercuBills">
       <ul aria-label="Projets de loi récemment actifs">
-        <li><b><a href="/projets-de-loi/23-51-1">Projet de loi n° 23</a></b> — <span class="enbref-tag">En bref · </span>Les ministères devraient réduire la paperasse, afficher des délais de service et publier un rapport annuel sur les progrès avant le 30 juin. <span class="pr-meta">· Sanctionné le 2026-11-26</span></li>
-        <li><b><a href="/projets-de-loi/24-51-1">Projet de loi n° 24</a></b> — <span class="enbref-tag">En bref · </span>De nouveaux agents de protection des ressources pourraient appliquer 10 lois, dont la Loi sur la faune et la Loi sur la protection de l’environnement. <span class="pr-meta">· Sanctionné le 2026-11-26</span></li>
-        <li><b><a href="/projets-de-loi/25-51-1">Projet de loi n° 25</a></b> — <span class="enbref-tag">En bref · </span>Les règles de l’ordre des travailleurs sociaux permettraient les réunions virtuelles, exempteraient les stagiaires et autoriseraient un vérificateur. <span class="pr-meta">· Sanctionné le 2026-11-26</span></li>
-        <li><b><a href="/projets-de-loi/26-51-1">Projet de loi n° 26</a></b> — <span class="enbref-tag">En bref · </span>Les ordres professionnels visés par les règles d’inscription équitable seraient désignés par règlement plutôt que par une liste fixe, dès le 17 décembre 2026. <span class="pr-meta">· Sanctionné le 2026-11-26</span></li>
+        <li><b><a href="/projets-de-loi/57-65-1">Projet de loi n° 57</a></b> — Down Syndrome Day Act Private Member's Bill <span class="pr-meta">· Inscrit à la liste de l’Assemblée, aucune étape datée</span></li>
+        <li><b><a href="/projets-de-loi/308-65-1">Projet de loi n° 308</a></b> — Family Property Continuity Act Private Member's Bill <span class="pr-meta">· Inscrit à la liste de l’Assemblée, aucune étape datée</span></li>
+        <li><b><a href="/projets-de-loi/256-65-1">Projet de loi n° 256</a></b> — Labour Standards Code (amended) Government Bill <span class="pr-meta">· Inscrit à la liste de l’Assemblée, aucune étape datée</span></li>
+        <li><b><a href="/projets-de-loi/306-65-1">Projet de loi n° 306</a></b> — Lead Awareness, Environmental Protection and Public Safety Act Private Member's Bill <span class="pr-meta">· Inscrit à la liste de l’Assemblée, aucune étape datée</span></li>
       </ul>
       <p class="pr-note">Source officielle : <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.</p>
     </div>
@@ -383,7 +380,7 @@ function goToFederal(evt){
     <div id="body-quoideneuf">
     <div id="newsList"></div>
     <div class="prerendu" data-prerendu="newsItems">
-      <ul aria-label="Quoi de neuf à l’Assemblée législative">
+      <ul aria-label="Quoi de neuf à la Chambre d'assemblée">
 
       </ul>
       <p class="pr-note">Source officielle : <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.</p>
