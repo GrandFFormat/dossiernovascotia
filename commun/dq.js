@@ -878,11 +878,12 @@ function applyAssemblyState(){
     : 'L\'Assemblée a été dissoute le 27 août 2026 : ces 125 personnes ne sont plus députées — ce sont les sortant·e·s de la 43e législature. Les personnes élues le 5 octobre paraîtront ici à l\'ouverture de la nouvelle Assemblée, le 17 novembre. Leur bilan de votes ci-dessous reste celui de cette législature.';
 }
 
-// LA BASCULE DE LANGUE N'A PAS DE DRAPEAU EN NOUVELLE-ÉCOSSE (21 déc. 2026). Terre-Neuve montrait le
-// drapeau de l'autre langue ; ici aucun fichier de drapeau n'est dans le dépôt (le franco-néo-écossais
-// est le drapeau acadien, dont la licence n'a pas été relevée). Les deux entrées sont null : la bascule
-// n'affiche que le code de la langue. À remettre quand Martin dira quel drapeau prendre.
-const DRAPEAUX_LANGUE = { fr: null, en: null };
+// LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 21 déc. 2026) : FR = drapeau acadien, EN = drapeau de la
+// Nouvelle-Écosse. La bascule montre celui de l'AUTRE langue. null = pas de fichier, le code seul s'affiche.
+const DRAPEAUX_LANGUE = {
+  fr: { src: '/commun/drapeau-acadie.svg', l: 21, h: 14 },   // dessin de DossierNBrunswick
+  en: null,
+};
 function poserBasculeLangue(b){
   const fr = currentLang !== 'en';
   const d = fr ? DRAPEAUX_LANGUE.en : DRAPEAUX_LANGUE.fr;

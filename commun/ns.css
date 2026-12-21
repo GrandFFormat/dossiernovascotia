@@ -950,7 +950,7 @@ html.etroit .city-flip{padding:0 6px;}
 }
 /* Téléphone : la rose ne recouvre plus « Votes enregistrés » ; elle a sa place sous les chiffres. */
 @media (max-width:900px){
-  html:not([lang="en"]) #view-apercu .stat-band{padding-bottom:84px;}
+  html:not([lang="en"]) #view-apercu .stat-band{padding-bottom:32px;}
   html:not([lang="en"]) #view-apercu .stat-band::after{width:58px; height:57px; right:20px; bottom:16px;}
 }
 /* Fiche de projet de loi : à l'arrivée, le numéro et le titre ne glissent plus sous l'en-tête collant
@@ -1131,3 +1131,14 @@ html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
 /* La note à droite d'un titre passe sous lui au lieu de sortir de la page (N.-É., 21 déc. 2026). */
 .section-head{flex-wrap:wrap; row-gap:6px;}
 .head-note{flex:0 1 auto; min-width:0;}
+
+/* ---------- L'AFFICHE EN FRANÇAIS : LE DRAPEAU ACADIEN (Martin, 21 déc. 2026) ----------
+   Les trois colonnes font le drapeau : bleu, blanc, rouge, avec l'étoile d'or qui déborde du coin
+   du bleu. Seule l'affiche change ; le reste du site garde le bleu de la Nouvelle-Écosse. */
+html:not([lang="en"]){
+  --nb-hero-fond:#0033a0;
+  --nb-hero-embleme:url('/commun/etoile-acadie.svg');
+  --nb-hero-l:210px;  --nb-hero-ratio:1.0515;
+  --nb-hero-x:-20px;  --nb-hero-y:-46px;
+}
+html:not([lang="en"]) #view-apercu .stat-band{background:#e4002b; color:#fff;}
