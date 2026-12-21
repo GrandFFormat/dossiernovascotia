@@ -1143,7 +1143,8 @@ html:not([lang="en"]) #view-apercu .stat-band{background:#e4002b; color:#fff;}
 
 /* ---------- L'AFFICHE EN ANGLAIS : LE DRAPEAU DE LA NOUVELLE-ÉCOSSE (Martin, 21 déc. 2026) ----------
    Un seul grand X (le sautoir) traverse les TROIS colonnes, en bleu pâle pour que tous les textes se
-   lisent dessus, sur fond blanc ; l'écusson au lion est en bas à gauche. L'affiche fait deux colonnes
+   lisent dessus, sur fond blanc ; l'écusson au lion est au croisement, au centre des trois
+   colonnes. Le titre est en haut, le texte et les boutons dans le coin en bas à gauche. L'affiche fait deux colonnes
    sur trois et la bande des chiffres la troisième : chacune peint sa part du même dessin. Le panneau
    reste blanc en thème sombre, comme le drapeau : ses encres sont donc fixes. */
 html[lang="en"]{
@@ -1169,14 +1170,26 @@ html[lang="en"] #view-apercu .hero-row > .hero-cta:not(.hero-cta-ligne){backgrou
 html[lang="en"] #view-apercu .hero-row > .hero-cta:not(.hero-cta-ligne):hover{background:#0a255d; color:#fff;}
 html[lang="en"] #view-apercu .hero-row > .hero-cta-ligne{background:#fff; color:#1B449C; border-color:#1B449C;}
 html[lang="en"] #view-apercu .hero-row > .hero-cta-ligne:hover{background:#1B449C; color:#fff;}
-html[lang="en"] #view-apercu .hero-h1{padding-bottom:236px;}
-html[lang="en"] #view-apercu .hero-h1::after{left:44px;}
+@media (min-width:901px){
+  html[lang="en"] #view-apercu .hero-poster{grid-template-rows:auto auto 1fr;}
+  html[lang="en"] #view-apercu .hero-session{grid-column:1 / -1;}
+  html[lang="en"] #view-apercu .hero-h1{grid-column:1 / -1; padding-bottom:24px;}
+  html[lang="en"] #view-apercu .hero-h1::after{content:none;}
+  html[lang="en"] #view-apercu .hero-row{grid-column:1; grid-row:3; align-self:end; align-content:flex-end; gap:12px; padding:0 0 44px 44px;}
+  html[lang="en"] #view-apercu .hero-manifesto p{font-size:18px;}
+  /* L'affiche fait deux colonnes sur trois : le centre des trois est aux trois quarts de la sienne. */
+  html[lang="en"] #view-apercu .hero-poster::after{
+    content:''; position:absolute; left:75%; top:50%; transform:translate(-50%,-50%); pointer-events:none;
+    width:min(27cqw, 210px); aspect-ratio:182 / 226;
+    background:url('/commun/ecusson-nouvelle-ecosse.svg') center / contain no-repeat;
+  }
+}
 @media (max-width:900px){
-  /* Téléphone : les blocs s'empilent. Le X, plus mince, est derrière le titre et l'écusson ; les
-     chiffres passent sur un bandeau bleu plein, où un X écrasé ne se reconnaîtrait pas. */
-  html[lang="en"] #view-apercu .hero-session{background:transparent; position:relative; z-index:2;}
-  html[lang="en"] #view-apercu .hero-h1{margin-top:-56px; padding-top:56px; padding-bottom:150px; background:#fff url('/commun/sautoir-nouvelle-ecosse-mobile.svg') center / 100% 100% no-repeat;}
-  html[lang="en"] #view-apercu .hero-h1::after{left:20px; --nb-hero-l:96px; --nb-hero-y:16px;}
+  /* Téléphone : les blocs s'empilent. Le drapeau (X et écusson au croisement) tient sous le titre, sur
+     toute la largeur ; les chiffres passent sur un bandeau bleu plein. */
+  html[lang="en"] #view-apercu .hero-session{background:#fff;}
+  html[lang="en"] #view-apercu .hero-h1{padding-bottom:204px; background:#fff url('/commun/sautoir-nouvelle-ecosse-mobile.svg') left bottom / 100% 184px no-repeat;}
+  html[lang="en"] #view-apercu .hero-h1::after{left:50%; right:auto; transform:translateX(-50%); --nb-hero-l:104px; --nb-hero-y:28px;}
   html[lang="en"] #view-apercu .stat-band{background:#1B449C;}
   html[lang="en"] #view-apercu .stat-cell b,
   html[lang="en"] #view-apercu .stat-cell span{color:#fff;}
