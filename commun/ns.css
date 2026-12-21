@@ -1142,19 +1142,47 @@ html:not([lang="en"]){
 html:not([lang="en"]) #view-apercu .stat-band{background:#e4002b; color:#fff;}
 
 /* ---------- L'AFFICHE EN ANGLAIS : LE DRAPEAU DE LA NOUVELLE-ÉCOSSE (Martin, 21 déc. 2026) ----------
-   Le vrai drapeau : fond blanc, X bleu (le sautoir), écusson au lion au croisement. Le titre est
-   au-dessus, en bleu : jamais de texte sur le X. */
-html[lang="en"]{--nb-hero-fond:#fff;}
+   Un seul grand X (le sautoir) traverse les TROIS colonnes, en bleu pâle pour que tous les textes se
+   lisent dessus, sur fond blanc ; l'écusson au lion est en bas à gauche. L'affiche fait deux colonnes
+   sur trois et la bande des chiffres la troisième : chacune peint sa part du même dessin. Le panneau
+   reste blanc en thème sombre, comme le drapeau : ses encres sont donc fixes. */
+html[lang="en"]{
+  --nb-hero-fond:transparent;
+  --nb-hero-embleme:url('/commun/ecusson-nouvelle-ecosse.svg');
+  --nb-hero-l:150px;  --nb-hero-ratio:0.805;
+  --nb-hero-x:auto;  --nb-hero-y:28px;
+}
+html[lang="en"] #view-apercu .hero-poster{background:#fff url('/commun/sautoir-nouvelle-ecosse.svg') left top / 150% 100% no-repeat;}
+html[lang="en"] #view-apercu .stat-band{background:#fff url('/commun/sautoir-nouvelle-ecosse.svg') right top / 300% 100% no-repeat;}
+html[lang="en"] #view-apercu .hero-row{background:transparent;}
 html[lang="en"] #view-apercu .hero-session,
 html[lang="en"] #view-apercu .hero-h1,
-html[lang="en"] #view-apercu .hero-h1 .hero-sujet{color:#1B449C;}
-html[lang="en"] #view-apercu .hero-h1{padding-bottom:330px;}
-html[lang="en"] #view-apercu .hero-h1::after{
-  left:0; right:0; bottom:0; width:auto; height:300px;
-  background:url('/commun/ecusson-nouvelle-ecosse.svg') center / auto 58% no-repeat,
-             url('/commun/sautoir-nouvelle-ecosse.svg') center / 100% 100% no-repeat;
-}
+html[lang="en"] #view-apercu .hero-h1 .hero-sujet,
+html[lang="en"] #view-apercu .stat-band,
+html[lang="en"] #view-apercu .stat-cell b,
+html[lang="en"] #view-apercu .stat-cell span{color:#1B449C;}
+html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(27,68,156,.35);}
+html[lang="en"] #view-apercu .hero-devise span,
+html[lang="en"] #view-apercu .hero-manifesto p{color:#1d1f20;}
+html[lang="en"] #view-apercu .hero-manifesto p b{background:none; padding:0; color:#1B449C;}
+html[lang="en"] #view-apercu .hero-row > .hero-cta:not(.hero-cta-ligne){background:#1B449C; color:#fff;}
+html[lang="en"] #view-apercu .hero-row > .hero-cta:not(.hero-cta-ligne):hover{background:#0a255d; color:#fff;}
+html[lang="en"] #view-apercu .hero-row > .hero-cta-ligne{background:#fff; color:#1B449C; border-color:#1B449C;}
+html[lang="en"] #view-apercu .hero-row > .hero-cta-ligne:hover{background:#1B449C; color:#fff;}
+html[lang="en"] #view-apercu .hero-h1{padding-bottom:236px;}
+html[lang="en"] #view-apercu .hero-h1::after{left:44px;}
 @media (max-width:900px){
-  html[lang="en"] #view-apercu .hero-h1{padding-bottom:204px;}
-  html[lang="en"] #view-apercu .hero-h1::after{height:180px;}
+  /* Téléphone : les blocs s'empilent. Le X, plus mince, est derrière le titre et l'écusson ; les
+     chiffres passent sur un bandeau bleu plein, où un X écrasé ne se reconnaîtrait pas. */
+  html[lang="en"] #view-apercu .hero-session{background:transparent; position:relative; z-index:2;}
+  html[lang="en"] #view-apercu .hero-h1{margin-top:-56px; padding-top:56px; padding-bottom:150px; background:#fff url('/commun/sautoir-nouvelle-ecosse-mobile.svg') center / 100% 100% no-repeat;}
+  html[lang="en"] #view-apercu .hero-h1::after{left:20px; --nb-hero-l:96px; --nb-hero-y:16px;}
+  html[lang="en"] #view-apercu .stat-band{background:#1B449C;}
+  html[lang="en"] #view-apercu .stat-cell b,
+  html[lang="en"] #view-apercu .stat-cell span{color:#fff;}
+  html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(255,255,255,.35);}
+  /* Sur téléphone, le texte repose sur la page et non sur le panneau blanc : il suit le thème. */
+  html[lang="en"] #view-apercu .hero-devise span,
+  html[lang="en"] #view-apercu .hero-manifesto p{color:var(--ink);}
+  html[lang="en"] #view-apercu .hero-manifesto p b{color:var(--gold);}
 }
