@@ -39,11 +39,11 @@ const doPetitions = false;
 // 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
 // leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
 // des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
-// assembly.nl.ca ne demande aucun délai ; on garde quand même 10 secondes entre deux lectures.
+// nslegislature.ca ne demande aucun délai ; on garde quand même 10 secondes entre deux lectures.
 const SCRAPERS = [
-  ['Scrape : député·e·s et Conseil exécutif (assembly.nl.ca)', ['scrapers/deputes.js']],
+  ['Scrape : député·e·s et Conseil exécutif (nslegislature.ca)', ['scrapers/deputes.js']],
   ['Courriels des député·e·s (fiches lues par deputes.js)', ['scrapers/depute-emails.js']],
-  ['Scrape : projets de loi (assembly.nl.ca)', ['scrapers/bills.js']],
+  ['Scrape : projets de loi (nslegislature.ca)', ['scrapers/bills.js']],
   // LE PARRAIN DE CHAQUE PROJET (17 déc. 2026). bills.js écrit toujours sponsor:null — le parrain
   // n'est pas au tableau des projets, il est imprimé en tête du PDF officiel. textes.js lit ces PDF
   // (d'où pdftotext dans le workflow) et rapproche le nom de la liste des membres, donc il lui faut
@@ -56,14 +56,14 @@ const SCRAPERS = [
   // Résumés en langage clair : seulement ceux qui manquent. Après textes.js, dont il lit le cache
   // HTML. bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
   // bloque pas le reste.
-  ['Résumés IA des projets qui n’en ont pas', ['scrapers/nl-resumes.js'], { soft: true }],
+  ['Résumés IA des projets qui n’en ont pas', ['scrapers/ns-resumes.js'], { soft: true }],
   // « En bref » : la phrase claire qui remplace le titre sur la carte. Juste après les résumés, dont
   // elle est le récap : un projet sans résumé est sauté, on n'invente pas depuis le seul titre.
   // Seuls les projets qui n'ont pas encore leur phrase sont envoyés au modèle, alors un passage
   // sans nouveau projet de loi ne coûte rien. Avant build-frontend-data.js, qui lit le fichier
   // produit (data/bills-enbref.json) et pose enBref sur chaque projet de la page.
   // Doux, comme les résumés : une panne de l'API laisse les cartes afficher le titre officiel.
-  ['« En bref » des projets qui n’en ont pas', ['scrapers/nl-enbref.js'], { soft: true }],
+  ['« En bref » des projets qui n’en ont pas', ['scrapers/ns-enbref.js'], { soft: true }],
   // LA VEILLE DES PROCLAMATIONS (19 déc. 2026). Onze lois sanctionnées attendent un décret qui
   // peut tomber n'importe quand : sans surveillance, la page « Loi + » annonce « Date à venir »
   // pour une loi appliquée depuis des mois. C'est arrivé au projet de loi 20, proclamé le
@@ -72,14 +72,14 @@ const SCRAPERS = [
   // propre fichier : jamais les cartes, qui sont à la main et qu'une proclamation par morceaux
   // ne suffit pas à faire passer au vert. Aucun appel à l'IA, donc aucun coût.
   // Doux : une panne du registre ne doit pas bloquer la publication du reste.
-  ['Veille : proclamations (registre des règlements, assembly.nl.ca)', ['scrapers/proclamations.js'], { soft: true }],
-  ['Scrape : votes nominatifs (Hansard, assembly.nl.ca)', ['scrapers/votes.js']],
-  ['Scrape : motions (source NON arretee, assembly.nl.ca) — CODE ALBERTAIN', ['scrapers/motions.js'], { soft: true }],
+  ['Veille : proclamations (registre des règlements, nslegislature.ca)', ['scrapers/proclamations.js'], { soft: true }],
+  ['Scrape : votes nominatifs (Hansard, nslegislature.ca)', ['scrapers/votes.js']],
+  ['Scrape : motions (source NON arretee, nslegislature.ca) — CODE ALBERTAIN', ['scrapers/motions.js'], { soft: true }],
   // PAS DE LOBBYING ICI (17 déc. 2026). L'Alberta lit son registre des lobbyistes le lundi et affiche
   // les inscriptions sur ses pages de projets de loi. Le scraper était arrivé tel quel avec le reste du
   // cadre albertain et pointait encore sur albertalobbyistregistry.ca : un passage du robot aurait
-  // publié des déclarations ALBERTAINES sous dossiernewfoundland.ca. Le fichier est supprimé.
-  // Le registre de Terre-Neuve-et-Labrador existe, mais sa recherche n'offre aucun champ de projet de
+  // publié des déclarations ALBERTAINES sous dossiernovascotia.ca. Le fichier est supprimé.
+  // Le registre de la Nouvelle-Écosse existe, mais sa recherche n'offre aucun champ de projet de
   // loi : la méthode albertaine ne s'y transpose pas. Le lexique dit déjà qu'aucune inscription n'est
   // affichée sur les pages de projets de loi, et c'est l'état voulu. remplirLobby (commun/dq.js) reste
   // en place et ne montre rien tant que data/site/lobby-projets.json est absent.
@@ -129,7 +129,7 @@ function sanityCheck() {
   } catch { /* pas de veille lisible : on garde 50 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // Terre-Neuve-et-Labrador : 40 sièges (quelques-uns peuvent être vacants), pas de régions.
+    // Nouvelle-Écosse : 40 sièges (quelques-uns peuvent être vacants), pas de régions.
     // Les seuils étaient restés ceux de l'Alberta et ses 87 sièges (70) : avec 40 député·e·s, le
     // garde-fou se déclenchait à CHAQUE passage, le rafraîchissement sortait en erreur et le robot
     // n'aurait jamais rien publié. 32, soit 8 sièges vacants tolérés.

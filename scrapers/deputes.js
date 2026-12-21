@@ -1,4 +1,4 @@
-// Les 40 député·e·s de la Chambre d'assemblée de Terre-Neuve-et-Labrador.
+// Les 40 député·e·s de l’Assemblée législative de la Nouvelle-Écosse.
 //
 // Source : /js/members-index.js, le tableau que /Members/members.aspx affiche. La page elle-même
 // arrive VIDE : son <table id="table"> est rempli par ce fichier. On lit le tableau JS SANS
@@ -15,7 +15,7 @@
 // ce qui n'est pas une source indépendante. L'écart est écrit dans le fichier, pas caché.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, texte, absolue, nomCourant, cleNom, PARTIS } from './nl-commun.js';
+import { lire, texte, absolue, nomCourant, cleNom, PARTIS } from './ns-commun.js';
 
 const SOURCE = '/js/members-index.js';
 const SORTIE = 'data/deputes.json';
@@ -114,7 +114,7 @@ async function main() {
       officiel: m.officiel,
       cle: cleNom(m.officiel),
       riding: m.district,
-      ridingEn: m.district,          // T.-N.-L. ne publie pas de nom de district en français
+      ridingEn: m.district,          // N.-É. ne publie pas de nom de district en français
       region: null,
       party: parti.code,
       partyFull: parti.fr,           // traduction non officielle
@@ -129,7 +129,7 @@ async function main() {
   }
   if (inconnus.size) {
     throw new Error(`parti inconnu dans members-index.js : ${[...inconnus].join(', ')} — ` +
-      `ajoute-le à PARTIS dans nl-commun.js plutôt que d'étiqueter au hasard`);
+      `ajoute-le à PARTIS dans ns-commun.js plutôt que d'étiqueter au hasard`);
   }
 
   // --- Les contrôles -------------------------------------------------------------------------
@@ -148,7 +148,7 @@ async function main() {
   attribuerIds(deputes);
   await marquerPresidence(deputes);
   writeFileSync(SORTIE, JSON.stringify({
-    source: 'https://www.assembly.nl.ca' + SOURCE,
+    source: 'https://nslegislature.ca' + SOURCE,
     sourceFr: null,
     scrapedAt: new Date().toISOString(),
     sieges: districts.size,
@@ -164,9 +164,9 @@ async function main() {
 
   // Les coordonnées, pour build-depute-emails-data.js. Même source : pas de seconde lecture.
   writeFileSync(CONTACTS, JSON.stringify({
-    source: 'https://www.assembly.nl.ca' + SOURCE,
+    source: 'https://nslegislature.ca' + SOURCE,
     scrapedAt: new Date().toISOString(),
-    note: 'Courriel et téléphone officiels publiés par assembly.nl.ca, jamais de réseaux sociaux.',
+    note: 'Courriel et téléphone officiels publiés par nslegislature.ca, jamais de réseaux sociaux.',
     count: deputes.length,
     contacts: deputes.map((d) => ({ name: d.name, email: d.courriel, telephone: d.telephone, fiche: d.fiche })),
   }, null, 1) + '\n');

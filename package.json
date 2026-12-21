@@ -1,15 +1,15 @@
 {
-  "name": "dossiernewfoundland",
+  "name": "dossiernovascotia",
   "version": "0.1.0",
   "private": true,
-  "description": "Scrapers et pages de DossierNewfoundland, la veille citoyenne de la Chambre d'assemblée de Terre-Neuve-et-Labrador",
+  "description": "Scrapers et pages de DossierNovaScotia, la veille citoyenne de l’Assemblée législative de la Nouvelle-Écosse",
   "type": "module",
   "scripts": {
     "refresh": "node scripts/refresh.js",
     "scrape:deputes": "node scrapers/deputes.js",
     "scrape:depute-emails": "node scrapers/depute-emails.js",
     "scrape:bills": "node scrapers/bills.js",
-    "scrape:resumes": "node --env-file-if-exists=api.env scrapers/nl-resumes.js",
+    "scrape:resumes": "node --env-file-if-exists=api.env scrapers/ns-resumes.js",
     "scrape:votes": "node scrapers/votes.js",
     "build:frontend": "node scrapers/build-frontend-data.js",
     "build:deputes": "node scrapers/build-deputes-data.js",

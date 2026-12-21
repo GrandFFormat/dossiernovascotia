@@ -19,34 +19,34 @@
   --nb-surligne:#e8eefb;   /* le surligneur et la sélection */
   --nb-filet:rgba(29,31,32,.16);
   --nb-titre:'Barlow Condensed', system-ui, sans-serif;
-  /* T.-N.-L. : les emblèmes albertains (fleur de lys franco-albertaine, rose sauvage, Rocheuses)
+  /* N.-É. : les emblèmes albertains (fleur de lys franco-albertaine, rose sauvage, Rocheuses)
      acadienne ; la rose sauvage remplace les vagues sont tous retirés. Aucun n'est remplacé : inventer un emblème serait deviner. */ */
   --nb-lys:none;   /* ⚠ la fleur de lys FRANCO-ALBERTAINE retirée. Martin (16 déc. 2026) : le
-                      drapeau franco-terreneuvien est différent de l'anglais. Aucune source
+                      drapeau franco-néo-écossais est différent de l'anglais. Aucune source
                       officielle lue ne le publie — à remettre quand Martin dira où le prendre. */
-  --nb-roc:none;   /* ⚠ les ROCHEUSES retirées : Terre-Neuve-et-Labrador n’en a pas. Le motif
+  --nb-roc:none;   /* ⚠ les ROCHEUSES retirées : Nouvelle-Écosse n’en a pas. Le motif
                       géographique de la province reste à dessiner — décision de design, pas de
                       couleur, donc elle attend Martin. */
   /* L'AFFICHE D'ACCUEIL EST LE DRAPEAU DE LA LANGUE QU'ON LIT (Martin, 17 déc. 2026) :
      « le hero doit etre leur drapeau respectif », « inspire toi du nb ». Au N.-B., l'affiche est
      le champ bleu du drapeau acadien avec l'étoile qui déborde du coin. Ici, pareil, mais
-     Terre-Neuve n'a pas d'étoile : c'est la voile jaune du drapeau franco (« l'espece de voile
+     Nouvelle-Écosse n'a pas d'étoile : c'est la voile jaune du drapeau franco (« l'espece de voile
      bizarre », Martin).
      LES DEUX DRAPEAUX SONT BLEU-BLANC-ROUGE (Martin : « les couleurs vont similaire »). On les
      sépare par le champ, comme le N.-B. sépare son bleu acadien de son rouge : le français prend
-     le BLEU ROYAL franco (#001689), l'anglais le CRAMOISI terre-neuvien (#ba0c2f).
+     le BLEU ROYAL franco (#001689), l'anglais le CRAMOISI néo-écossais (#ba0c2f).
      Les deux emblèmes sortent des fichiers officiels de Wikimedia Commons, fond retiré.
      Crédits et licences : /lexique, bloc « Sources publiques utilisées ici » (clé
      apropos.sources.p), et l'en-tête de DRAPEAUX_LANGUE dans dq.js. */
   --nb-hero-fond:#001689;
-  /* L'orange du trident (trident-nl.svg), repris par le bouton du héros. */
+  /* L'orange du trident (trident-ns.svg), repris par le bouton du héros. */
   --nb-or:#ffa400; --nb-or-fonce:#e08c00;
   --nb-hero-embleme:url('/commun/voile-franco.svg');
   --nb-hero-l:380px;  --nb-hero-ratio:0.924;   /* la voile : 1856 × 2009 */
   --nb-hero-x:-30px;  --nb-hero-y:-64px;
   --nb-hero-symbole:none;   /* les emblèmes albertains à masque, retirés */
   --nb-hero-couleur:transparent;
-  --nb-boite-symbole:none;   /* idem : attend le symbole franco-terreneuvien */
+  --nb-boite-symbole:none;   /* idem : attend le symbole franco-néo-écossais */
   --nb-boite-couleur:#ffffff;
 
   --ink:#1d1f20;
@@ -441,7 +441,7 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 /* Ce que le site cherche à faire, surligné au marqueur jaune (Martin, 8 nov. 2026). */
 #view-apercu .hero-manifesto p b{font-weight:700; color:var(--nb-bleu-nuit); background:linear-gradient(transparent 12%, var(--nb-surligne) 12%, var(--nb-surligne) 92%, transparent 92%); padding:0 3px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
 /* Le bouton principal du héros (18 déc. 2026, Martin : l'orange brique #e4002b était « laid »).
-   Il prend maintenant #ffa400, l'orange doré du trident de commun/trident-nl.svg, le triangle
+   Il prend maintenant #ffa400, l'orange doré du trident de commun/trident-ns.svg, le triangle
    posé juste à sa gauche dans le même héros. L'encre passe au bleu nuit : du blanc sur cet
    orange tomberait à 2,1:1, illisible, alors que le bleu nuit donne 7:1.
    --nb-rouge n'est PAS touché : il peint aussi la bande des chiffres, en texte blanc sur fond
@@ -742,7 +742,7 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .rtv-archaique-puce{display:inline-block; width:12px; height:12px; background:var(--paper); border:1px solid var(--line-soft); vertical-align:-2px;}
 
 /* ---------- LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 9 nov. 2026) ----------
-   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-terreneuvien (à fournir),
+   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-néo-écossais (à fournir),
    EN = drapeau de l'Alberta (Alberta, 3 déc. 2026). */
 .lang-toggle.lang-drapeaux{display:inline-flex; align-items:stretch; gap:0; padding:0; border:1px solid var(--nb-filet); background:transparent;}
 .lang-toggle.lang-drapeaux:hover{background:transparent;}
@@ -757,14 +757,14 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
    l'Alberta ; les jetons --nb-rouge* portent aussi le bleu. Tout passe par html[lang="en"], que dq.js
    tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
 html[lang="en"]{
-  /* L'affiche en anglais : le cramoisi du drapeau de Terre-Neuve-et-Labrador, avec son trident
+  /* L'affiche en anglais : le cramoisi du drapeau de la Nouvelle-Écosse, avec son trident
      et sa flèche. Les deux sont peints EN OR : le trident est rouge sur le drapeau, donc
      invisible sur une affiche cramoisie, et en blanc il disparaîtrait sur la colonne blanche
      qu'il traverse. L'or tient sur les deux fonds. */
   --nb-hero-fond:#ba0c2f;
-  /* L'orange du trident (trident-nl.svg), repris par le bouton du héros. */
+  /* L'orange du trident (trident-ns.svg), repris par le bouton du héros. */
   --nb-or:#ffa400; --nb-or-fonce:#e08c00;
-  --nb-hero-embleme:url('/commun/trident-nl.svg');
+  --nb-hero-embleme:url('/commun/trident-ns.svg');
   --nb-hero-l:370px;  --nb-hero-ratio:1.237;   /* le trident : 24494 × 19800 */
   --nb-hero-x:-45px;  --nb-hero-y:-54px;
   --nb-rouge-encre:#0033a0;
@@ -934,12 +934,12 @@ html:not([lang="en"]) #view-apercu .stat-band{position:relative; overflow:hidden
 html:not([lang="en"]) #view-apercu .stat-band > *{position:relative; z-index:1;}
 html:not([lang="en"]) #view-apercu .stat-band::after{
   content:''; position:absolute; right:32px; bottom:32px; width:150px; height:148px; pointer-events:none;
-  background:none;   /* la ROSE SAUVAGE d'Alberta retirée ; attend l'emblème de T.-N.-L. */
+  background:none;   /* la ROSE SAUVAGE d'Alberta retirée ; attend l'emblème de N.-É. */
 }
 @media (max-width:900px){ html:not([lang="en"]) #view-apercu .stat-band::after{width:70px; height:69px; right:16px; bottom:16px;} }
 
 /* Les Rocheuses albertaines qui couraient sur toute la largeur du bas de l'affiche sont retirées :
-   Terre-Neuve-et-Labrador n'a pas de Rocheuses, et l'affiche porte maintenant un drapeau. */
+   Nouvelle-Écosse n'a pas de Rocheuses, et l'affiche porte maintenant un drapeau. */
 html[lang="en"] .nb-boite.promo-accueil::after{top:10px; right:10px; width:150px; height:42px;
   -webkit-mask:none; mask:none; background:var(--nb-roc) center / contain no-repeat;}
 
@@ -1147,7 +1147,7 @@ html[data-theme="dark"] .th-commerce{--th:#aeadf5;}
 
 /* ---------- SANS EMBLÈME : on n'affiche pas l'aplat tout seul ----------
    Ces pseudo-éléments peignent un aplat (--nb-*-couleur) découpé par un masque (--nb-*-symbole).
-   Les emblèmes albertains sont retirés et aucun emblème de T.-N.-L. n'est encore choisi : le masque
+   Les emblèmes albertains sont retirés et aucun emblème de N.-É. n'est encore choisi : le masque
    vaut none — et sans masque, l'aplat se voit en ENTIER, un gros rectangle blanc par-dessus le
    texte. Tant qu'il n'y a pas de symbole, on les cache.
    L'AFFICHE N'EST PLUS DANS LA LISTE depuis le 17 déc. 2026 : elle porte un vrai drapeau, en

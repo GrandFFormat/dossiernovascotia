@@ -21,7 +21,7 @@ import { dirname } from 'node:path';
 import * as cheerio from 'cheerio';
 import { PAGES_EN } from './pages-en.js';
 
-const SITE = 'https://dossiernewfoundland.ca';
+const SITE = 'https://dossiernovascotia.ca';
 const DOSSIER = 'en';
 
 // « index.html » → « / », « ministres/susan-holt.html » → « /ministres/susan-holt ».
@@ -50,7 +50,7 @@ function dictionnaireAnglais() {
 
 // Le fil d'Ariane des données structurées : les noms français connus, en anglais.
 const NOMS_EN = {
-  'Accueil': 'Home', 'Projets de loi': 'Bills', 'Ministres et député·e·s': 'Ministers and MHAs', 'Votes': 'Votes',
+  'Accueil': 'Home', 'Projets de loi': 'Bills', 'Ministres et député·e·s': 'Ministers and MLAs', 'Votes': 'Votes',
   'Lexique': 'Glossary', 'Nouvelles lois': 'New laws', 'Les règles': 'The rules', 'Mises à jour du site': 'Site updates',
 };
 

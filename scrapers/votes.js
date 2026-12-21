@@ -1,9 +1,9 @@
-// Les votes nominatifs de la Chambre d'assemblée de Terre-Neuve-et-Labrador.
+// Les votes nominatifs de l’Assemblée législative de la Nouvelle-Écosse.
 //
 // LA SOURCE EST LE HANSARD, PAS UN PROCÈS-VERBAL (16 déc. 2026).
 // Vérifié en ouvrant les documents : l'expression « Votes and Proceedings » n'existe pas à
-// T.-N.-L. Ce que la Chambre publie comme registre des travaux s'appelle « Journals », et la
-// série s'arrête au 22 mai 2025 — elle ne couvre PAS la 51e Assemblée générale, celle que ce
+// N.-É. Ce que la Chambre publie comme registre des travaux s'appelle « Journals », et la
+// série s'arrête au 22 mai 2025 — elle ne couvre PAS la 65e Assemblée générale, celle que ce
 // site suit. Pour la législature en cours, le seul compte rendu publié est le Hansard, en HTML,
 // un fichier par jour de séance : /HouseBusiness/Hansard/ga<LEG>session<SES>/AA-MM-JJ.htm
 //
@@ -38,7 +38,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import { lire, lirePage, texte, HOTE } from './nl-commun.js';
+import { lire, lirePage, texte, HOTE } from './ns-commun.js';
 
 const OUT_PATH = 'data/votes.json';
 const CACHE_PATH = 'data/votes-hansard.json';
@@ -328,9 +328,9 @@ async function main() {
   // fois que lireVotes() change, sinon les vieilles lectures survivent à la correction.
   const PARSEUR = 8;
   const cache = existsSync(CACHE_PATH) ? JSON.parse(readFileSync(CACHE_PATH, 'utf-8')) : {};
-  if (cache.province !== 'NL' || cache.parseur !== PARSEUR || !cache.seances) {
+  if (cache.province !== 'NS' || cache.parseur !== PARSEUR || !cache.seances) {
     if (cache.seances) console.log('  la grammaire a changé : toutes les séances sont relues');
-    cache.province = 'NL'; cache.parseur = PARSEUR; cache.seances = {};
+    cache.province = 'NS'; cache.parseur = PARSEUR; cache.seances = {};
   }
 
   const liste = [];
@@ -443,7 +443,7 @@ async function main() {
     legislature: leg,
     source: `${HOTE}${SESSION(leg, Math.max(...sessions))}`,
     scrapedAt: new Date().toISOString(),
-    note: "Votes nominatifs lus dans le Hansard de la Chambre d'assemblée de Terre-Neuve-et-Labrador, le seul compte rendu publié pour la législature en cours. Bien des projets de loi y sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
+    note: "Votes nominatifs lus dans le Hansard de l’Assemblée législative de la Nouvelle-Écosse, le seul compte rendu publié pour la législature en cours. Bien des projets de loi y sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
     seancesLues: Object.keys(cache.seances).length,
     votesNonPublies: rejetes,
     avertissements,

@@ -39,7 +39,7 @@ export const VILLES_EN_PAUSE = {
 // pas les octets, c'est que des erreurs permanentes dans la console masquent celles qui comptent.
 //
 // À faire quand un volet reçoit son scripts/projets-publics.js : ajouter sa clé ici.
-// DossierNewfoundland n'a aucun volet de ville : ces trois listes sont vides, sinon Mon dossier demande les fichiers des volets du Québec (404).
+// DossierNovaScotia n'a aucun volet de ville : ces trois listes sont vides, sinon Mon dossier demande les fichiers des volets du Québec (404).
 export const VILLES_PROJETS = [];
 
 // Les volets traduits en anglais (data/resumes-en.json). Lévis n'y est pas encore : sa liste
@@ -90,7 +90,7 @@ export function menuVilles(details, villeActuelle) {
     <ul class="ab-villes-menu">
       ${Object.entries(VILLES).map(([v, nom]) => `<li><a href="/${v}/"${v === villeActuelle ? ' aria-current="true"' : ''}>${echapper(nom)}</a></li>`).join('')}
       <li class="ab-villes-rtv"><a href="${EN ? '/en/represente-ta-ville' : '/represente-ta-ville'}">${tr('+ Représentez votre ville', '+ Represent your city')}</a></li>
-      <li class="ab-villes-dq"><a href="/">DossierNewfoundland <span>(${tr('provincial', 'provincial')})</span></a></li>
+      <li class="ab-villes-dq"><a href="/">DossierNovaScotia <span>(${tr('provincial', 'provincial')})</span></a></li>
     </ul>`;
   document.addEventListener('click', (e) => {
     if (details.open && !details.contains(e.target)) details.open = false;

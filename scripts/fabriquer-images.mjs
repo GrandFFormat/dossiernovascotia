@@ -1,11 +1,11 @@
-// Fabrique l'icône et l'image de partage de DossierNewfoundland, avec Chromium (Playwright).
+// Fabrique l'icône et l'image de partage de DossierNovaScotia, avec Chromium (Playwright).
 //
-//   commun/nl.svg                     l'icône vectorielle (onglet du navigateur)
-//   commun/nl-48.png, nl-512.png      les deux tailles que gabarit.html appelle
-//   commun/nl-180.png                 plus appelé par aucune page ; refait pour qu'il ne reste
+//   commun/ns.svg                     l'icône vectorielle (onglet du navigateur)
+//   commun/ns-48.png, ns-512.png      les deux tailles que gabarit.html appelle
+//   commun/ns-180.png                 plus appelé par aucune page ; refait pour qu'il ne reste
 //                                     pas albertain sur le disque
 //   favicon.ico                       un .ico qui contient le PNG de 48 px
-//   dossiernewfoundland-partage.png   l'image de partage, 1200 × 630 (format exact de Facebook,
+//   dossiernovascotia-partage.png   l'image de partage, 1200 × 630 (format exact de Facebook,
 //                                     LinkedIn, Reddit, X)
 //
 // 17 déc. 2026 — ce fichier était encore la copie de l'Alberta : il écrivait « DOSSIERALBERTA »,
@@ -15,7 +15,7 @@
 // L'ICÔNE EST LE MONOGRAMME « NL », PAS UN EMBLÈME. Les deux candidats du dépôt ont été essayés
 // à 16 px, la taille réelle d'un onglet. Le trident s'efface : ses tracés sont longs et fins, et
 // réduits ils ne donnent plus que trois rayures horizontales. La voile, elle, tient à 16 px,
-// mais c'est l'emblème franco-terreneuvien, donc celui d'une seule des deux communautés que le
+// mais c'est l'emblème franco-néo-écossais, donc celui d'une seule des deux communautés que le
 // site sert. Le monogramme se lit dès 16 px, il se lit dans les deux langues, et le cramoisi
 // avec l'or dit la province entière. C'est aussi le choix de DossierQuébec (commun/dq.svg,
 // monogramme « DQ ») et la tuile reprend le bandeau de couleur en pied du Nouveau-Brunswick.
@@ -34,23 +34,23 @@ import { writeFileSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-// La charte, telle qu'elle est écrite dans commun/nl.css.
-const CRAMOISI = '#ba0c2f';      // Terre-Neuve-et-Labrador : le champ de l'affiche anglaise
-const OR = '#ffa400';            // Terre-Neuve-et-Labrador : le trident
-const BLEU_FRANCO = '#001689';   // franco-terreneuvien : le champ de l'affiche française
+// La charte, telle qu'elle est écrite dans commun/ns.css.
+const CRAMOISI = '#ba0c2f';      // Nouvelle-Écosse : le champ de l'affiche anglaise
+const OR = '#ffa400';            // Nouvelle-Écosse : le trident
+const BLEU_FRANCO = '#001689';   // franco-néo-écossais : le champ de l'affiche française
 const ENCRE = '#131313', PAPIER = '#f2f0ea';
 
 // Les deux emblèmes officiels, déjà dans le dépôt (Wikimedia Commons, crédités au lexique).
 const svg = (f) => `data:image/svg+xml;base64,${readFileSync(f).toString('base64')}`;
 const VOILE = svg('commun/voile-franco.svg');
-const TRIDENT = svg('commun/trident-nl.svg');
+const TRIDENT = svg('commun/trident-ns.svg');
 
 // Aucun double trait d'union dans le commentaire XML ci-dessous : il casserait le parseur, et un
 // SVG qui ne se parse pas ne s'affiche pas du tout.
-const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierNewfoundland">
+const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierNovaScotia">
   <!--
-    Monogramme NL, la marque de DossierNewfoundland (17 décembre 2026).
-      tuile   ${CRAMOISI}  le cramoisi terreneuvien : tient sur barre d'onglets claire ET sombre
+    Monogramme NL, la marque de DossierNovaScotia (17 décembre 2026).
+      tuile   ${CRAMOISI}  le cramoisi néo-écossais : tient sur barre d'onglets claire ET sombre
       lettres ${PAPIER}  le crème du papier : 5,8:1 sur le cramoisi
       bandeau ${OR}  l'or du trident : 3,3:1 sur le cramoisi
     Refait par scripts/fabriquer-images.mjs, pas à la main.
@@ -119,14 +119,14 @@ function ico(png, taille) {
 
 const navigateur = await chromium.launch();
 try {
-  writeFileSync('commun/nl.svg', ICONE);
+  writeFileSync('commun/ns.svg', ICONE);
   const page = await navigateur.newPage();
   for (const taille of [48, 180, 512]) {
     await page.setViewportSize({ width: taille, height: taille });
     await page.setContent(`<html><body style="margin:0">${ICONE.replace('<svg ', `<svg width="${taille}" height="${taille}" `)}</body></html>`);
     await page.screenshot({ path: `commun/nl-${taille}.png` });
   }
-  writeFileSync('favicon.ico', ico(readFileSync('commun/nl-48.png'), 48));
+  writeFileSync('favicon.ico', ico(readFileSync('commun/ns-48.png'), 48));
 
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.goto(pathToFileURL('scripts/').href);   // les polices locales se chargent depuis file://
@@ -142,8 +142,8 @@ try {
   if (!polices.condensed || !polices.barlow) throw new Error('polices absentes : capture annulée');
   if (polices.titre > 1124) throw new Error(`le titre déborde (${polices.titre} > 1124)`);
 
-  await page.screenshot({ path: 'dossiernewfoundland-partage.png' });
-  console.log('images faites : commun/nl.svg, nl-48/180/512.png, favicon.ico, dossiernewfoundland-partage.png');
+  await page.screenshot({ path: 'dossiernovascotia-partage.png' });
+  console.log('images faites : commun/ns.svg, nl-48/180/512.png, favicon.ico, dossiernovascotia-partage.png');
   console.log(`titre : le mot se termine à ${polices.titre} px sur 1124 de bord utile`);
 } finally {
   await navigateur.close();

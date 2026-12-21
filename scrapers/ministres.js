@@ -1,15 +1,15 @@
-// Le Conseil exécutif (le cabinet) de Terre-Neuve-et-Labrador.
+// Le Conseil exécutif (le cabinet) de la Nouvelle-Écosse.
 //
-// Source : la LISTE https://www.gov.nl.ca/cabinet-ministers/ — et elle seule.
-// ⚠ Le robots.txt de gov.nl.ca interdit */cabinet-ministers/honourable-* : les fiches
-// individuelles des ministres ne sont PAS lues. Le garde-fou de nl-commun.js les refuse dans le
+// Source : la LISTE https://novascotia.ca/cabinet-ministers/ — et elle seule.
+// ⚠ Le robots.txt de novascotia.ca interdit */cabinet-ministers/honourable-* : les fiches
+// individuelles des ministres ne sont PAS lues. Le garde-fou de ns-commun.js les refuse dans le
 // code, donc une erreur de programmation ne peut pas les atteindre en silence.
 //
 // Forme de la page (relevée le 16 déc. 2026) :
 //   <h2>Honourable Prénom Nom, E.C.N.L.</h2><p>Portefeuille<br />Portefeuille…</p>
 // Le premier ministre a le même bloc, sans « Honourable » : <h2>Premier Tony Wakeham, E.C.N.L.</h2>.
 //
-// Les portefeuilles restent EN ANGLAIS (roleEn). Aucun titre français : T.-N.-L. n'en publie pas,
+// Les portefeuilles restent EN ANGLAIS (roleEn). Aucun titre français : N.-É. n'en publie pas,
 // et on ne traduit pas en passant — comme pour les titres de projets de loi.
 //
 // Chaque ministre doit se joindre à un·e député·e par cleNom(). Celui ou celle qui ne se joint pas
@@ -17,9 +17,9 @@
 // Conway-Ottenheimer, apostrophe droite ou courbe).
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, texte, cleNom } from './nl-commun.js';
+import { lire, texte, cleNom } from './ns-commun.js';
 
-const SOURCE = 'https://www.gov.nl.ca/cabinet-ministers/';
+const SOURCE = 'https://novascotia.ca/cabinet-ministers/';
 const SORTIE = 'data/ministers.json';
 const DEPUTES = 'data/deputes.json';
 
@@ -61,7 +61,7 @@ async function main() {
       party: depute?.party ?? null,            // le parti vient de la liste des membres, pas d'ici
       riding: depute?.riding ?? null,
       courriel: depute?.courriel ?? null,
-      fiche: depute?.fiche ?? null,            // la fiche de l'Assemblée, PAS celle de gov.nl.ca (interdite)
+      fiche: depute?.fiche ?? null,            // la fiche de l'Assemblée, PAS celle de novascotia.ca (interdite)
       photo: null,
     });
   }
@@ -76,9 +76,9 @@ async function main() {
     source: SOURCE,
     sourceFr: null,
     scrapedAt: new Date().toISOString(),
-    avis: 'Liste du Conseil exécutif seulement : le robots.txt de gov.nl.ca interdit les fiches ' +
+    avis: 'Liste du Conseil exécutif seulement : le robots.txt de novascotia.ca interdit les fiches ' +
       'individuelles des ministres (*/cabinet-ministers/honourable-*), qui ne sont donc pas lues. ' +
-      'Les portefeuilles restent en anglais — T.-N.-L. n’en publie aucun en français.',
+      'Les portefeuilles restent en anglais — N.-É. n’en publie aucun en français.',
     count: ministers.length,
     nonJoints: sansJonction.length,
     ministers,

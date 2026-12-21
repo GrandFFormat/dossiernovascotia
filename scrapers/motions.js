@@ -1,8 +1,8 @@
-// Scraper — les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador (data/motions.json), pour « Quoi de neuf ».
+// Scraper — les motions de l’Assemblée législative de la Nouvelle-Écosse (data/motions.json), pour « Quoi de neuf ».
 //
 // ⚠ CODE ALBERTAIN, PAS ENCORE ADAPTÉ — il ne tourne sur rien (data/motions.json : 0 entrée).
 // SOURCE ALBERTAINE : les « Votes and Proceedings » (procès-verbaux quotidiens, PDF).
-// À Terre-Neuve-et-Labrador, ces documents N'EXISTENT PAS : la Chambre publie des « Journals »,
+// À Nouvelle-Écosse, ces documents N'EXISTENT PAS : la Chambre publie des « Journals »,
 // dont la série s'arrête au 22 mai 2025 et ne couvre pas la 51e. votes.js, lui, est adapté :
 // il lit le Hansard. Ce fichier-ci reste à refaire sur une source arrêtée.
 // Chaque motion numérotée y paraît sous « Government Motions » ou « Motions Other Than Government
@@ -11,7 +11,7 @@
 //   Be it resolved that the Legislative Assembly (a) acknowledge … (c) urge the Government to …
 //   A debate followed.
 //   The question being put, the motion was defeated …
-// Le texte est celui du procès-verbal, mot pour mot (Terre-Neuve-et-Labrador ne publie qu'en anglais). Le sort de
+// Le texte est celui du procès-verbal, mot pour mot (Nouvelle-Écosse ne publie qu'en anglais). Le sort de
 // la motion est lu dans la phrase officielle qui suit ; sans phrase reconnue, la motion reste « à
 // débattre ». On ne devine rien : une motion dont le bloc est illisible n'est pas publiée.
 //
@@ -22,7 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { lire, lirePage, absolue, HOTE } from './nl-commun.js';
+import { lire, lirePage, absolue, HOTE } from './ns-commun.js';
 
 const OUT_PATH = 'data/motions.json';
 const CACHE_PATH = 'data/motions-journaux.json';
@@ -143,7 +143,7 @@ async function main() {
     session: ses,
     source: `${HOTE}${TABLEAU(leg, ses)}`,
     scrapedAt: new Date().toISOString(),
-    note: "Motions numérotées lues dans les procès-verbaux (Votes and Proceedings) de la Chambre d'assemblée de Terre-Neuve-et-Labrador. Texte officiel en anglais seulement.",
+    note: "Motions numérotées lues dans les procès-verbaux (Votes and Proceedings) de l’Assemblée législative de la Nouvelle-Écosse. Texte officiel en anglais seulement.",
     journauxIllisibles: illisibles,
     count: motions.length,
     motions,

@@ -18,7 +18,7 @@
 // dernière fois — le texte peut arriver plus tard.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, texte, cleNom } from './nl-commun.js';
+import { lire, texte, cleNom } from './ns-commun.js';
 
 const BILLS = 'data/bills.json';
 const CACHE = 'data/textes';

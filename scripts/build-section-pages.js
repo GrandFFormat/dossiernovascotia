@@ -20,7 +20,7 @@ import { nouvellesLois } from './build-nouvelles-lois.js';
 import { slugMinistre } from './build-minister-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
-const BASE = 'https://dossiernewfoundland.ca';
+const BASE = 'https://dossiernovascotia.ca';
 const SRC = 'gabarit.html';
 const CSS_PATH = 'commun/dq.css';
 const JS_PATH = 'commun/dq.js';
@@ -184,7 +184,7 @@ function extraireDonnees() {
 // affiche les trois compteurs partout. Elle les comptait dans les jeux complets, que la plupart
 // des pages ne chargent plus — elle affichait « 0 vote nominatif » depuis le découpage.
 //
-// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierNewfoundland », 65 caractères
+// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierNovaScotia », 65 caractères
 // au plus ; `desc` fait entre 120 et 165 caractères. Le <h1> de chaque page s'ouvre sur le même
 // sujet (span .hero-sujet dans gabarit.html). `fil` est le nom de la page dans le fil d'Ariane
 // (visible et JSON-LD) ; `cle` sa traduction. `frequence` et `priorite` vont au sitemap. Les
@@ -194,22 +194,22 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "La Chambre d'assemblée de T.-N.-L. en clair — DossierNewfoundland",
-    desc: "Suivez la Chambre d'assemblée de Terre-Neuve-et-Labrador en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
+    title: "L’Assemblée législative de N.-É. en clair — DossierNovaScotia",
+    desc: "Suivez l’Assemblée législative de la Nouvelle-Écosse en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
     frequence: 'daily', priorite: '1.0',
   },
   {
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif de T.-N.-L. — DossierNewfoundland',
-    desc: "Qui siège au Conseil exécutif de Terre-Neuve-et-Labrador : chaque ministre et ses portefeuilles, puis les 40 député·e·s de la Chambre d'assemblée, parti par parti.",
+    title: 'Le Conseil exécutif de N.-É. — DossierNovaScotia',
+    desc: "Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 40 député·e·s de l’Assemblée législative, parti par parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
     donnees: ['bills', 'deputesRaw'],
-    title: 'Projets de loi de Terre-Neuve-et-Labrador — DossierNewfoundland',
-    desc: "Les projets de loi de la Chambre d'assemblée de Terre-Neuve-et-Labrador, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
+    title: 'Projets de loi de la Nouvelle-Écosse — DossierNovaScotia',
+    desc: "Les projets de loi de l’Assemblée législative de la Nouvelle-Écosse, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -217,8 +217,8 @@ const PAGES = [
     // La page reste en ligne et indexée, liée du pied de page et de /projets-de-loi.
     fichier: 'votes.html', vue: 'votes', onglet: null, url: '/votes',
     donnees: ['votes', 'deputesRaw', 'billsTitres'],
-    title: "Votes nominatifs à Terre-Neuve-et-Labrador — DossierNewfoundland",
-    desc: "Les votes nominatifs de la Chambre d'assemblée de Terre-Neuve-et-Labrador : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
+    title: "Votes nominatifs en Nouvelle-Écosse — DossierNovaScotia",
+    desc: "Les votes nominatifs de l’Assemblée législative de la Nouvelle-Écosse : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
     fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -227,8 +227,8 @@ const PAGES = [
     // une liste de villes québécoises.
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
-    title: 'Représentez votre ville — DossierNewfoundland',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNewfoundland : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
+    title: 'Représentez votre ville — DossierNovaScotia',
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNovaScotia : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -236,15 +236,15 @@ const PAGES = [
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
-    title: "Nouvelles lois de T.-N.-L., mois par mois — DossierNewfoundland",
-    desc: "Chaque loi de Terre-Neuve-et-Labrador sanctionnée depuis mars 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    title: "Nouvelles lois de N.-É., mois par mois — DossierNovaScotia",
+    desc: "Chaque loi de la Nouvelle-Écosse sanctionnée depuis mars 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
-    title: "Lexique de la Chambre d'assemblée — DossierNewfoundland",
-    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de la Chambre d'assemblée de T.-N.-L. expliqué simplement, sources à l'appui.",
+    title: "Lexique de l’Assemblée législative — DossierNovaScotia",
+    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de N.-É. expliqué simplement, sources à l'appui.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -255,8 +255,8 @@ const PAGES = [
     // séparés ».
     fichier: 'mon-dossier.html', vue: 'mondossier', onglet: 'mondossier', url: '/mon-dossier', prive: true,
     donnees: ['bills'],
-    title: 'Mon dossier — DossierNewfoundland',
-    desc: "Votre espace à la Chambre d'assemblée : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
+    title: 'Mon dossier — DossierNovaScotia',
+    desc: "Votre espace à l’Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
     fil: 'Mon dossier', cle: 'fil.mondossier', frequence: 'weekly', priorite: '0.1',
   },
   {
@@ -264,32 +264,32 @@ const PAGES = [
     // hors du sitemap.
     fichier: '404.html', vue: 'introuvable', onglet: null, url: '/404', prive: true,
     donnees: [],
-    title: 'Page introuvable (404) — DossierNewfoundland',
-    desc: "Cette page n'existe pas sur DossierNewfoundland, ou son adresse a changé. Les projets de loi, les votes et le Conseil exécutif sont à un clic d'ici.",
+    title: 'Page introuvable (404) — DossierNovaScotia',
+    desc: "Cette page n'existe pas sur DossierNovaScotia, ou son adresse a changé. Les projets de loi, les votes et le Conseil exécutif sont à un clic d'ici.",
     fil: 'Page introuvable', cle: 'fil.introuvable', frequence: 'yearly', priorite: '0.1',
   },
   {
     // Les règles de sources du site (5 oct. 2026), lien dans le pied de page.
     fichier: 'regles.html', vue: 'regles', onglet: null, url: '/regles',
     donnees: [],
-    title: 'Les règles de sources du site — DossierNewfoundland',
-    desc: "Les neuf règles de DossierNewfoundland sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
+    title: 'Les règles de sources du site — DossierNovaScotia',
+    desc: "Les neuf règles de DossierNovaScotia sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
     fil: 'Les règles', cle: 'fil.regles', frequence: 'monthly', priorite: '0.5',
   },
   {
     // N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête.
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
-    title: 'Bénévoles : résumés de projets de loi — DossierNewfoundland',
-    desc: "Aidez à remplacer les résumés IA des projets de loi de Terre-Neuve-et-Labrador par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
+    title: 'Bénévoles : résumés de projets de loi — DossierNovaScotia',
+    desc: "Aidez à remplacer les résumés IA des projets de loi de la Nouvelle-Écosse par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // N.-B. (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
   {
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
-    title: 'Mises à jour du site — DossierNewfoundland',
-    desc: "Ce qui change sur DossierNewfoundland, site citoyen indépendant qui rend lisible la Chambre d'assemblée de Terre-Neuve-et-Labrador, et qui est derrière le projet.",
+    title: 'Mises à jour du site — DossierNovaScotia',
+    desc: "Ce qui change sur DossierNovaScotia, site citoyen indépendant qui rend lisible l’Assemblée législative de la Nouvelle-Écosse, et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];
@@ -307,10 +307,10 @@ const ht = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 const ORGANISATION = {
   '@type': 'Organization',
   '@id': `${BASE}/#organisation`,
-  name: 'DossierNewfoundland',
+  name: 'DossierNovaScotia',
   url: `${BASE}/`,
-  logo: { '@type': 'ImageObject', url: `${BASE}/commun/nl-512.png`, width: 512, height: 512 },
-  sameAs: ['https://github.com/GrandFFormat/dossiernewfoundland'],
+  logo: { '@type': 'ImageObject', url: `${BASE}/commun/ns-512.png`, width: 512, height: 512 },
+  sameAs: ['https://github.com/GrandFFormat/dossiernovascotia'],
 };
 function jsonLd(page) {
   const donnees = page.url === '/'
@@ -318,7 +318,7 @@ function jsonLd(page) {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierNewfoundland', url: `${BASE}/`,
+          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierNovaScotia', url: `${BASE}/`,
           description: page.desc, inLanguage: 'fr-CA', publisher: { '@id': `${BASE}/#organisation` },
         },
         ORGANISATION,
@@ -346,8 +346,8 @@ function jsonLd(page) {
 //
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
 // N.-B. : une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
-const ASSNAT = '<a href="https://www.assembly.nl.ca/" rel="noopener">assembly.nl.ca</a>';
-const GOUV_NL = '<a href="https://www.gov.nl.ca/cabinet-ministers/" rel="noopener">gov.nl.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
+const ASSNAT = '<a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>';
+const GOUV_NL = '<a href="https://novascotia.ca/cabinet-ministers/" rel="noopener">novascotia.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -421,11 +421,11 @@ function prerendus(valeurs, en = false) {
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
       en
-        ? `Newfoundland and Labrador’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${GOUV_NL}.`
-        : `Le Conseil exécutif de Terre-Neuve-et-Labrador compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${GOUV_NL}.`, !en),
+        ? `Nova Scotia’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${GOUV_NL}.`
+        : `Le Conseil exécutif de la Nouvelle-Écosse compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${GOUV_NL}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(x[3])})</span>`),
-      en ? `The other ${deputes.length} MHAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
+      en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
     billsList: bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
       en ? `The ${bills.length} bills, most recently active first. Full text of each: ${ASSNAT}.` : `Les ${bills.length} projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : ${ASSNAT}.`, !en),
     votesList: bloc('votes', en ? 'Recent recorded divisions' : 'Votes nominatifs récents', votesRecents.map((v) =>
@@ -655,7 +655,7 @@ for (const { page, html } of produites) {
     const f = page.fichier;
     const titre = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
     must(titre === page.title, `${f} : <title> inattendu`);
-    must(titre.length <= 65 && titre.endsWith(' — DossierNewfoundland'), `${f} : le titre doit suivre « Sujet — DossierNewfoundland » en 65 caractères au plus (${titre.length})`);
+    must(titre.length <= 65 && titre.endsWith(' — DossierNovaScotia'), `${f} : le titre doit suivre « Sujet — DossierNovaScotia » en 65 caractères au plus (${titre.length})`);
     must(page.desc.length >= 120 && page.desc.length <= 165, `${f} : description de ${page.desc.length} caractères (attendu 120 à 165)`);
     const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) || [];
     must(h1.length === 1, `${f} : ${h1.length} <h1> (attendu 1)`);
@@ -806,16 +806,16 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["N.L.’s House of Assembly in plain language — DossierNewfoundland", "Follow Newfoundland and Labrador’s House of Assembly in plain language: bills and their stages, how each MHA voted, and the Executive Council."],
-  "/ministres": ["N.L.’s Executive Council and MHAs — DossierNewfoundland", "Who sits on Newfoundland and Labrador’s Executive Council: each minister and their portfolios, then the 40 MHAs of the House of Assembly, party by party."],
-  "/projets-de-loi": ["Newfoundland and Labrador bills — DossierNewfoundland", "Bills before Newfoundland and Labrador’s House of Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.nl.ca."],
-  "/votes": ["Recorded divisions in N.L. — DossierNewfoundland", "Recorded divisions of Newfoundland and Labrador’s House of Assembly: who voted for or against, MHA by MHA, without interpretation or verdict."],
-  "/represente-ta-ville": ["Represent your city — DossierNewfoundland", "Put your city council’s decisions in plain language on DossierNewfoundland: how it works, what it costs, and the price for every Newfoundland and Labrador city."],
-  "/nouvelles-lois": ["New laws in N.L., month by month — DossierNewfoundland", "Every Newfoundland and Labrador law given Royal Assent since March 2026, month by month: what it changes, what is already in force and what is still to come."],
-  "/lexique": ["House of Assembly glossary — DossierNewfoundland", "First reading, royal assent, recorded division: the vocabulary of Newfoundland and Labrador’s House of Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierNewfoundland", "Help replace AI summaries of Newfoundland and Labrador bills with summaries written and reviewed by people, on r/DossierCanada."],
-  "/regles": ["DossierNewfoundland’s sourcing rules — DossierNewfoundland", "DossierNewfoundland’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
-  "/sources": ["Site updates — DossierNewfoundland", "What changes on DossierNewfoundland, an independent citizen site that makes Newfoundland and Labrador’s House of Assembly readable, and who is behind it."],
+  "/": ["N.L.’s House of Assembly in plain language — DossierNovaScotia", "Follow Nova Scotia’s House of Assembly in plain language: bills and their stages, how each MLA voted, and the Executive Council."],
+  "/ministres": ["N.L.’s Executive Council and MLAs — DossierNovaScotia", "Who sits on Nova Scotia’s Executive Council: each minister and their portfolios, then the 40 MLAs of the House of Assembly, party by party."],
+  "/projets-de-loi": ["Nova Scotia bills — DossierNovaScotia", "Bills before Nova Scotia’s House of Assembly, with their actual stage, the date of each reading and a link to the official text on nslegislature.ca."],
+  "/votes": ["Recorded divisions in N.L. — DossierNovaScotia", "Recorded divisions of Nova Scotia’s House of Assembly: who voted for or against, MLA by MLA, without interpretation or verdict."],
+  "/represente-ta-ville": ["Represent your city — DossierNovaScotia", "Put your city council’s decisions in plain language on DossierNovaScotia: how it works, what it costs, and the price for every Nova Scotia city."],
+  "/nouvelles-lois": ["New laws in N.L., month by month — DossierNovaScotia", "Every Nova Scotia law given Royal Assent since March 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/lexique": ["House of Assembly glossary — DossierNovaScotia", "First reading, royal assent, recorded division: the vocabulary of Nova Scotia’s House of Assembly explained simply, with sources."],
+  "/benevoles": ["Volunteers: bill summaries — DossierNovaScotia", "Help replace AI summaries of Nova Scotia bills with summaries written and reviewed by people, on r/DossierCanada."],
+  "/regles": ["DossierNovaScotia’s sourcing rules — DossierNovaScotia", "DossierNovaScotia’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
+  "/sources": ["Site updates — DossierNovaScotia", "What changes on DossierNovaScotia, an independent citizen site that makes Nova Scotia’s House of Assembly readable, and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
 for (const { page, html } of produites) {

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DossierNewfoundland — Quoi de neuf</title>
-    <link>https://dossiernewfoundland.ca/</link>
-    <atom:link href="https://dossiernewfoundland.ca/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <title>DossierNovaScotia — Quoi de neuf</title>
+    <link>https://dossiernovascotia.ca/</link>
+    <atom:link href="https://dossiernovascotia.ca/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Les motions de l’Assemblée législative de la Nouvelle-Écosse : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>Mon, 21 Dec 2026 20:09:15 GMT</lastBuildDate>
 

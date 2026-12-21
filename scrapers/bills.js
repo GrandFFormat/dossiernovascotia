@@ -1,4 +1,4 @@
-// Les projets de loi de la Chambre d’assemblée de Terre-Neuve-et-Labrador.
+// Les projets de loi de l’Assemblée législative de la Nouvelle-Écosse.
 //
 // Source : le tableau « Progress of Bills » d'une session, à /HouseBusiness/Bills/ga{LEG}session{SES}/.
 // La liste des sessions est LUE sur /HouseBusiness/Bills/ — jamais construite à partir d'un numéro.
@@ -16,7 +16,7 @@
 // données d'hier qu'un tableau amputé.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, lirePage, texte, absolue, dateNL, apostropheFr } from './nl-commun.js';
+import { lire, lirePage, texte, absolue, dateNL, apostropheFr } from './ns-commun.js';
 
 const INDEX = '/HouseBusiness/Bills/';
 const SORTIE = 'data/bills.json';
@@ -39,7 +39,7 @@ async function sessions() {
     const href = $(e).attr('href') || '';
     const m = href.match(/ga(\d+)session(\d+)\/?$/i);
     if (!m) return;
-    const url = absolue(href, 'https://www.assembly.nl.ca/HouseBusiness/Bills');
+    const url = absolue(href, 'https://nslegislature.ca/HouseBusiness/Bills');
     if (!vues.has(url)) {
       vues.set(url, { legislature: +m[1], session: +m[2], libelle: texte($(e).html()), url });
     }
@@ -148,7 +148,7 @@ async function recolte(ses, sessionCourante) {
       introSession: ses.session,
       type: null,                 // gouvernement / député·e : seulement dans le texte, pas au tableau
       typeEn: null,
-      title: titreFr,             // aucun titre français officiel à T.-N.-L. : traduction non officielle
+      title: titreFr,             // aucun titre français officiel à N.-É. : traduction non officielle
       titleEn,
       titleFrOfficiel: false,
       titleFrTraduit: Boolean(titreFr),
@@ -178,9 +178,9 @@ async function recolte(ses, sessionCourante) {
 }
 
 /* ─── Les résumés et les titres français ──────────────────────────────────
-   Écrits à part par scrapers/nl-resumes.js, qui tourne APRÈS ce fichier : un résumé fabriqué
+   Écrits à part par scrapers/ns-resumes.js, qui tourne APRÈS ce fichier : un résumé fabriqué
    aujourd'hui entre donc dans les fiches au passage suivant du robot. C'est le fonctionnement de
-   DossierAlberta, d'où vient ce code. Ce pont manquait ici (18 déc. 2026) : nl-resumes.js écrivait
+   DossierAlberta, d'où vient ce code. Ce pont manquait ici (18 déc. 2026) : ns-resumes.js écrivait
    dans data/resumes.json, personne ne le lisait. Les 44 fiches affichaient « No plain-language
    summary for this bill yet ». */
 const lireJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf-8')) : null);
@@ -198,7 +198,7 @@ function resumeDe(leg, ses, num) {
       ? '(Summary based on the start of the official text only: the bill is too long to be read in full.)'
       : '(Résumé tiré du début du texte officiel seulement : le projet est trop long pour être lu en entier.)'] : [];
     // Filet : l’apostrophe française, même si data/resumes.json venait d’un passage antérieur
-    // du robot, écrit avant que scrapers/nl-resumes.js la normalise lui-même.
+    // du robot, écrit avant que scrapers/ns-resumes.js la normalise lui-même.
     const net = (p) => (langue === 'fr' ? apostropheFr(p) : p);
     return [...r.puces, ...tronque].map((p) => `- ${net(p)}`).join('\n');
   };
@@ -208,7 +208,7 @@ function resumeDe(leg, ses, num) {
   return {
     summary, summaryEn,
     summaryAiGenerated: true,
-    summarySource: 'texte officiel publié par la Chambre d’assemblée (anglais) ; résumé français écrit depuis le texte anglais',
+    summarySource: 'texte officiel publié par l’Assemblée législative (anglais) ; résumé français écrit depuis le texte anglais',
     summaryGeneratedAt: entree('en')?.faitLe ?? entree('fr')?.faitLe ?? null,
   };
 }
@@ -251,12 +251,12 @@ async function main() {
   const sansTexte = bills.filter((b) => b.sansTexte);
   if (!existsSync('data')) mkdirSync('data');
   writeFileSync(SORTIE, JSON.stringify({
-    source: 'https://www.assembly.nl.ca' + INDEX,
+    source: 'https://nslegislature.ca' + INDEX,
     legislature: courante.legislature,
     session: courante.session,
     sessionLibelle: courante.libelle,
     scrapedAt: new Date().toISOString(),
-    avis: 'Tableau « Progress of Bills » de la Chambre d’assemblée de T.-N.-L. Aucun titre français officiel : les titres français sont des traductions non officielles. L’état est déduit de la dernière étape datée quand statusDeduit vaut true.',
+    avis: 'Tableau « Progress of Bills » de l’Assemblée législative de N.-É. Aucun titre français officiel : les titres français sont des traductions non officielles. L’état est déduit de la dernière étape datée quand statusDeduit vaut true.',
     count: bills.length,
     sansTexte: sansTexte.length,
     bills,

@@ -1,4 +1,4 @@
-# Rafraîchissement automatique des données de DossierNewfoundland.
+# Rafraîchissement automatique des données de DossierNovaScotia.
 #
 # Repris du robot de DossierAlberta (même outillage : députés, projets de loi, votes, résumés IA),
 # avec le garde-fou des horodatages mis au point au Manitoba le 5 déc. 2026.
@@ -9,10 +9,10 @@
 # tout seul.
 #
 # CE QUE LE ROBOT LIT
-# assembly.nl.ca pour les projets de loi, les votes nominatifs (relevés dans le Hansard, en prose)
-# et les fiches de député·e·s, et gov.nl.ca pour le Conseil exécutif, page par page : le robots.txt
-# de gov.nl.ca porte des jokers, donc le robot ne s'y promène pas et s'en tient à une liste blanche.
-# Le garde-fou est dans le code, pas seulement ici : scrapers/nl-commun.js refuse tout hôte hors
+# nslegislature.ca pour les projets de loi, les votes nominatifs (relevés dans le Hansard, en prose)
+# et les fiches de député·e·s, et novascotia.ca pour le Conseil exécutif, page par page : le robots.txt
+# de novascotia.ca porte des jokers, donc le robot ne s'y promène pas et s'en tient à une liste blanche.
+# Le garde-fou est dans le code, pas seulement ici : scrapers/ns-commun.js refuse tout hôte hors
 # liste. 5 s entre deux lectures.
 #
 # IL NE LIT AUCUN REGISTRE DE LOBBYISTES. Le scraper albertain arrivé avec le cadre a été supprimé
@@ -30,8 +30,8 @@
 name: Rafraîchissement des données (une fois par jour)
 
 on:
-  # Horaire ÉTEINT tant que les scrapers lisent encore Terre-Neuve : à rallumer quand ils liront
-  # la Nouvelle-Écosse (UTC−4 l'hiver). Les heures des sites sœurs : T.-N.-L. 11:00, Manitoba 13:00,
+  # Horaire ÉTEINT tant que les scrapers lisent encore Nouvelle-Écosse : à rallumer quand ils liront
+  # la Nouvelle-Écosse (UTC−4 l'hiver). Les heures des sites sœurs : N.-É. 11:00, Manitoba 13:00,
   # Alberta 14:00 UTC.
   # schedule:
   #   - cron: '0 12 * * *'
@@ -81,13 +81,13 @@ jobs:
       # anti-corruption a cassé — auquel cas l'étape ci-dessus a déjà échoué et le commit est sauté.
       #
       # `git add -A` et pas `git add -u` : un projet de loi déposé la veille crée des fichiers NEUFS
-      # (projets-de-loi/N-51-1.html, en/projets-de-loi/N-51-1.html). Vercel ne construit rien pour ce
+      # (projets-de-loi/N-65-1.html, en/projets-de-loi/N-65-1.html). Vercel ne construit rien pour ce
       # dépôt : une page non commitée n'existe pas en ligne, et elle serait quand même annoncée dans
       # sitemap.xml, donc un 404 offert à Google.
       - name: Committer et pousser s'il y a des changements
         id: publication
         run: |
-          git config user.name "dossier-newfoundland-bot"
+          git config user.name "dossier-novascotia-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then

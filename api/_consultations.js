@@ -8,13 +8,13 @@
 // ATTENTION, CE FICHIER EST VIDE ICI (17 décembre 2026), comme au Manitoba depuis le 4 déc.
 // api/consultations-data.json est arrivé avec la copie du dépôt d'origine en portant les données
 // du QUÉBEC : il servait les consultations de l'Assemblée nationale à des gens venus pour
-// la House of Assembly de Terre-Neuve-et-Labrador. Il a été vidé, et il dit lui-même pourquoi.
+// la House of Assembly de la Nouvelle-Écosse. Il a été vidé, et il dit lui-même pourquoi.
 //
 // Tout tient sans données : consultationsAVenir() rend une liste vide, indexOrganismes() rend un
 // index vide, les alertes du matin n'ont aucun rappel d'échéance à envoyer. Rien ne plante.
 //
 // NE PAS LE REMPLIR EN COPIANT UN AUTRE SITE. Pour ouvrir les deux outils qui en dépendent, il
-// faut d'abord vérifier si la House of Assembly de Terre-Neuve-et-Labrador publie ses consultations et les mémoires déposés, puis
+// faut d'abord vérifier si la House of Assembly de la Nouvelle-Écosse publie ses consultations et les mémoires déposés, puis
 // écrire scrapers/consultations.js pour cette source et un robot qui le lance chaque jour.
 
 import { readFileSync } from 'node:fs';

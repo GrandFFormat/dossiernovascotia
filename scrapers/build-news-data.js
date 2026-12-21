@@ -21,7 +21,7 @@ const FEED_PATH = 'api/feed-data.xml';
 // L'adresse PUBLIQUE du flux, celle que les agregateurs lisent dans <atom:link rel="self">.
 // Elle differe du chemin d'ecriture : vercel.json sert api/feed-data.xml sous /feed.xml.
 const FEED_URL = 'feed.xml';
-const SITE = 'https://dossiernewfoundland.ca';
+const SITE = 'https://dossiernovascotia.ca';
 const START_MARKER = '/* NEWS_DATA_START';
 const END_MARKER = '/* NEWS_DATA_END */';
 const MAX_ITEMS = 80; // le front paginera par fenêtres de 7 jours
@@ -67,8 +67,8 @@ function main() {
   };
   const sujet = (t, langue) => {
     const debut = langue === 'fr'
-      ? /^que (?:(?:la Chambre d'assemblée|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
-      : /^that (?:(?:the House of Assembly|this House)\s+urges? the Government(?: of Newfoundland and Labrador)?\s+to\s*:?\s*)?/i;
+      ? /^que (?:(?:l’Assemblée législative|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
+      : /^that (?:(?:the House of Assembly|this House)\s+urges? the Government(?: of Nova Scotia)?\s+to\s*:?\s*)?/i;
     const mots = String(t || '').replace(debut, '').replace(/^[•\s:]+/, '').split(/\s+/).filter(Boolean);
     if (!mots.length) return '';
     return mots.join(' ').replace(/[,;:.]+$/, '');
@@ -87,7 +87,7 @@ function main() {
       date,
       text: `Motion ${m.num} (${typeFr}), ${st[0]}${sEn ? ` : « ${sEn} » (en anglais)` : ''}`,
       textEn: `Motion ${m.num} (${typeEn}), ${st[1]}${sEn ? `: ${sEn}` : ''}`,
-      link: m.sourceEn || 'https://www.assembly.nl.ca/HouseBusiness/Hansard/',
+      link: m.sourceEn || 'https://nslegislature.ca/HouseBusiness/Hansard/',
       guid: `motion-${m.type}-${m.num}-${m.statut}-${date}`,
       motion: { sourceFr: m.sourceEn || '', sourceEn: m.sourceEn || '', auteur: m.auteurEn || '', texte: m.texteEn || '' },
     });
@@ -139,7 +139,7 @@ function main() {
 }
 
 // Le strict nécessaire de RSS 2.0, sans dépendance. Dates au format RFC 822
-// exigé par le standard, à midi heure de Terre-Neuve pour ne pas glisser d'un jour
+// exigé par le standard, à midi heure de la Nouvelle-Écosse pour ne pas glisser d'un jour
 // en UTC. Le décalage était resté celui de l'Alberta (−07:00, 17 déc. 2026) : chaque
 // date du flux annonçait un midi des Rocheuses. Tout texte passe par xml() : un « & »
 // dans un titre de loi (fréquent) suffirait sinon à rendre le flux illisible.
@@ -160,10 +160,10 @@ function rss(items) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DossierNewfoundland — Quoi de neuf</title>
+    <title>DossierNovaScotia — Quoi de neuf</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/${FEED_URL}" rel="self" type="application/rss+xml"/>
-    <description>Les motions de la Chambre d'assemblée de Terre-Neuve-et-Labrador : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les motions de l’Assemblée législative de la Nouvelle-Écosse : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${entries}

@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Lire robots.txt puis trois pages, 10 s entre chaque
         run: |
@@ -15,9 +15,10 @@ jobs:
           for u in https://nslegislature.ca/robots.txt \
                    https://nslegislature.ca/members/profiles-table \
                    https://nslegislature.ca/legislative-business/bills-statutes/bills/assembly-65-session-1/bill-269 \
-                   https://nslegislature.ca/legc/bills/65th_1st/1st_read/b269.htm; do
+                   https://nslegislature.ca/legc/bills/65th_1st/1st_read/b269.htm \
+                   https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1; do
             code=$(curl -sS -o /tmp/p -w '%{http_code}' -A "$UA" "$u" || echo ERR)
             echo "$code $(wc -c </tmp/p) octets  $u"
             grep -c 'unexpected error' /tmp/p || true
-            sleep 10
+            sleep 25
           done

@@ -16,16 +16,16 @@
 // (une adresse, ou plusieurs séparées par des virgules).
 
 const SUJETS = { idee: 'Idée', suggestion: 'Suggestion', probleme: 'Problème sur le site', erreur: 'Erreur dans une donnée' };
-// Vide : DossierNewfoundland n'a aucun volet de ville. La liste venait de DossierQuébec et portait
+// Vide : DossierNovaScotia n'a aucun volet de ville. La liste venait de DossierQuébec et portait
 // ses cinq villes, alors le formulaire acceptait « quebec » ou « montreal » comme lieu d'un message
-// envoyé depuis Terre-Neuve. Les deux usages tiennent avec un objet vide : VILLES[ville] rend
+// envoyé depuis Nouvelle-Écosse. Les deux usages tiennent avec un objet vide : VILLES[ville] rend
 // undefined, que filter(Boolean) écarte. Object.hasOwn rend false, donc la ville reste nulle.
 const VILLES = {};
 const PAR_JOUR = 5;
 // Le site d'où part le message (la table messages_utilisateurs est partagée avec DossierQuébec :
-// le message porte « [DossierNewfoundland] » en tête pour qu'on sache d'où il vient).
-const SITE = (process.env.PUBLIC_SITE_URL || 'https://dossiernewfoundland.ca').replace(/\/$/, '');
-const MARQUE = '[DossierNewfoundland]';
+// le message porte « [DossierNovaScotia] » en tête pour qu'on sache d'où il vient).
+const SITE = (process.env.PUBLIC_SITE_URL || 'https://dossiernovascotia.ca').replace(/\/$/, '');
+const MARQUE = '[DossierNovaScotia]';
 
 const NUMERO = /^[\p{L}\p{N} ._\-/]{1,80}$/u;
 const PAGE = /^\/[\w\-./?=&%+~]{0,299}$/;

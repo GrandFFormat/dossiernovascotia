@@ -23,7 +23,7 @@ levis/data/details.json
 longueuil/data/details.json
 laval/data/details.json
 
-# N.-B. : textes officiels des projets de loi, cache de scrapers/nl-resumes.js (relus sur legnb.ca au besoin).
+# N.-B. : textes officiels des projets de loi, cache de scrapers/ns-resumes.js (relus sur legnb.ca au besoin).
 data/textes/
 
 # Fichiers de travail privés (retirés du site le 19 nov. 2026)

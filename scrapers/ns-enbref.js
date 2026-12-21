@@ -7,22 +7,22 @@
 //
 // Trois écarts avec le Texas, voulus :
 //  1. Le Texas repart de data/bills-resumes-en.json, du HTML d'affichage qui porte déjà les votes
-//     et les mémoires. Ici on lit data/resumes.json, les puces brutes de scrapers/nl-resumes.js :
+//     et les mémoires. Ici on lit data/resumes.json, les puces brutes de scrapers/ns-resumes.js :
 //     rien à démêler, rien à nettoyer.
 //  2. Les langues sont l'anglais et le français, pas l'espagnol.
 //  3. Le nom de l'assemblée est fixé dans la consigne. Le lot de résumés du 18 déc. a écrit
-//     « Assemblée législative », le terme du Québec. Ici c’est la Chambre d’assemblée.
+//     « Assemblée législative », le terme du Québec. Ici c’est l’Assemblée législative.
 //
 // Écrit data/bills-enbref.json : { id: { en, fr } }. Un projet qui a déjà sa phrase n'est pas refait.
 // Nécessite ANTHROPIC_API_KEY (api.env ou l'environnement, jamais écrite dans le code).
-// Usage : node scrapers/nl-enbref.js [--dry-run] [--limit 10] [--ids 51-1-23,51-1-24]
+// Usage : node scrapers/ns-enbref.js [--dry-run] [--limit 10] [--ids 51-1-23,51-1-24]
 //
 // PAS dans scripts/refresh.js, comme au Texas : le robot ne doit pas dépenser tout seul chaque
 // jour. Un nouveau projet de loi n'a pas sa phrase tant que ce fichier n'est pas lancé à la main.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
-import { apostropheFr } from './nl-commun.js';
+import { apostropheFr } from './ns-commun.js';
 
 // Sonnet 5 : le réglage sans réflexion y fonctionne. Sonnet 5.5 l'a refusé (16 déc. 2026).
 const MODEL = 'claude-sonnet-5';
@@ -35,7 +35,7 @@ const SEC = args.includes('--dry-run');
 const FICHIER = 'data/bills-enbref.json';
 const MAX_EN = 160, MAX_FR = 180;
 
-const CONSIGNE = `You write the "In short" line of a Newfoundland and Labrador bill for an independent, nonpartisan citizen website. It replaces the long official title on the bill's card, so a voter understands the bill in one glance.
+const CONSIGNE = `You write the "In short" line of a Nova Scotia bill for an independent, nonpartisan citizen website. It replaces the long official title on the bill's card, so a voter understands the bill in one glance.
 
 Rules:
 - English: ONE sentence, 25 words at most (${MAX_EN} characters at most). Plain everyday words, the way you'd tell a neighbour. No legal jargon, no section numbers.
@@ -43,7 +43,7 @@ Rules:
 - Use "would" (it is a proposal, not a law). Start with who is affected or what changes, never with "This bill" or "The bill".
 - Only facts from the official title and the summary. Never invent, never judge, no loaded verbs ("attack", "protect", "crack down") unless the official text itself says so.
 - Then the same sentence in Quebec French, ${MAX_FR} characters at most, same meaning. Use "permettrait", "obligerait", "créerait".
-- In French the legislature is ALWAYS « Chambre d’assemblée ». Never « Assemblée législative », never « Assemblée nationale »: those are other provinces.
+- In French the legislature is ALWAYS « Assemblée législative ». Never « Assemblée législative », never « Assemblée nationale »: those are other provinces.
 - French punctuation: never a semicolon. Never an em dash. Never a comma before « et ». Same in English: never a comma before "and", never an em dash.
 
 Answer with JSON only: {"en": "...", "fr": "..."}.`;
@@ -74,7 +74,7 @@ async function main() {
   }
 
   // La clé : l'environnement d'abord (le robot la reçoit en secret du dépôt), sinon api.env, qui
-  // est ignoré par git. Même lecture que scrapers/nl-resumes.js. Jamais de clé dans le code.
+  // est ignoré par git. Même lecture que scrapers/ns-resumes.js. Jamais de clé dans le code.
   const cleApi = process.env.ANTHROPIC_API_KEY || cleDepuisFichier();
   if (!cleApi) throw new Error("ANTHROPIC_API_KEY manque : ni dans l'environnement, ni dans api.env.");
   const client = new Anthropic({ apiKey: cleApi });
@@ -124,4 +124,4 @@ function cleDepuisFichier() {
   return m ? m[1].trim().replace(/^["']|["']$/g, '') : null;
 }
 
-if (/nl-enbref\.js$/.test(process.argv[1] || '')) main().catch((e) => { console.error(e); process.exit(1); });
+if (/ns-enbref\.js$/.test(process.argv[1] || '')) main().catch((e) => { console.error(e); process.exit(1); });

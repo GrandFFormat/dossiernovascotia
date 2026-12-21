@@ -28,7 +28,7 @@ function verifyToken(token) {
 function page(message) {
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DossierNewfoundland</title>
+    <title>DossierNovaScotia</title>
     <style>body{font-family:Arial,sans-serif;background:#EDEEE8;color:#16213E;display:flex;
       align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;}
       .card{background:#fff;border:1px solid #e0e0da;border-radius:12px;padding:32px;max-width:440px;
@@ -63,7 +63,7 @@ async function couperVeille(req, res) {
     return res.status(400).send(page("<h1>Lien invalide</h1><p>Ce lien de désabonnement n'est pas valide.</p>"));
   }
   try {
-    await supabase(`/rest/v1/nl_alertes_preferences?user_id=eq.${u}`, {
+    await supabase(`/rest/v1/ns_alertes_preferences?user_id=eq.${u}`, {
       methode: 'PATCH',
       corps: { veille_themes: [], updated_at: new Date().toISOString() },
       entetes: { Prefer: 'return=minimal' },
@@ -87,7 +87,7 @@ async function couperAlertes(req, res) {
     return res.status(400).send(page("<h1>Lien invalide</h1><p>Ce lien de désabonnement n'est pas valide.</p>"));
   }
   try {
-    await supabase('/rest/v1/nl_alertes_preferences?on_conflict=user_id', {
+    await supabase('/rest/v1/ns_alertes_preferences?on_conflict=user_id', {
       methode: 'POST',
       corps: [{ user_id: u, actif: false, updated_at: new Date().toISOString() }],
       entetes: { Prefer: 'resolution=merge-duplicates,return=minimal' },
@@ -120,7 +120,7 @@ export default async function handler(req, res) {
       '<p>Vous ne recevrez plus le résumé hebdomadaire par courriel.</p>' +
       '<p style="font-size:13px;color:#5C6270;">Vos suivis et demandes d\'explications restent intacts sur le site — seuls les courriels s\'arrêtent. ' +
       'Pour reprendre les alertes plus tard, écrivez-nous ou re-suivez un projet de loi une fois cette option rétablie.</p>' +
-      '<p><a href="https://dossiernewfoundland.ca">Retour à DossierNewfoundland</a></p>'
+      '<p><a href="https://dossiernovascotia.ca">Retour à DossierNovaScotia</a></p>'
     ));
   } catch (err) {
     console.error('unsubscribe failed:', err);

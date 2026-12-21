@@ -1,4 +1,4 @@
-// Scraper — les résumés en langage clair des projets de loi de Terre-Neuve-et-Labrador, et leur titre français.
+// Scraper — les résumés en langage clair des projets de loi de la Nouvelle-Écosse, et leur titre français.
 //
 // CE QUE FAIT CE SCRIPT. Pour chaque projet de loi, il lit le TEXTE OFFICIEL déposé à l'Assemblée
 // (le PDF « as introduced » du tableau de bord) et demande à Claude d'en tirer trois à sept puces en
@@ -16,7 +16,7 @@
 // fiche renvoie toujours au PDF de l'Assemblée. La consigne interdit d'ajouter quoi que ce soit
 // d'absent du texte, de juger, et de meubler un projet purement procédural (« sansContenu »).
 //
-// LES NOTES EXPLICATIVES. Les projets modificatifs de Terre-Neuve-et-Labrador reproduisent, en « Explanatory
+// LES NOTES EXPLICATIVES. Les projets modificatifs de la Nouvelle-Écosse reproduisent, en « Explanatory
 // Notes », le texte actuel des articles modifiés. La consigne dit au modèle de résumer ce que le
 // projet CHANGE, pas la loi actuelle.
 //
@@ -28,15 +28,15 @@
 // api.env est ignoré par git.
 //
 // Usage :
-//   node scrapers/nl-resumes.js --dry-run       ce que ça coûterait, sans rien dépenser
-//   node scrapers/nl-resumes.js --limit 4       un petit lot (4 projets) pour relire à la main
-//   node scrapers/nl-resumes.js                 tout ce qui manque
-//   node scrapers/nl-resumes.js --session 2     une seule session
+//   node scrapers/ns-resumes.js --dry-run       ce que ça coûterait, sans rien dépenser
+//   node scrapers/ns-resumes.js --limit 4       un petit lot (4 projets) pour relire à la main
+//   node scrapers/ns-resumes.js                 tout ce qui manque
+//   node scrapers/ns-resumes.js --session 2     une seule session
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
-import { lire, apostropheFr } from './nl-commun.js';
+import { lire, apostropheFr } from './ns-commun.js';
 
 const ecrireJson = (chemin, donnees) => writeFileSync(chemin, `${JSON.stringify(donnees, null, 1)}\n`, 'utf8');
 
@@ -49,10 +49,10 @@ const MODELE = 'claude-sonnet-5';
 const VERSION_CONSIGNE = 3;        // à incrémenter quand la consigne change
 // v2 (18 déc. 2026) : la v1 venait de l'Alberta. Elle disait que les « Explanatory Notes » sont à
 // la fin du projet puis recopient la loi en vigueur, donc de s'en méfier. Mesuré sur les 42 textes
-// de T.-N.-L. : elles sont AVANT « BE IT ENACTED » dans 40 cas, jamais après. Elles décrivent ce
+// de N.-É. : elles sont AVANT « BE IT ENACTED » dans 40 cas, jamais après. Elles décrivent ce
 // que le projet ferait, donc la v1 écartait la meilleure source.
 // v3 (18 déc. 2026) : le premier lot d'essai a écrit « Assemblée législative », le terme du Québec.
-// Le site dit « Chambre d’assemblée » 468 fois. Le nom est maintenant fixé dans la consigne.
+// Le site dit « Assemblée législative » 468 fois. Le nom est maintenant fixé dans la consigne.
 const MAX_SIGNES = 60000;
 const MAX_PUCES = 7;
 const MAX_JETONS_SORTIE = 2000;    // deux listes de puces et un titre : jamais coupé au milieu
@@ -60,21 +60,21 @@ const TARIF = { entree: 3, sortie: 15 };   // $ US par million de jetons, pour l
 
 /* ─── La consigne ─────────────────────────────────────────────────────────── */
 
-const CONSIGNE = `You write plain-language summaries of bills of the House of Assembly of Newfoundland and Labrador for an independent citizen website, for readers in a hurry or who struggle with long blocks of text. The site is bilingual: you return the SAME summary twice, once written in ENGLISH (puces_en) and once written in FRENCH (puces_fr), plus a French translation of the bill's title (titre_fr). The bill text is in English (Newfoundland and Labrador publishes its bills in English only); write the French bullets directly from that text, in natural Canadian French.
+const CONSIGNE = `You write plain-language summaries of bills of the House of Assembly of Nova Scotia for an independent citizen website, for readers in a hurry or who struggle with long blocks of text. The site is bilingual: you return the SAME summary twice, once written in ENGLISH (puces_en) and once written in FRENCH (puces_fr), plus a French translation of the bill's title (titre_fr). The bill text is in English (Nova Scotia publishes its bills in English only); write the French bullets directly from that text, in natural Canadian French.
 
 Format, for each language:
 - Between 3 and ${MAX_PUCES} bullets. Never more than ${MAX_PUCES}, however complex the bill: keep the ones that matter most to the public and drop the rest.
 - One concrete idea per bullet, ordinary words, about fifteen words maximum.
 - No introduction, no conclusion, no heading — bullets only.
 - The French and English bullets say the same things, in the same order.
-- In French, translate the names of Newfoundland and Labrador acts and bodies into plain French when the translation is obvious; otherwise keep the English name.
-- In French, the legislature is ALWAYS called « Chambre d’assemblée » (the House of Assembly). Never « Assemblée législative », never « Assemblée nationale » — those are other provinces. Someone appointed by it is « haut fonctionnaire de la Chambre d’assemblée ».
+- In French, translate the names of Nova Scotia acts and bodies into plain French when the translation is obvious; otherwise keep the English name.
+- In French, the legislature is ALWAYS called « Assemblée législative » (the House of Assembly). Never « Assemblée législative », never « Assemblée nationale » — those are other provinces. Someone appointed by it is « haut fonctionnaire de l’Assemblée législative ».
 
 French title (titre_fr): a faithful French translation of the English title, without the bill number, in Canadian legislative style (« Loi modifiant… », « Loi de 2026 sur… »).
 
 Substance:
 - Summarise ONLY what the supplied text actually says. Never invent, never infer, never add context from your own knowledge.
-- The "Explanatory Notes" come FIRST in a Newfoundland and Labrador bill, before "BE IT ENACTED". They state what the bill would do, so they are usually the clearest statement of the change: use them. Where a note quotes the CURRENT law to set the context, do not summarise that quote as if it were the change. Say what the bill CHANGES.
+- The "Explanatory Notes" come FIRST in a Nova Scotia bill, before "BE IT ENACTED". They state what the bill would do, so they are usually the clearest statement of the change: use them. Where a note quotes the CURRENT law to set the context, do not summarise that quote as if it were the change. Say what the bill CHANGES.
 - Stay neutral: no value judgement (good/bad, welcome/controversial), no opinion, no verdict on anyone.
 - Do not describe the legislative process (readings, committee, royal assent) — the site already shows that elsewhere. Say what the bill DOES.
 - Prefer concrete changes that reach people — amounts, obligations, prohibitions, new bodies, dates — over legal machinery.
@@ -100,7 +100,7 @@ const OUTIL = {
 
 const empreinte = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 
-// Terre-Neuve publie ses projets de loi en HTML, pas en PDF (18 déc. 2026). Ce lecteur venait de
+// Nouvelle-Écosse publie ses projets de loi en HTML, pas en PDF (18 déc. 2026). Ce lecteur venait de
 // l'Alberta, qui publie des PDF : il cherchait `projet.presentationPdfUrl`, un champ qui n'existe
 // pas ici. Le journal du robot écrivait « aucun PDF publié » 44 fois sur 44 : aucun résumé n'a
 // jamais été écrit. Les textes, eux, étaient déjà là : scrapers/textes.js les met en cache sous
@@ -112,7 +112,7 @@ const ENTITES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", r
   ldquo: '\u201c', rdquo: '\u201d', ndash: '\u2013', mdash: '\u2014', sect: '\u00a7', deg: '\u00b0', hellip: '\u2026' };
 
 // Pas exporté : ce fichier lance main() au chargement, alors l'importer ferait travailler le
-// robot. Pour la réutiliser ailleurs un jour, la déplacer dans scrapers/nl-commun.js.
+// robot. Pour la réutiliser ailleurs un jour, la déplacer dans scrapers/ns-commun.js.
 function htmlEnTexte(html) {
   return String(html ?? '')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -238,7 +238,7 @@ async function main() {
       resumes,
     });
     ecrireJson(TITRES, {
-      avis: 'Traductions françaises des titres, faites par un modèle de langage. La Chambre d’assemblée de Terre-Neuve-et-Labrador ne publie qu’en anglais : aucun de ces titres n’est officiel.',
+      avis: 'Traductions françaises des titres, faites par un modèle de langage. L’Assemblée législative de la Nouvelle-Écosse ne publie qu’en anglais : aucun de ces titres n’est officiel.',
       modele: MODELE,
       titres: titres.titres,
     });
@@ -248,7 +248,7 @@ async function main() {
     const reponse = await anthropic.messages.create({
       model: MODELE,
       max_tokens: 200,
-      system: 'Translate the title of a bill of the House of Assembly of Newfoundland and Labrador into French, in Canadian legislative style (« Loi modifiant la Loi sur… » for « … Act (Amdt.) », « Loi sur… » for « … Act »). Translate the names of acts into plain French when the translation is obvious. Reply with the French title only, without the bill number, quotes or comment.',
+      system: 'Translate the title of a bill of the House of Assembly of Nova Scotia into French, in Canadian legislative style (« Loi modifiant la Loi sur… » for « … Act (Amdt.) », « Loi sur… » for « … Act »). Translate the names of acts into plain French when the translation is obvious. Reply with the French title only, without the bill number, quotes or comment.',
       messages: [{ role: 'user', content: projet.titleEn || projet.title }],
     });
     const u = reponse.usage;

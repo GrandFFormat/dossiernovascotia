@@ -22,7 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { PAGES_EN } from './pages-en.js';
 import { slugMinistre, norm } from './build-minister-pages.js';
 
-const SITE = 'https://dossiernewfoundland.ca';
+const SITE = 'https://dossiernovascotia.ca';
 const DOSSIER = 'projets-de-loi';
 const echapper = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const texte = (html) => String(html ?? '').replace(/<details[\s\S]*?<\/details>/g, '').replace(/([^.!?])\s*<\/li>/g, '$1. ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -56,15 +56,15 @@ function archiverLegislature(bills) {
 
 // AUCUN LOBBYING ÉCRIT DANS LES PAGES (17 déc. 2026). L'Alberta écrivait ici les inscriptions de son
 // registre, lues le lundi par scrapers/lobby.js. Ce scraper lisait albertalobbyistregistry.ca et a été
-// supprimé : il aurait publié des déclarations albertaines sous dossiernewfoundland.ca, et le rendu
+// supprimé : il aurait publié des déclarations albertaines sous dossiernovascotia.ca, et le rendu
 // portait « Source : registre des lobbyistes de l'Alberta » en toutes lettres.
 //
-// Le registre de Terre-Neuve-et-Labrador existe, mais sa recherche n'offre aucun champ de projet de
+// Le registre de la Nouvelle-Écosse existe, mais sa recherche n'offre aucun champ de projet de
 // loi : on ne peut pas rattacher une inscription à un projet par la même méthode. Le lexique dit déjà
 // qu'aucune inscription n'est affichée sur les pages de projets de loi, et c'est l'état voulu.
 //
 // La fonction reste en place, et rend une chaîne vide : ses appelants plus bas n'ont pas à changer,
-// et le jour où une source terre-neuvienne sera arrêtée, c'est ici que ça se remplit.
+// et le jour où une source néo-écossaise sera arrêtée, c'est ici que ça se remplit.
 function lobbyEcrit(id, en) {   // eslint-disable-line no-unused-vars
   return '';
 }
@@ -76,7 +76,7 @@ export function construirePagesProjets() {
   // sur ces pages, mais seulement après le chargement : le HTML que Google lit portait le titre
   // officiel seul. La fiche pré-rendue montre donc maintenant la même chose que l'écran, dans le
   // même ordre, ce qui supprime aussi le saut du premier affichage.
-  // Indexé par b.id (5101020 = 51e législature, 1re session, projet 20), comme scrapers/nl-enbref.js.
+  // Indexé par b.id (5101020 = 65e législature, 1re session, projet 20), comme scrapers/ns-enbref.js.
   const enbref = lire('data/bills-enbref.json', {});
   const archive = archiverLegislature(enDirect);
   // Les projets en direct d'abord, puis ceux des législatures archivées, chacun avec ses résumés.
@@ -136,7 +136,7 @@ export function construirePagesProjets() {
     const resume = texte(vraiResume(resumeHtml));
     const resumeEn = texte(vraiResume(resumeHtmlEn));
     const titreEn = b.titleEn || b.title;
-    // Le titre français d'un projet de loi n'existe pas : T.-N.-L. ne publie qu'en anglais.
+    // Le titre français d'un projet de loi n'existe pas : N.-É. ne publie qu'en anglais.
     // Sans ce repli, les pages affichaient « Projet de loi 1 : null ».
     const titreFr = b.title || b.titleEn;
     const doublon = (parNumero.get(`${b.legislature}-${b.num}`) ?? 0) > 1;
@@ -144,13 +144,13 @@ export function construirePagesProjets() {
     // Un numéro repris d'une session à l'autre porte sa session, sinon deux pages auraient le même titre.
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
-    const titre = `${nomFr} (T.-N.-L.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierNewfoundland`;
-    const titreEnPage = `${nomEn} (N.L.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNewfoundland`;
+    const titre = `${nomFr} (N.-É.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierNovaScotia`;
+    const titreEnPage = `${nomEn} (N.L.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNovaScotia`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Chambre d\'assemblée de Terre-Neuve-et-Labrador.'].filter(Boolean).join(' ');
-    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'House of Assembly of Newfoundland and Labrador.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Chambre d\'assemblée de la Nouvelle-Écosse.'].filter(Boolean).join(' ');
+    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'House of Assembly of Nova Scotia.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
     const lienParrain = ficheDuParrain(b.sponsor);
@@ -160,7 +160,7 @@ export function construirePagesProjets() {
       name: en ? titreEn : titreFr,
       alternateName: en ? nomEn : nomFr,
       legislationIdentifier: `${b.legislature}-${b.introSession}-${b.num}`,
-      legislationJurisdiction: en ? 'Newfoundland and Labrador' : 'Newfoundland and Labrador',
+      legislationJurisdiction: en ? 'Nova Scotia' : 'Nova Scotia',
       legislationType: en ? (b.typeEn || 'Bill') : (b.type || 'Projet de loi'),
       inLanguage: en ? 'en-CA' : 'fr-CA',
       ...(b.presentedOn ? { legislationDate: b.presentedOn } : {}),
@@ -210,7 +210,7 @@ export function construirePagesProjets() {
       const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
       // Le titre de la fiche : la phrase claire d'abord, le titre officiel dessous en petit, comme
       // billCard() et openBillFromQuery() dans commun/dq.js. L'étiquette « Titre officiel » ne porte
-      // QUE sur l'anglais : la Chambre d'assemblée ne publie aucun titre français, celui du site est
+      // QUE sur l'anglais : l’Assemblée législative ne publie aucun titre français, celui du site est
       // une traduction. Les projets sans phrase (n° 37, n° 44) gardent leur titre seul.
       const court = enbref[b.id] && (en ? enbref[b.id].en : enbref[b.id].fr);
       const nomComplet = echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`);
@@ -222,7 +222,7 @@ export function construirePagesProjets() {
 ${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (assembly.nl.ca)' : 'Le projet de loi sur le site de la Chambre d\'assemblée (assembly.nl.ca)'}</a></p>
+${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (nslegislature.ca)' : 'Le projet de loi sur le site de la Chambre d\'assemblée (nslegislature.ca)'}</a></p>
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));

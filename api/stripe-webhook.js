@@ -2,7 +2,7 @@
 //
 //   POST /api/stripe-webhook   (appelé par Stripe seulement, signé avec STRIPE_WEBHOOK_SECRET)
 //
-// Dans Stripe (Développeurs → Webhooks), le point de terminaison https://dossiernewfoundland.ca/api/stripe-webhook
+// Dans Stripe (Développeurs → Webhooks), le point de terminaison https://dossiernovascotia.ca/api/stripe-webhook
 // avec ces événements : checkout.session.completed, customer.subscription.created,
 // customer.subscription.updated, customer.subscription.deleted, invoice.paid, invoice.payment_failed.
 //

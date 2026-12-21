@@ -10,7 +10,7 @@
 //
 // Variables Vercel :
 //   STRIPE_SECRET_KEY        sk_test_… en essai, sk_live_… en réel
-//   STRIPE_WEBHOOK_SECRET    whsec_… du point de terminaison https://dossiernewfoundland.ca/api/stripe-webhook
+//   STRIPE_WEBHOOK_SECRET    whsec_… du point de terminaison https://dossiernovascotia.ca/api/stripe-webhook
 //   STRIPE_PRIX_MENSUEL      price_… du forfait mensuel (9,99 $ CA par mois, récurrent)
 //   STRIPE_PRIX_TRIMESTRIEL  price_… du forfait trimestriel (26,99 $ CA tous les 3 mois, récurrent)
 //   STRIPE_PRIX_ANNUEL       price_… du forfait annuel (99 $ CA par an, récurrent)

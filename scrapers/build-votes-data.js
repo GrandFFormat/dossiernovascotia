@@ -48,12 +48,12 @@ const START_MARKER = '/* VOTES_DATA_START */';
 const END_MARKER = '/* VOTES_DATA_END */';
 
 // Les partis pris en compte pour juger qu'un vote « divise ».
-// ⚠ T.-N.-L. (17 déc. 2026) : cette liste était restée albertaine, ['UCP', 'NPD', 'PTP'].
+// ⚠ N.-É. (17 déc. 2026) : cette liste était restée albertaine, ['UCP', 'NPD', 'PTP'].
 // Deux de ces trois partis n'existent pas ici, et les 20 sièges PC comme les 15 LIB n'y étaient
 // pas. Comme un seul parti réel (NPD) était reconnu, le calcul ne voyait jamais qu'un camp :
 // les 15 votes ressortaient « divisés 0 » alors que les 15 le sont. Les sigles viennent de
-// data/deputes.json, lu sur assembly.nl.ca : PC 20, LIB 15, NPD 2, IND 3.
-const PARTIS = ['PC', 'LIB', 'NPD'];   // T.-N.-L. : les partis. IND n'est pas un parti — trois
+// data/deputes.json, lu sur nslegislature.ca : PC 20, LIB 15, NPD 2, IND 3.
+const PARTIS = ['PC', 'LIB', 'NPD'];   // N.-É. : les partis. IND n'est pas un parti — trois
                                        // indépendant·e·s peuvent voter chacun·e de son côté sans
                                        // qu'aucune ligne ne soit cassée.
 
@@ -77,7 +77,7 @@ function voteDivise(nominal) {
 // Député·e·s arrivé·e·s en cours de législature, par élection partielle : identifiant → jour de
 // l'élection. Leur présence se compte à partir de là, pas du premier vote de la législature.
 // VIDE pour la 51e : les 40 sièges viennent de l'élection générale, aucune partielle depuis.
-// Ne rien y mettre sans la date officielle, prise à Elections NL.
+// Ne rien y mettre sans la date officielle, prise à Elections Nova Scotia.
 // (L'exemple qui vivait ici nommait une circonscription du Nouveau-Brunswick et citait assembly.ab.ca.)
 const ELU_LE = {};
 

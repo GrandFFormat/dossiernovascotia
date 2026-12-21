@@ -1,5 +1,5 @@
 // Avertit Bing (et les autres moteurs du protocole IndexNow : Yandex, Seznam, Naver…) que les
-// pages de DossierNewfoundland ont changé, pour qu'il repasse sans attendre sa tournée. Ajouté le
+// pages de DossierNovaScotia ont changé, pour qu'il repasse sans attendre sa tournée. Ajouté le
 // 27 sept. 2026 : Bing montrait encore le titre « Dossier » et un bout de résumé de projet de loi,
 // d'avant le chantier du référencement du 21 septembre.
 //
@@ -8,13 +8,13 @@
 //   node scripts/indexnow.js --essai    affiche ce qui partirait, sans rien envoyer
 //
 // La clé n'est PAS un secret : IndexNow la veut publique, dans un fichier à la racine du site
-// (<clé>.txt, qui contient la clé), pour prouver qu'on parle bien au nom de dossiernewfoundland.ca.
+// (<clé>.txt, qui contient la clé), pour prouver qu'on parle bien au nom de dossiernovascotia.ca.
 // Lancé par .github/workflows/refresh.yml, après une publication (--du-jour).
 
 import { readFileSync } from 'node:fs';
 
-const HOTE = 'dossiernewfoundland.ca';
-const CLE = '2cf1958668951a633ccea5f6212122af';   // Terre-Neuve-et-Labrador : clé propre au site (17 déc. 2026), fichier 2cf1958668951a633ccea5f6212122af.txt à la racine.
+const HOTE = 'dossiernovascotia.ca';
+const CLE = '2cf1958668951a633ccea5f6212122af';   // Nouvelle-Écosse : clé propre au site (17 déc. 2026), fichier 2cf1958668951a633ccea5f6212122af.txt à la racine.
 // Elle etait restée celle de l'Alberta (7f57f0…), copiée avec le cadre, et son fichier manquait : IndexNow
 // aurait refusé chaque annonce.
 

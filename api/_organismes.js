@@ -1,7 +1,7 @@
 // SUIVRE UNE ENTREPRISE OU UN ORGANISME (21 oct. 2026), septième outil de l'abonnement. Le « _ » :
 // Vercel n'en fait pas une route. Avec les seules données officielles disponibles, un organisme
 // (entreprise, syndicat, association, ordre professionnel, groupe) se suit par SES MÉMOIRES DÉPOSÉS
-// EN COMMISSION à la Chambre d’assemblée : la colonne « Déposé par » des pages de mémoires, relevée
+// EN COMMISSION à l’Assemblée législative : la colonne « Déposé par » des pages de mémoires, relevée
 // par scrapers/consultations.js dans api/consultations-data.json (fichier que Vercel ne sert pas).
 //
 // Servi par api/export.js (?jeu=organismes, JSON, abonné·e·s seulement) et par les alertes du matin

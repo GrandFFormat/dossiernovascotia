@@ -15,7 +15,7 @@
 //   type=elus                   projets de loi présentés par ses élus suivis (follows) et leurs votes
 //   type=ministere&m=<rôle>     projets de loi parrainés par « Ministre des Finances », etc.
 //
-// Chambre d’assemblée seulement (aucune donnée municipale derrière le paiement). Données : les
+// Assemblée législative seulement (aucune donnée municipale derrière le paiement). Données : les
 // fichiers publics du site (/data/bills.json, /data/bills-resumes-fr.json, /data/votes.json,
 // /data/site/deputesRaw.json). Au plus MAX_ELEMENTS éléments, les plus récents.
 
@@ -61,15 +61,15 @@ ${items}
 
 // Un flux d'une seule entrée : les lecteurs RSS gèrent mal les erreurs HTTP, ils affichent une entrée.
 export const avis = (guid, titre, texte, lien = `${site()}/abonnement`, date = new Date().toISOString()) =>
-  canal({ titre: 'DossierNewfoundland', description: texte, elements: [{ titre, lien, guid, date, description: texte }] });
+  canal({ titre: 'DossierNovaScotia', description: texte, elements: [{ titre, lien, guid, date, description: texte }] });
 
 export const avisPublic = () => avis('flux-reserve-abonnes-2026-10-21',
-  'Le flux RSS de DossierNewfoundland est maintenant réservé aux abonné·e·s',
-  'Depuis le 21 octobre 2026, le flux de toutes les nouvelles de la Chambre d’assemblée et les flux personnalisés (par mot-clé, par député·e, par ministère) font partie de l’abonnement facultatif. Le site lui-même reste gratuit. Les abonné·e·s trouvent leur adresse de flux personnelle dans Mon dossier.',
+  'Le flux RSS de DossierNovaScotia est maintenant réservé aux abonné·e·s',
+  'Depuis le 21 octobre 2026, le flux de toutes les nouvelles de l’Assemblée législative et les flux personnalisés (par mot-clé, par député·e, par ministère) font partie de l’abonnement facultatif. Le site lui-même reste gratuit. Les abonné·e·s trouvent leur adresse de flux personnelle dans Mon dossier.',
   `${site()}/abonnement`, DATE_FERMETURE);
 export const avisInactif = (userId) => avis(`abonnement-inactif-${userId}`,
   'Votre abonnement n’est plus actif',
-  'Ce flux RSS personnel fait partie de l’abonnement facultatif de DossierNewfoundland. Réabonnez-vous pour le recevoir de nouveau : la même adresse fonctionnera.');
+  'Ce flux RSS personnel fait partie de l’abonnement facultatif de DossierNovaScotia. Réabonnez-vous pour le recevoir de nouveau : la même adresse fonctionnera.');
 export const avisInvalide = () => avis('adresse-flux-invalide',
   'Cette adresse de flux n’est pas valide',
   'L’adresse de ce flux RSS est incomplète ou erronée. Les abonné·e·s trouvent leur adresse personnelle dans Mon dossier.');
@@ -88,7 +88,7 @@ export const ministeres = (bills) => [...new Set(bills.map((b) => parrain(b).rol
 const lienLoi = (b) => b.legislature && b.introSession
   ? `${site()}/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`
   : `${site()}/projets-de-loi?pl=${encodeURIComponent(b.num)}`;
-const SOURCE = 'Source : Chambre d’assemblée de Terre-Neuve-et-Labrador.';
+const SOURCE = 'Source : Assemblée législative de la Nouvelle-Écosse.';
 const texteResume = (html) => String(html ?? '').replace(/<[^>]+>/g, ' ').replace(/&(?:[a-z]+|#\d+);/gi, ' ');
 const elementLoi = (b, precision) => {
   const p = parrain(b);
@@ -117,15 +117,15 @@ export function fluxAbonne({ type, bills, resumes = null, votes = null, deputes 
       return trouves.length ? [elementLoi(b, `Mot${trouves.length > 1 ? 's' : ''}-clé${trouves.length > 1 ? 's' : ''} : ${trouves.join(', ')}`)] : [];
     });
     return canal({
-      titre: 'DossierNewfoundland — Vos mots-clés',
-      description: mots.length ? `Projets de loi de la Chambre d’assemblée qui contiennent : ${mots.join(', ')}.` : 'Aucun mot-clé pour l’instant : ajoutez-en dans Mon dossier.',
+      titre: 'DossierNovaScotia — Vos mots-clés',
+      description: mots.length ? `Projets de loi de l’Assemblée législative qui contiennent : ${mots.join(', ')}.` : 'Aucun mot-clé pour l’instant : ajoutez-en dans Mon dossier.',
       elements,
     });
   }
   if (type === 'ministere') {
     const cible = normaliserTexte(ministere).trim();
     const elements = recentes(bills.filter((b) => cible && normaliserTexte(parrain(b).role).trim() === cible)).map((b) => elementLoi(b, ''));
-    return canal({ titre: `DossierNewfoundland — ${ministere || 'Ministère'}`, description: `Projets de loi de la Chambre d’assemblée parrainés par : ${ministere}.`, elements });
+    return canal({ titre: `DossierNovaScotia — ${ministere || 'Ministère'}`, description: `Projets de loi de l’Assemblée législative parrainés par : ${ministere}.`, elements });
   }
   // type === 'elus'
   const personnes = [];
@@ -161,7 +161,7 @@ export function fluxAbonne({ type, bills, resumes = null, votes = null, deputes 
   }
   elements.sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
   return canal({
-    titre: 'DossierNewfoundland — Vos élus suivis',
+    titre: 'DossierNovaScotia — Vos élus suivis',
     description: personnes.length ? `Projets de loi présentés et votes nominaux de : ${personnes.map((p) => p.titre).join(', ')}.` : 'Aucun élu suivi pour l’instant : suivez-en depuis les pages des ministres et des député·e·s.',
     elements,
   });

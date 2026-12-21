@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { slugProjet } from './build-bill-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
-const SITE = 'https://dossiernewfoundland.ca';
+const SITE = 'https://dossiernovascotia.ca';
 const DOSSIER = 'ministres';
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
@@ -129,30 +129,30 @@ export function construirePagesMinistres() {
     if (w.metiers?.length) { bioFr.push(`Avant ou à côté de la politique : ${w.metiers.join(', ')}.`); bioEn.push(`Occupation outside politics: ${w.metiersEn.join(', ')}.`); }
     if (riding) {
       bioFr.push(`Député·e ${/^[AEIOUÉÈ]/i.test(riding) ? 'd’' : 'de '}${riding} (${partiFr})${mandats ? `, ${mandats === 1 ? 'premier mandat' : `${mandats}e mandat`}` : ''}.`);
-      bioEn.push(`MHA for ${riding} (${partiEn})${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
+      bioEn.push(`MLA for ${riding} (${partiEn})${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
     }
 
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
     const titreCourt = roles[0]?.length && `${m.name}, ${roles[0]}`.length <= 46 ? `${m.name}, ${roles[0]}` : `${m.name}, ministre`;
-    const titre = `${titreCourt} — DossierNewfoundland`;
+    const titre = `${titreCourt} — DossierNovaScotia`;
     let desc = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}) : ${roles[0]}. Ses fonctions, ses projets de loi, sa présence aux votes et sa biographie.`;
     if (desc.length > 165) desc = `${m.name} : ${roles[0]}`.slice(0, 100).replace(/\s+\S*$/, '') + '. Fonctions, projets de loi, votes, biographie.';
-    if (desc.length < 120) desc += ' Gouvernement de Terre-Neuve-et-Labrador.';
-    if (desc.length < 120) desc += ' Fiche à jour sur DossierNewfoundland.';
+    if (desc.length < 120) desc += ' Gouvernement de la Nouvelle-Écosse.';
+    if (desc.length < 120) desc += ' Fiche à jour sur DossierNovaScotia.';
 
-    // N.-B. : le portrait officiel de l'Assemblée législative (assembly.nl.ca), en WebP à 200 et 400 px
+    // N.-B. : le portrait officiel de l'Assemblée législative (nslegislature.ca), en WebP à 200 et 400 px
     // (ministres/photos/<slug>.webp, repris de la version du 7 nov. 2026), sinon Wikimedia Commons.
     const photoParti = existsSync(`${DOSSIER}/photos/${slug}.webp`) ? `/${DOSSIER}/photos/${slug}.jpg` : null;
     if (photoParti) w.photo = null;
-    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.nl.ca/" rel="noopener">${deux('Chambre d\'assemblée de Terre-Neuve-et-Labrador', 'House of Assembly of Newfoundland and Labrador')}</a></figcaption></figure>`
+    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://nslegislature.ca/" rel="noopener">${deux('Chambre d\'assemblée de la Nouvelle-Écosse', 'House of Assembly of Nova Scotia')}</a></figcaption></figure>`
       : w.photo ?`<figure class="min-photo"><img src="${esc(w.photo.src)}" width="${w.photo.largeur}" height="${w.photo.hauteur}" alt="${esc(m.name)}"><figcaption>${esc(w.photo.auteur)}, ${w.photo.licenceUrl ? `<a href="${esc(w.photo.licenceUrl)}" rel="noopener license">${esc(w.photo.licence)}</a>` : esc(w.photo.licence)} · <a href="${esc(w.photo.fiche)}" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : '';
 
-    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${m.name}, minister — DossierNewfoundland`)}">
+    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${m.name}, minister — DossierNovaScotia`)}">
     <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><a href="/ministres" data-i18n="fil.ministres">Ministres et député·e·s</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${esc(m.name)}</span></nav>
     <div class="view-hero min-hero">
       <div class="min-colphoto">${photo}${(reseaux[slug] || []).length ? `<p class="min-reseaux">${reseaux[slug].map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
       <div class="min-tete">
-        <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre de Terre-Neuve-et-Labrador', 'Newfoundland and Labrador minister')}</span><span>${esc(m.name)}</span></h1>
+        <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre de la Nouvelle-Écosse', 'Nova Scotia minister')}</span><span>${esc(m.name)}</span></h1>
         <p class="view-hero-sub">${deux(`${esc(m.name)} est ${esc(joint)} dans le gouvernement Smith (au ${dateFr(auj)}).`, `${esc(m.name)} is a member of the Smith government’s Executive Council (as of ${dateEn(auj)}).`)}</p>
         <button class="follow-btn" onclick="toggleFollow('${esc(m.name.replace(/'/g, "\\'"))}')" data-i18n="btn.follow">Suivre</button>
       </div>
@@ -180,7 +180,7 @@ export function construirePagesMinistres() {
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
       <h2>${deux('Coordonnées officielles', 'Official contact')}</h2>
-      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://www.assembly.nl.ca/Members/members.aspx" rel="noopener">Coordonnées sur assembly.nl.ca</a>', '<a href="https://www.assembly.nl.ca/Members/members.aspx" rel="noopener">Contact details on assembly.nl.ca</a>')}`}</p>
+      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://nslegislature.ca/Members/members.aspx" rel="noopener">Coordonnées sur nslegislature.ca</a>', '<a href="https://nslegislature.ca/Members/members.aspx" rel="noopener">Contact details on nslegislature.ca</a>')}`}</p>
       ${w.url ? `<p class="min-source">${deux('Source :', 'Source:')} <a href="${esc(w.url)}" rel="noopener">Wikipédia</a></p>` : ''}
     </div></div>
   </section>`;
@@ -193,7 +193,7 @@ export function construirePagesMinistres() {
           { '@type': 'ListItem', position: 2, name: 'Ministres et député·e·s', item: `${SITE}/ministres` },
           { '@type': 'ListItem', position: 3, name: m.name, item: url },
         ] },
-        { '@type': 'Person', name: m.name, url, jobTitle: roles, memberOf: [{ '@type': 'PoliticalParty', name: partiFr }, { '@type': 'GovernmentOrganization', name: 'Conseil exécutif de Terre-Neuve-et-Labrador' }],
+        { '@type': 'Person', name: m.name, url, jobTitle: roles, memberOf: [{ '@type': 'PoliticalParty', name: partiFr }, { '@type': 'GovernmentOrganization', name: 'Conseil exécutif de la Nouvelle-Écosse' }],
           ...(photoParti || w.photo ? { image: SITE + (photoParti ? photoParti.replace(/.jpg$/, '.webp') : w.photo.src) } : {}), ...((w.url || reseaux[slug]) ? { sameAs: [...(w.url ? [w.url] : []), ...(w.wikidata ? [`https://www.wikidata.org/wiki/${w.wikidata}`] : []), ...(reseaux[slug] || [])] } : {}) },
       ],
     }, null, 1).replace(/</g, '\\u003c');
@@ -225,19 +225,19 @@ export function construirePagesMinistres() {
     const roleEn = rolesEn[0] || 'minister';
     let descEn = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}): ${roleEn}. Roles, bills sponsored, vote attendance and biography.`;
     if (descEn.length > 165) descEn = `${m.name}: ${roleEn}`.slice(0, 100).replace(/\s+\S*$/, '') + '. Roles, bills, votes, biography.';
-    if (descEn.length < 120) descEn += ' Government of Newfoundland and Labrador.';
+    if (descEn.length < 120) descEn += ' Government of Nova Scotia.';
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
-      title: `${m.name}, ${roleEn}`.length <= 46 ? `${m.name}, ${roleEn} — DossierNewfoundland` : `${m.name}, minister — DossierNewfoundland`,
+      title: `${m.name}, ${roleEn}`.length <= 46 ? `${m.name}, ${roleEn} — DossierNovaScotia` : `${m.name}, minister — DossierNovaScotia`,
       desc: descEn,
       ld: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/en/` },
-          { '@type': 'ListItem', position: 2, name: 'Ministers and MHAs', item: `${SITE}/en/ministres` },
+          { '@type': 'ListItem', position: 2, name: 'Ministers and MLAs', item: `${SITE}/en/ministres` },
           { '@type': 'ListItem', position: 3, name: m.name, item: urlEn },
         ] },
         { '@type': 'Person', name: m.name, url: urlEn, jobTitle: rolesEn.length ? rolesEn : roles,
-          memberOf: [{ '@type': 'PoliticalParty', name: partiEn }, { '@type': 'GovernmentOrganization', name: 'Executive Council of Newfoundland and Labrador' }] },
+          memberOf: [{ '@type': 'PoliticalParty', name: partiEn }, { '@type': 'GovernmentOrganization', name: 'Executive Council of Nova Scotia' }] },
       ] }, null, 1).replace(/</g, '\\u003c'),
     });
   }

@@ -29,4 +29,4 @@ export function signatureValide(userId, sig, usage = 'alertes') {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-export const site = () => (process.env.PUBLIC_SITE_URL || 'https://dossiernewfoundland.ca').replace(/\/$/, '');
+export const site = () => (process.env.PUBLIC_SITE_URL || 'https://dossiernovascotia.ca').replace(/\/$/, '');
