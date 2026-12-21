@@ -879,10 +879,10 @@ function applyAssemblyState(){
 }
 
 // LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 21 déc. 2026) : FR = drapeau acadien, EN = drapeau de la
-// Nouvelle-Écosse. La bascule montre celui de l'AUTRE langue. null = pas de fichier, le code seul s'affiche.
+// Nouvelle-Écosse. La bascule montre celui de l'AUTRE langue.
 const DRAPEAUX_LANGUE = {
   fr: { src: '/commun/drapeau-acadie.svg', l: 21, h: 14 },   // dessin de DossierNBrunswick
-  en: null,
+  en: { src: '/commun/drapeau-nouvelle-ecosse.svg', l: 28, h: 14 },   // Wikimedia Commons, domaine public
 };
 function poserBasculeLangue(b){
   const fr = currentLang !== 'en';
