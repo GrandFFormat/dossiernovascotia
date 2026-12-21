@@ -1110,3 +1110,7 @@ html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
 .rtv-legende{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:7px; font-size:12.5px; color:var(--slate);}
 .rtv-legende .rtv-etat{margin-right:7px;}
 .rtv-legende li{text-decoration:none;}
+
+/* La note à droite d'un titre passe sous lui au lieu de sortir de la page (N.-É., 21 déc. 2026). */
+.section-head{flex-wrap:wrap; row-gap:6px;}
+.head-note{flex:0 1 auto; min-width:0;}

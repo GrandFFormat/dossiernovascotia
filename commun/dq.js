@@ -3742,7 +3742,7 @@ function renderHemicycle(){
   ).join('');
   // Légende en ACRONYMES (le nom complet reste au survol des segments).
   legend.innerHTML = seatsAff.map(s=>`
-    <div class="compo-row" title="${isEn ? (s.labelEn||s.label) : s.label}"><span class="compo-swatch" style="background:${partyColors[s.party]}"></span>${s.party} — <b>${s.n}</b></div>
+    <div class="compo-row" title="${isEn ? (s.labelEn||s.label) : s.label}"><span class="compo-swatch" style="background:${partyColors[s.party]}"></span>${sigleParti(s.party)} — <b>${s.n}</b></div>
   `).join('');
 }
 
