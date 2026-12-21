@@ -471,7 +471,6 @@ html[data-theme="dark"] #view-apercu .hero-cta:hover{color:var(--nb-bleu-nuit);}
 @media (max-width:900px){
   #view-apercu .hero-h1{padding-bottom:40px;}
   #view-apercu .hero-h1::after{--nb-hero-l:172px; --nb-hero-x:-40px; --nb-hero-y:-32px;}
-  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:110px; --nb-hero-x:16px; --nb-hero-y:-30px;}
 }
 
 /* Quand le Hansard ne nomme pas l'objet du vote, la carte le dit à la place du titre vide. */
@@ -941,7 +940,6 @@ html.etroit .city-flip{padding:0 6px;}
      le panneau coloré n'a que la hauteur du titre. */
   #view-apercu .hero-h1{position:relative; overflow:hidden; padding-bottom:104px;}
   #view-apercu .hero-h1::after{--nb-hero-l:136px; --nb-hero-x:-24px; --nb-hero-y:-20px;}
-  html[lang="en"] #view-apercu .hero-h1::after{--nb-hero-l:88px; --nb-hero-x:14px; --nb-hero-y:-30px;}
   #view-apercu .hero-poster > *{margin-inline:calc(-1 * var(--nb-gouttiere));}
   #view-apercu .hero-session{order:1;}
   #view-apercu .hero-h1{order:2;}
@@ -1144,9 +1142,19 @@ html:not([lang="en"]){
 html:not([lang="en"]) #view-apercu .stat-band{background:#e4002b; color:#fff;}
 
 /* ---------- L'AFFICHE EN ANGLAIS : LE DRAPEAU DE LA NOUVELLE-ÉCOSSE (Martin, 21 déc. 2026) ----------
-   Le bleu du sautoir (:root) et l'écusson au lion, tiré du drapeau, au coin du bleu. */
-html[lang="en"]{
-  --nb-hero-embleme:url('/commun/ecusson-nouvelle-ecosse.svg');
-  --nb-hero-l:170px;  --nb-hero-ratio:0.805;
-  --nb-hero-x:24px;  --nb-hero-y:24px;
+   Le vrai drapeau : fond blanc, X bleu (le sautoir), écusson au lion au croisement. Le titre est
+   au-dessus, en bleu : jamais de texte sur le X. */
+html[lang="en"]{--nb-hero-fond:#fff;}
+html[lang="en"] #view-apercu .hero-session,
+html[lang="en"] #view-apercu .hero-h1,
+html[lang="en"] #view-apercu .hero-h1 .hero-sujet{color:#1B449C;}
+html[lang="en"] #view-apercu .hero-h1{padding-bottom:330px;}
+html[lang="en"] #view-apercu .hero-h1::after{
+  left:0; right:0; bottom:0; width:auto; height:300px;
+  background:url('/commun/ecusson-nouvelle-ecosse.svg') center / auto 58% no-repeat,
+             url('/commun/sautoir-nouvelle-ecosse.svg') center / 100% 100% no-repeat;
+}
+@media (max-width:900px){
+  html[lang="en"] #view-apercu .hero-h1{padding-bottom:204px;}
+  html[lang="en"] #view-apercu .hero-h1::after{height:180px;}
 }
