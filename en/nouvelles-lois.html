@@ -1,0 +1,742 @@
+<!DOCTYPE html><html lang="en"><head>
+<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
+     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+</script>
+<script src="/commun/consentement.js" defer=""></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* La langue, avant d'afficher quoi que ce soit — EXACTEMENT la décision de langueDeDepart
+   (commun/dq.js) : « ?lang=en » dans l'adresse, sinon le choix gardé dans dvq:langue (commun à
+   tout le site) ; en revenant par Précédent ou Suivant, le choix gardé passe avant l'adresse.
+   En anglais, la page reste cachée le temps que dq.js la traduise : 1,5 s au plus, même s'il
+   échoue. lang="en" n'est posé qu'au moment de traduire (dq.js) : si la traduction n'arrive pas,
+   la page française ne s'annonce pas en anglais.
+   Tout est dans une fonction : une variable globale ici entrerait en collision avec les
+   déclarations de dq.js et le ferait planter en entier. */
+(function(){
+  try{
+    var valide = function(l){ return l === 'en' || l === 'fr'; };
+    var gardee = null;
+    try{ gardee = localStorage.getItem('dvq:langue'); }catch(e){}
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var parHistorique = !!nav && nav.type === 'back_forward';
+    var choix = (parHistorique && valide(gardee)) ? gardee : (valide(q) ? q : gardee);
+    if(choix !== 'en') return;
+    var racine = document.documentElement;
+    racine.classList.add('dq-en');
+    setTimeout(function(){ racine.classList.add('dq-pret'); }, 1500);
+  }catch(e){}
+})();
+</script>
+<title>New laws in N.L., month by month — DossierNewfoundland</title>
+<meta name="description" content="Every Newfoundland and Labrador law given Royal Assent since March 2026, month by month: what it changes, what is already in force and what is still to come.">
+<link rel="canonical" href="https://dossiernewfoundland.ca/en/nouvelles-lois">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernewfoundland.ca/nouvelles-lois">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernewfoundland.ca/en/nouvelles-lois">
+<link rel="alternate" hreflang="x-default" href="https://dossiernewfoundland.ca/nouvelles-lois">
+
+
+
+<!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
+     21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E4FC1">
+
+<!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DossierNewfoundland">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:title" content="New laws in N.L., month by month — DossierNewfoundland">
+<meta property="og:description" content="Every Newfoundland and Labrador law given Royal Assent since March 2026, month by month: what it changes, what is already in force and what is still to come.">
+<meta property="og:url" content="https://dossiernewfoundland.ca/en/nouvelles-lois">
+<meta property="og:image" content="https://dossiernewfoundland.ca/dossiernewfoundland-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DossierNewfoundland — veille citoyenne de la Chambre d'assemblée de Terre-Neuve-et-Labrador">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New laws in N.L., month by month — DossierNewfoundland">
+<meta name="twitter:description" content="Every Newfoundland and Labrador law given Royal Assent since March 2026, month by month: what it changes, what is already in force and what is still to come.">
+<meta name="twitter:image" content="https://dossiernewfoundland.ca/dossiernewfoundland-partage.png">
+
+<link rel="icon" type="image/svg+xml" href="/commun/nl.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nl-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nl-512.png">
+<link rel="apple-touch-icon" href="/commun/nl-512.png">
+
+<!-- Données structurées (aide Google à comprendre le site) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dossiernewfoundland.ca/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "New laws",
+      "item": "https://dossiernewfoundland.ca/en/nouvelles-lois"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/commun/dq.css">
+<!-- Le design de Terre-Neuve-et-Labrador (nl.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nl.css">
+</head>
+<body data-page="nouvelles-lois" data-donnees="stats" class="lang-en">
+<a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Skip to content</a>
+
+<!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
+     données par renderTicker() (appelé une fois les datasets chargés). -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-text" id="tickerA">● DossierNewfoundland — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNewfoundland — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div id="dq-topbar">
+<header class="top">
+  <div class="brand">
+    <div class="brand-text" role="button" tabindex="0" aria-label="Back to the overview" onclick="goToTab('apercu')">
+      <!-- Volontairement un div, et non un titre de niveau 1 : le nom du site se
+           répète sur chaque page, alors que le titre de niveau 1 doit annoncer
+           le sujet de LA page. C'est le titre de une de la vue active qui joue
+           ce rôle, et le générateur de pages de section s'en assure.
+           (Pas de balise écrite en toutes lettres dans ce commentaire : elle
+           fausserait les outils qui comptent les titres à l'expression
+           régulière.) -->
+      <div class="brand-title">Dossier<span class="brand-blue">Newfoundland</span></div>
+      <p>Qui siège, qui légifère, qui vote quoi</p>
+    </div>
+    <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
+         Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+      <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
+    </a>
+    <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
+         7 novembre. Deux raisons de la ramener ici : ce menu ne mène pas à une section du site
+         mais à d'AUTRES sites, et dans la barre il vivait à l'intérieur d'un conteneur qui défile
+         (nav.tabs, overflow-x:auto). Or overflow-x:auto force overflow-y:auto : le panneau qui
+         descend sous la barre était découpé, donc invisible, et son débordement faisait
+         apparaître une barre de défilement grise en travers des onglets. Hors de la barre, le
+         conflit n'existe pas. -->
+    <details class="villes-menu" id="villesMenu">
+      <summary class="city-flip nav-villes" title="City sections" aria-label="City sections">
+        <span data-i18n="nav.villes">Cities</span>
+      </summary>
+      <ul>
+        <!-- Terre-Neuve-et-Labrador : aucun volet de ville pour l'instant. -->
+        <li class="villes-rtv"><a id="lienRtv" href="/en/represente-ta-ville">+ <span data-i18n="nav.rtv">Represent your city</span></a></li>
+      </ul>
+    </details>
+    <!-- Les volets municipaux (DossierVille) : un bouton « Villes » qui ouvre la liste.
+         Vrais liens <a href> : le clavier, le clic du milieu et « ouvrir dans un
+         nouvel onglet » fonctionnent sans une ligne de code. La barre oblique finale
+         est OBLIGATOIRE — sans elle, les chemins relatifs du volet (assets/, data/)
+         se résolvent depuis la racine du site. Plus de rel="nofollow" depuis le
+         21 sept. 2026 : les volets sont ouverts aux moteurs de recherche. Le chemin dit /quebec/ : c'est la
+         liste, sous « Villes », qui dit qu'il s'agit de la ville. -->
+  </div>
+  <!-- Nav DANS la ligne du header (maquette : logo | menu | contrôles sur
+       UNE seule rangée). Sur mobile, le nav devient le panneau plein écran
+       du hamburger (position:fixed), peu importe où il vit dans le DOM. -->
+  <nav class="tabs">
+    <div class="close-menu" id="closeMenuBtn"><span data-i18n="nav.close">Close</span> ✕</div>
+    <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
+         /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
+    <a href="/en/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Overview</span></a>
+    <a href="/en/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministers</span></a>
+    <a href="/en/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Bills</span></a>
+    <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
+         loi, et /votes reste lié du pied de page et de la page des projets. -->
+    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première -->
+    <a class="active" aria-current="page" href="/en/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Law +</span></a>
+    <a href="/en/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Glossary</span></a>
+    <a href="/mon-dossier?lang=en" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">My file</span></a>
+    <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
+         pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
+  </nav>
+  <div class="header-ctrls">
+    <a class="lien-benevoles" href="/en/benevoles" aria-label="S’impliquer / Get involved" title="S’impliquer / Get involved"><img class="paix-clair" src="/commun/paix-plein.svg" alt="" width="21" height="22"><img class="paix-sombre" src="/commun/paix-contour.svg" alt="" width="21" height="22"></a>
+    <div class="font-size-ctrl" id="fontSizeCtrl">
+      <button id="fontMinus" aria-label="Smaller text">A−</button>
+      <span id="fontPct">100%</span>
+      <button id="fontPlus" aria-label="Larger text">A+</button>
+    </div>
+    <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
+         vient donc entièrement de aria-label, que le JS tient à jour. -->
+    <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+</div>
+
+<script>
+/* Bascule le bloc logo+menu en mode compact après un peu de défilement.
+   Hystérésis (80 vs 20) pour éviter le clignotement autour du seuil. */
+(function(){
+  var bar = document.getElementById('dq-topbar');
+  var compact = false;
+  function onScroll(){
+    var y = window.scrollY;
+    if(!compact && y > 80){ compact = true; bar.classList.add('compact'); }
+    else if(compact && y < 20){ compact = false; bar.classList.remove('compact'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+// Ouvre le site fédéral DossierCanada dans un nouvel onglet.
+function goToFederal(evt){
+  if(evt) evt.stopPropagation();
+  window.open('https://dossiercanada.ca/', '_blank', 'noopener');
+}
+// Feuille d'érable : flippe jaune ↔ rouge toutes les 20 secondes.
+(function(){
+  var leaf = document.getElementById('mapleFlip');
+  if(!leaf) return;
+  setInterval(function(){ leaf.classList.toggle('is-red'); }, 20000);
+})();
+
+// Menu « Villes » : compte les clics vers chaque volet municipal (événement
+// personnalisé Vercel Web Analytics — onglet « Events » du tableau de bord), et
+// referme le menu quand on clique ailleurs ou qu'on appuie sur Échap.
+(function(){
+  var menu = document.getElementById('villesMenu');
+  if(!menu) return;
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.va) window.va('event', { name: 'clic_icone_ville', data: { ville: a.getAttribute('href') } });
+    });
+  });
+  document.addEventListener('click', function(e){ if(menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+})();
+</script>
+
+<div class="app" id="contenu" tabindex="-1">
+
+  <!-- APERÇU -->
+  <section class="view active" id="view-nouvelles-lois">
+    <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/en/" data-i18n="fil.accueil">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page" data-i18n="fil.nouvelleslois">New laws</span></nav>
+    <div class="view-hero">
+      <h1 class="hero-h1 hero-h1-md">
+        <span class="hero-sujet" data-i18n="sujet.nouvelleslois">Newfoundland and Labrador's new laws</span>
+        <span data-i18n="nlhero.l1">What changed,</span>
+        <span class="hero-outline" data-i18n="nlhero.l2">month by month.</span>
+      </h1>
+      <p class="view-hero-sub" data-i18n="nlhero.sub"><b>Every Newfoundland and Labrador law given Royal Assent since March 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.</p>
+    </div>
+    <p class="nl-compte"><span class="nl-vert"><b>25</b> in force</span><span class="nl-jaune"><b>2</b> partly in force</span><span class="nl-gouvernement"><b>10</b> date set by the government</span><span class="nl-gris"><b>2</b> not yet in force</span></p>
+    <nav class="nl-mois" aria-label="Mois / Months"><a href="#november-2026">November 2026 <small>18</small></a><a href="#june-2026">June 2026 <small>18</small></a><a href="#april-2026">April 2026 <small>1</small></a><a href="#march-2026">March 2026 <small>2</small></a></nav>
+    <details class="nl-etude">
+      <summary class="nl-etude-h">5 bills on the table — nothing has changed yet</summary>
+      <p class="nl-etude-note">Introduced in the Assembly, not yet passed. The laws below have received Royal Assent.</p>
+      <p class="nl-etude-note nl-etude-note2">The colours group the bills by subject, based on the act each one creates or amends. This grouping is ours, not the Assembly’s.</p>
+      <div class="nl-etude-liste">
+        <details class="nl-etude-carte" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num">Bill 34</span>
+            <span class="nl-etude-nom">Evidence Act (Amdt.)</span>
+          </summary>
+          <div class="nl-etude-corps">
+            <ul class="bill-summary-list"><li>Electronic documents could be used as official evidence in court proceedings</li><li>Sets rules for proving an electronic document is authentic and for meeting the best evidence rule</li><li>Allows proof of electronic document integrity by affidavit, with cross-examination rights</li><li>Updates outdated references, such as 'Trial Division' to 'Supreme Court' and 'Queen's Printer' to 'King's Printer'</li><li>Replaces gendered wording throughout the Act with gender-neutral language</li></ul>
+            <p class="nl-etude-lien"><a href="/en/projets-de-loi/34-51-1">See the full page →</a></p>
+          </div>
+        </details>
+        <details class="nl-etude-carte" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num">Bill 35</span>
+            <span class="nl-etude-nom">Tobacco and Vapour Products Control Act (Amdt.)</span>
+          </summary>
+          <div class="nl-etude-corps">
+            <ul class="bill-summary-list"><li>Expands the definitions of e-substance and adds a definition of flavoured vapour products</li><li>Gives inspectors more powers, including search and seizure with a warrant or telewarrant</li><li>Bans selling tobacco or vapour products through vending machines</li><li>Bans selling flavoured tobacco and non-tobacco flavoured vapour products</li><li>Requires vapour products retailers to hold a licence</li><li>Raises fines, ranging from $250 up to $40,000 and possible imprisonment for serious offences</li><li>Updates legal references and uses gender-neutral wording</li></ul>
+            <p class="nl-etude-lien"><a href="/en/projets-de-loi/35-51-1">See the full page →</a></p>
+          </div>
+        </details>
+        <details class="nl-etude-carte" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num">Bill 37</span>
+            <span class="nl-etude-nom">Highway Traffic Act (Amdt.)</span>
+          </summary>
+          <div class="nl-etude-corps">
+            <p><em>No plain-language summary for this bill yet: the official text, on assembly.nl.ca, is the reference.</em></p>
+            <p class="nl-etude-lien"><a href="/en/projets-de-loi/37-51-1">See the full page →</a></p>
+          </div>
+        </details>
+        <details class="nl-etude-carte" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num">Bill 42</span>
+            <span class="nl-etude-nom">House of Assembly Accountability, Integrity and Administration Act (Amdt.)</span>
+          </summary>
+          <div class="nl-etude-corps">
+            <ul class="bill-summary-list"><li>Adds a definition of "parliamentary precinct" to the Act</li><li>Requires the House of Assembly and its statutory offices to comply with the Accessibility Act</li><li>Allows the commission to set alternative accessibility rules for the parliamentary precinct instead</li><li>Such alternative rules cannot limit the existing privileges and powers of the House and its members</li><li>Removes a related exemption from the Accessibility Act itself</li><li>Changes come into force on December 31, 2028</li></ul>
+            <p class="nl-etude-lien"><a href="/en/projets-de-loi/42-51-1">See the full page →</a></p>
+          </div>
+        </details>
+        <details class="nl-etude-carte" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num">Bill 44</span>
+            <span class="nl-etude-nom">Police Act</span>
+          </summary>
+          <div class="nl-etude-corps">
+            <p><em>No plain-language summary for this bill yet: the official text, on assembly.nl.ca, is the reference.</em></p>
+            <p class="nl-etude-lien"><a href="/en/projets-de-loi/44-51-1">See the full page →</a></p>
+          </div>
+        </details>
+      </div>
+    </details>
+    <h2 class="nl-titre" id="november-2026">November 2026</h2>
+    <div class="nl-liste">
+      <article class="nl-carte nl-vert" id="loi-43">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The electoral map will be redrawn in 2027, with 40 districts</h3>
+        <p>The boundaries commission must produce a report in 2027, then in 2038 and every 10 years after. It will have to propose 40 single-member districts. For the 2027 report, the population quotient is figured by dividing the total population by 36 rather than 39, with Labrador left out of the calculation.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: the commission must produce its report in 2027</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/43-51-1">Bill 43 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2643.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 30</p>
+      </article>
+      <article class="nl-carte nl-gris" id="loi-41">
+        <p class="nl-meta"><span class="nl-statut">Not yet in force</span></p>
+        <h3>The Provincial Court will be able to issue child warrants outside hours</h3>
+        <p>The Provincial Court gets jurisdiction over warrant applications under the Children, Youth and Families Act outside the Family Division’s regular hours. The Act also settles which court keeps a case underway when a judicial region changes shape. References to "expanded service area" are removed.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>On April 1, 2027</b>: the Provincial Court can handle warrants outside Family Division hours</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/41-51-1">Bill 41 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2641.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 29</p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-40">
+        <p class="nl-meta"><span class="nl-statut">Partly in force</span></p>
+        <h3>Fines for leaking health records rise to&nbsp;$1 million</h3>
+        <p>An organization that breaks the personal health information law faces up to&nbsp;$1,000,000, an individual up to&nbsp;$200,000. Electronic records will have to meet cybersecurity standards. Health information technology will have to meet interoperability standards that forbid blocking data. A written agreement becomes mandatory between a custodian and any information manager or researcher.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: a few sections already apply, including those on consent and on disclosure without consent</li><li class="nl-avenir"><b>Date to come</b>: government will set the date for the rest, including the cybersecurity standards and the new fines</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/40-51-1">Bill 40 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2640.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 28</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-39">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>A 2007 Act that never came into force gets amended</h3>
+        <p>The Safer Communities and Neighbourhoods Act was assented to in 2007 and has never been proclaimed since. The province has just amended it anyway. Definitions of criminal organization, gang and human trafficking are added, a director will have to be appointed and minimum fines are removed. All of it waits on the same proclamation as the 2007 Act.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: the date will be whenever the 2007 Act is finally proclaimed. Nothing announces it</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/39-51-1">Bill 39 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2639.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/tablestatutes/tableofpublicstatutes_s05-1.htm" target="_blank" rel="noopener">The 2007 Act is listed “not in force” in the Table of Public Statutes ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 27</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-38">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>Child support will be claimable across borders</h3>
+        <p>The province adopts the Hague Convention on the international recovery of family maintenance. A central authority will send and receive applications with other signatory countries. Recognized foreign decisions will be enforced like orders already registered here. The central authority will be able to withhold a person’s personal information where releasing it would threaten their safety.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date by proclamation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/38-51-1">Bill 38 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2638.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2638.htm" target="_blank" rel="noopener">Very long official text: the summary covers its opening part. ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. I-15.2</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-36">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>A former member who returns to the same employer rejoins the plan</h3>
+        <p>The definition of a pension plan member changes. A former member who takes up employment again with the same employer, without having left the plan or retired since, counts as a member once more. They become eligible again on the date they take up that employment.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: a former member who returns becomes eligible again on their return date</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/36-51-1">Bill 36 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2636.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 26</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-33">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>A cannabis store licence can now run 20 years</h3>
+        <p>The maximum term of a store licence rises to 10 years, or 20 years where a production agreement provides for it. An inspector or police officer can seize phones, computers and other electronic devices where an offence is suspected. A producer can only sell to the liquor corporation or a related retailer.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: the new licence and seizure rules apply</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/33-51-1">Bill 33 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2633.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 25</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-32">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>Wildland firefighters come under the disease presumption</h3>
+        <p>The rule that excluded firefighters regularly exposed to wildland fires is removed. Firefighters and volunteer firefighters exposed to those fires can now rely on the presumption for the listed diseases. The age limit that applied to primary colorectal cancer is also gone.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since December 1, 2026</b>: the presumption covers wildland firefighters diagnosed from this date</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/32-51-1">Bill 32 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/billl2632.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 24</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-31">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>Injured workers get 90% of their income instead of 85%</h3>
+        <p>The earnings replacement rate rises from 85% to 90%. It applies to earnings loss occurring after November 30, 2026. Compensation stays capped at the maximum assessable earnings.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since December 1, 2026</b>: the rate rises to 90% for earnings loss after November 30, 2026</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/31-51-1">Bill 31 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2631.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 23</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-30">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>Planners will get their own professional college</h3>
+        <p>The Act creates the College of Registered Professional Planners, with a board, a registrar and registration requirements covering experience, examinations and insurance. The titles of registered professional planner and planning intern become protected. Professional misconduct can bring a fine of up to&nbsp;$25,000, a suspension or loss of registration.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date by proclamation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/30-51-1">Bill 30 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2630.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2630.htm" target="_blank" rel="noopener">Very long official text: the summary covers its opening part. ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. R-10.001</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-29">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>One Act for the cities, with a tourist accommodation tax</h3>
+        <p>The new Act replaces the separate Corner Brook and Mount Pearl statutes, leaving St. John’s as it is. Cities get the powers of a natural person, cannot operate for profit. They can levy a tourist accommodation tax. They must provide garbage collection, fire protection, snow clearing, road maintenance and animal control.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date, section by section if it chooses</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/29-51-1">Bill 29 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2629.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2629.htm" target="_blank" rel="noopener">Very long official text: the summary covers its opening part. ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. C-14.01</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-28">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The women’s advisory council widens its mandate to all genders</h3>
+        <p>The council is renamed and its mandate now covers equality for people of all genders and sexual orientations, including transgender, Two-Spirit and non-binary people. It has 11 members appointed for 3 years, up to 9 consecutive years. It must hold at least 4 meetings a year, half of them in person and half of those outside the northeast Avalon region.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: the renamed council and its wider mandate exist</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/28-51-1">Bill 28 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2628.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. S-25.1</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-27">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>The province will be able to seize property without a criminal conviction</h3>
+        <p>The Supreme Court will be able to order forfeiture of property that came from or was used in illegal activity, on application by a new civil forfeiture director. A person can be ordered to explain under oath the lawful origin of property worth more than&nbsp;$125,000. Property worth&nbsp;$125,000 or less can be forfeited without going before a judge if no one objects. An uninvolved co-owner or lender keeps their share.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date, section by section if it chooses</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/27-51-1">Bill 27 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2627.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2627.htm" target="_blank" rel="noopener">Very long official text: the summary covers its opening part. ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. C-17.2</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-26">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The list of regulatory bodies leaves the statute</h3>
+        <p>The schedules that listed the regulatory bodies covered by the fair registration practices law are repealed. Government will designate those bodies by regulation instead, so it can add or remove one without amending the Act.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since December 17, 2026</b>: regulatory bodies are designated by regulation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/26-51-1">Bill 26 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2626.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 22</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-25">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>Social workers can meet by video</h3>
+        <p>Members can attend meetings by audiovisual technology if everyone consents. The board can appoint an auditor for the association’s accounts and, with the minister’s approval, create different classes of registration. The Act does not apply to social work students in a supervised practicum.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: video meetings are allowed and new registration classes become possible</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/25-51-1">Bill 25 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2625.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. 21</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-24">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>One kind of officer to enforce ten resource laws</h3>
+        <p>The Act creates resource protection officers, who can enforce ten statutes, including those on wild life, forestry, lands and environmental protection. They get the same powers and protections as the inspectors those Acts already provide for, take an oath and follow a code of conduct. Cabinet can change the list of statutes by order when the House of Assembly is not sitting.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: resource protection officers exist</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/24-51-1">Bill 24 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2624.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. R-14.3</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-23">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>A red tape reduction office, with a yearly report</h3>
+        <p>The minister must set a public charter of good regulatory governance and publish a progress report each year before June 30. Departments must publish service standards for new permits and licences and draw up reduction plans with targets when the minister asks. Cabinet can exempt regulations. Failing to follow the Act does not invalidate any regulation.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since November 26, 2026</b>: the red tape reduction office exists and the reporting duties run</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/23-51-1">Bill 23 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2623.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 26, 2026 · SNL 2026, c. R-10.01</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-22">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The tax on certain gasoline drops to zero until March 31, 2027</h3>
+        <p>Certain grades of gasoline are no longer taxed until March 31, 2027. After that, the tax drops to zero again for any quarter where the oil price hits a threshold government will set by regulation. The price used is the average Brent-Europe spot price over the last 20 trading days.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since December 1, 2026</b>: the tax on certain gasoline drops to zero</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/22-51-1">Bill 22 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2622.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on November 20, 2026 · SNL 2026, c. 20</p>
+      </article>
+    </div>
+    <h2 class="nl-titre" id="june-2026">June 2026</h2>
+    <div class="nl-liste">
+      <article class="nl-carte nl-gris" id="loi-21">
+        <p class="nl-meta"><span class="nl-statut">Not yet in force</span></p>
+        <h3>Judicial centres leave the statute for regulation</h3>
+        <p>Judicial centres were listed directly in the Judicature Act. Those provisions are repealed and government will set them by regulation instead, without going back to the House of Assembly.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>On April 1, 2027</b>: judicial centres will be set by regulation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/21-51-1">Bill 21 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2621.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 19</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-20">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>Buying liquor straight from a producer elsewhere</h3>
+        <p>A producer in a reciprocal jurisdiction can sell liquor directly to people here, once the liquor corporation authorizes it. They must pay a markup and file sales returns, or lose the authorization. The liquor corporation must keep an up-to-date list of reciprocal jurisdictions and authorized producers on its website.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since July 22, 2026</b>: direct sales are allowed, by proclamation published in the Gazette</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/20-51-1">Bill 20 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2620.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.gov.nl.ca/gs/files/NLG20260722-EXTRA.pdf" target="_blank" rel="noopener">The proclamation, Extraordinary Gazette of July 22, 2026 (NLR 35/26, O.C. 2026-139) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 18</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-19">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The tamper-resistant prescription pad is no longer required everywhere</h3>
+        <p>A pharmacist or dispensing physician can fill a controlled drug prescribed by phone, where federal law allows it. The tamper-resistant pad is no longer required when a prescription is transferred from another professional, sent straight from prescriber to pharmacy, or when the pharmacist substitutes a therapeutically equivalent drug.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: pharmacies can skip the tamper-resistant pad in the listed cases</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/19-51-1">Bill 19 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2619.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 17</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-18">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The yearly cleanup of mistakes in the statutes</h3>
+        <p>The Act fixes typos, broken cross-references and outdated references across several provincial statutes, including those on health professions, municipalities, offshore petroleum and securities. It removes a reference to a deputy clerk position abolished at the House of Assembly. It also repeals Acts and regulations that no longer serve a purpose.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: the corrections take effect in the Acts concerned</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/18-51-1">Bill 18 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2618.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 16</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-17">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The Child Benefit keeps paying for six months after a death</h3>
+        <p>A family that loses a child stays eligible for the Newfoundland and Labrador Child Benefit for six months. The Act also lets a company formed by amalgamation carry over unused manufacturing, processing and green technology tax credits. A film credit beyond the tax owed must be refunded to the company.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: the business tax credit rules apply</li><li class="nl-fait"><b>Since July 1, 2026</b>: the Child Benefit continues for 6 months after a child dies</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/17-51-1">Bill 17 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2617.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 15</p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-16">
+        <p class="nl-meta"><span class="nl-statut">Partly in force</span></p>
+        <h3>The basic amount written into the Act rises from&nbsp;$7,410 to&nbsp;$13,094</h3>
+        <p>The basic personal amount written into the Income Tax Act rises from&nbsp;$7,410 to&nbsp;$13,094. It goes to&nbsp;$15,000 in 2027 and follows inflation after that. The volunteer firefighter and search and rescue credits double from&nbsp;$3,000 to&nbsp;$6,000. The small business rate falls from 2.5% to 2% in 2026, 1.5% in 2027 then 1% in 2028.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since January 1, 2026</b>: retroactively: the basic amount rises to&nbsp;$13,094 and the volunteer firefighter and search and rescue credits double to&nbsp;$6,000</li><li class="nl-avenir"><b>On January 1, 2027</b>: the basic amount rises to&nbsp;$15,000 then follows inflation</li><li class="nl-avenir"><b>On January 1, 2028</b>: the small business tax rate finishes its drop to 1%</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/16-51-1">Bill 16 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2616.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 14</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-15">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The province can borrow up to&nbsp;$3.9 billion</h3>
+        <p>The Act lets government borrow up to&nbsp;$3,900,000,000 to cover its deficits, on top of what other Acts already allow. It stays in force until that amount is reached or another loan Act replaces it. Nothing further can be borrowed under the Loan Act, 2025.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: the borrowing ceiling applies and the 2025 one is closed</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/15-51-1">Bill 15 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2615.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 13</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-14">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The year’s budget is voted:&nbsp;$11.3 billion in all</h3>
+        <p>The Act authorizes a further&nbsp;$7,280,979,800 on top of the&nbsp;$3,985,930,500 of spring interim supply. The total for the year ending March 31, 2027 comes to&nbsp;$11,266,910,300. Treasury Board can move money between heads for contingencies, federal programs and disaster relief.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: departments can spend the money voted</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/14-51-1">Bill 14 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2614.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 12</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-13">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>A forestry licence can now be suspended, not just cancelled</h3>
+        <p>The minister can suspend a licence or a mill’s operations. Operating during a suspension becomes an offence. The rules on forest travel and fires now reach areas that were excluded, including parks and campgrounds. Lighting a fire without authority or refusing to leave a fire area becomes an offence.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: the new offences and licence suspensions apply</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/13-51-1">Bill 13 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2613.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 11</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-12">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>"Custody" and "access" leave family law</h3>
+        <p>Courts will speak instead of decision-making responsibility, parenting time and contact. The Act defines family violence, including coercive control and psychological and financial abuse. Courts must take it into account. A parent who wants to relocate with a child must follow a notice process the other parent can oppose.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date by proclamation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/12-51-1">Bill 12 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2612.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2612.htm" target="_blank" rel="noopener">Very long official text: the summary covers its opening part. ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 10</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-11">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The Student Financial Assistance Appeal Board is abolished</h3>
+        <p>Decisions on loans, financial assistance, interest or payment relief are now appealed to an appeals officer, then to the department’s director, whose decision is final. The minister can file a certificate of judgment with the Supreme Court to collect a defaulted loan. The person named has 30 days to ask a judge for review.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since August 1, 2026</b>: the Appeal Board is gone and the new appeal route applies</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/11-51-1">Bill 11 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2611.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 9</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-10">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>Injured workers get their retirement lump sum figured differently</h3>
+        <p>A person receiving extended earnings loss benefits at age 65 gets a lump sum payment. It is 5% of those benefits, or 10% if they are in an employer pension plan. The calculation also counts temporary earnings loss benefits paid beyond 24 months.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since January 1, 2019</b>: the Act applies retroactively, even though it was assented to in 2026</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/10-51-1">Bill 10 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2610.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 8</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-9">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The Future Fund gets the proceeds of large public asset sales</h3>
+        <p>Any Crown asset sale with gross proceeds over&nbsp;$5,000,000 pays its net proceeds into the Future Fund. Treasury Board can also deposit money when the province holds more cash than it needs. Withdrawals are limited to a closed list: public debt, unforeseen asset-sale expenses and oil well abandonment costs. Every withdrawal must be reported to the House within 30 days.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: the new deposit and withdrawal rules apply</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/9-51-1">Bill 9 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2609.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/annualstatutes/2026/2607.chp.htm" target="_blank" rel="noopener">The Act as assented to, official version ↗</a><a href="https://www.assembly.nl.ca/housebusiness/bills/AmdCom/bill2609.AinC.pdf" target="_blank" rel="noopener">The amendment agreed to in committee on April 27, 2026, adding the 30-day report ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 7</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-8">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>The coyote becomes a fur bearing animal and fines rise to&nbsp;$25,000</h3>
+        <p>The coyote joins the list of fur bearing animals under the Act. Trafficking now covers illegal bartering, exchange and trading of wild life. Fines rise to as much as&nbsp;$25,000 and prosecutions have a 3-year limitation period.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date by proclamation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/8-51-1">Bill 8 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2608.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 6</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-7">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>Endangered species fines rise to&nbsp;$2 million</h3>
+        <p>A convicted corporation faces up to&nbsp;$2,000,000 and up to&nbsp;$50,000 for obstructing a conservation officer. An individual faces up to&nbsp;$250,000 from a third conviction onward, with daily fines on top. Officers can apply for a warrant by phone instead of appearing before a judge.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date, section by section if it chooses</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/7-51-1">Bill 7 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2607.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 5</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-6">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>A pension plan can move its assets out of the province</h3>
+        <p>The Act allows pension plan assets to be transferred to a plan not registered here. The receiving plan must be registered in a jurisdiction that signed a multilateral agreement and have a solvency ratio of at least 0.85, or higher than the transferring plan’s. The superintendent must approve the transfer in writing.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: out-of-province transfers are allowed under the stated conditions</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/6-51-1">Bill 6 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2606.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 4</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-4">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The sugar sweetened beverage tax is gone</h3>
+        <p>The part of the Act that created the sugar sweetened beverage tax is repealed in full, along with its definitions, its regulation-making power and its record-keeping requirements. The minister’s collection powers no longer mention it.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since June 2, 2026</b>: the sugar sweetened beverage tax no longer exists</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/4-51-1">Bill 4 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2604.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. 3</p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-2">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>The Seniors’ Advocate gains the power to summon witnesses</h3>
+        <p>The Act replaces the old Seniors Advocate Act. The Office stays, but the advocate can now summon witnesses and require records to be produced for an investigation. Government will set the date when this takes effect.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date by proclamation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/2-51-1">Bill 2 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2602.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on June 2, 2026 · SNL 2026, c. S-13.0003</p>
+      </article>
+    </div>
+    <h2 class="nl-titre" id="april-2026">April 2026</h2>
+    <div class="nl-liste">
+      <article class="nl-carte nl-gouvernement" id="loi-1">
+        <p class="nl-meta"><span class="nl-statut">Date set by the government</span></p>
+        <h3>Newfoundland and Labrador will have a Disability Advocate</h3>
+        <p>The Act creates the Office of the Disability Advocate, an officer of the House of Assembly. The advocate identifies, investigates and reports on issues affecting persons with disabilities. The advocate can meet a parent, caregiver or guardian. Consent is needed to investigate or obtain a person’s information, unless the person lacks capacity to consent or has died. The advocate must then say so in the annual report.</p>
+        <ul class="nl-quand"><li class="nl-avenir"><b>Date to come</b>: government will set the date by proclamation</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/1-51-1">Bill 1 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2601.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/annualstatutes/2026/D-24.1.chp.htm" target="_blank" rel="noopener">The Act as assented to, official version ↗</a><a href="https://www.assembly.nl.ca/housebusiness/bills/AmdCom/bill2601.AinC.pdf" target="_blank" rel="noopener">The 7 amendments agreed to in committee on March 19, 2026 ↗</a></p>
+        <p class="nl-sanction">Royal Assent on April 20, 2026 · SNL 2026, c. D-24.1</p>
+      </article>
+    </div>
+    <h2 class="nl-titre" id="march-2026">March 2026</h2>
+    <div class="nl-liste">
+      <article class="nl-carte nl-vert" id="loi-5">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>The 7 cents a litre gas tax cut stays</h3>
+        <p>The Act keeps the 7 cents a litre cut and writes each rate into the text. Regular gasoline is taxed at&nbsp;$0.075 a litre, diesel at&nbsp;$0.095, propane at&nbsp;$0.07, gasoline for sea-going vessels at&nbsp;$0.035 and gasoline for aircraft at&nbsp;$0.025.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since March 30, 2026</b>: the gasoline tax rates apply</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/5-51-1">Bill 5 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2605.htm" target="_blank" rel="noopener">The official text ↗</a><a href="https://www.assembly.nl.ca/legislation/sr/statutes/s26.htm" target="_blank" rel="noopener">No date in the Act: in force on assent (Statutes Act, s. 4) ↗</a></p>
+        <p class="nl-sanction">Royal Assent on March 30, 2026 · SNL 2026, c. 2</p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-3">
+        <p class="nl-meta"><span class="nl-statut">In force</span></p>
+        <h3>Departments can pay their bills until the budget passes</h3>
+        <p>The Act lets government draw up to&nbsp;$3,985,930,500 from the Consolidated Revenue Fund to keep departments running from April 1, 2026, until the full budget is passed. Treasury Board may move money between departments for pension and salary adjustments.</p>
+        <ul class="nl-quand"><li class="nl-fait"><b>Since April 1, 2026</b>: the Act applies and departments can spend</li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/en/projets-de-loi/3-51-1">Bill 3 →</a><a href="https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/bill2603.htm" target="_blank" rel="noopener">The official text ↗</a></p>
+        <p class="nl-sanction">Royal Assent on March 17, 2026 · SNL 2026, c. 1</p>
+      </article>
+    </div>
+    <p class="regles-suite">Sources: the text of each bill and, where it was amended, the Act as assented to with the amendments agreed to in committee, published by the House of Assembly of Newfoundland and Labrador (assembly.nl.ca), read on December 18, 2026. “Date to come”: the Act lets the government set the date, by proclamation or by regulation. We only state it once we have read it in an official source. Summaries are written by an AI. The official text always prevails.</p>
+  </section>
+
+  <!-- MINISTRES & DÉPUTÉS -->
+  
+
+  <!-- PROJETS DE LOI -->
+  
+
+  <!-- VOTES -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
+
+  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
+       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
+       quelqu'un de Bathurst n'y trouvait rien. DossierNewfoundland a maintenant la sienne, avec les
+       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
+       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
+       /api/represente, qui envoie le tout par courriel. -->
+  
+
+  <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
+  
+
+
+  <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
+  
+
+  <!-- PAGE CACHÉE — la BD « l'idée derrière le site ». Aucun onglet n'y mène :
+       accessible seulement par le « et moi » du bas de page (à côté de
+       « Construit avec Claude »). goToTab('bd') fonctionne sans bouton d'onglet. -->
+  <!-- /mon-dossier : l'espace de la personne connectée, côté ASSEMBLÉE seulement (Martin,
+       22 sept. 2026 : « mes dossiers provincial et les villes doivent être complètement séparés »).
+       Les villes y ont leur section (#villes) depuis le 30 sept. 2026 ; avant, /mes-dossiers. Tout le contenu
+       est rempli par commun/dq.js (renderMonDossier) : rien de personnel n'est dans le HTML. -->
+  <!-- LES RÈGLES (Martin, 5 oct. 2026 : « on pourrait quasiment faire une page de ça… à côté de
+       Facebook »). Les règles de sources du site, écrites une fois pour être montrées à quelqu'un :
+       tout ce que les encadrés de méthode disent page par page, réuni. Lien dans le pied de page. -->
+  
+
+  <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
+  
+
+  <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
+       le kit du site, « morte dans l'œuf », et pas de blanc sur noir). Vercel sert 404.html, avec le
+       code 404, pour toute adresse qui n'existe pas ; avant, c'était le message brut de l'hébergeur,
+       en anglais. Fabriquée comme les autres pages (scripts/build-section-pages.js, vue
+       « introuvable »), donc avec l'en-tête, le menu et le pied du site.
+       « Morte dans l'œuf » est le libellé des projets de loi jamais rendus plus loin que la
+       présentation. Le faux vote est ÉTIQUETÉ comme une blague : ce site n'invente jamais de donnée. -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+
+  
+
+  
+
+</div>
+
+<!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
+     lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
+<footer>
+  <nav class="footer-nav" aria-label="Plan du site">
+    <a href="/en/" data-i18n="nav.apercu">Overview</a>
+    <a href="/en/ministres" data-i18n="nav.ministres">Ministers</a>
+    <a href="/en/projets-de-loi" data-i18n="nav.projets">Bills</a>
+    <a href="/en/votes" data-i18n="nav.votes">Votes</a>
+    <a href="/en/nouvelles-lois" data-i18n="fil.nouvelleslois">New laws</a>
+    <a href="/en/lexique" data-i18n="nav.lexique">Glossary</a>
+    <a href="/en/sources" data-i18n="fil.bd">Site updates</a>
+    <a href="/mon-dossier?lang=en" data-i18n="nav.mondossier">My file</a>
+    <span class="footer-nav-villes"><span data-i18n="footer.villes">Cities:</span>
+      <a class="lienRtv" href="/en/represente-ta-ville">+ <span data-i18n="nav.rtv">Represent your city</span></a>
+    </span>
+  </nav>
+  <div class="footer-inner">
+  <span class="footer-left-line"><span id="footerLeft">Unofficial site — public data from Newfoundland and Labrador's House of Assembly ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-right-group">
+    <a class="footer-gh" href="/en/regles" data-i18n="footer.regles">The rules</a>
+    <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernewfoundland" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
+  </span>
+  </div>
+</footer>
+
+<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/commun/apercu.js"></script>
+<script src="/commun/dq.js"></script>
+<!-- Vercel Web Analytics — sans cookie, sans donnée personnelle (donc pas de
+     bannière de consentement requise). Le script est servi automatiquement par
+     Vercel quand Web Analytics est activé dans le tableau de bord du projet. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer="" src="/_vercel/insights/script.js"></script>
+
+
+</body></html>

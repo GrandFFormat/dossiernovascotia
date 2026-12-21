@@ -1,0 +1,168 @@
+{
+ "elus": {
+  "1": {
+   "name": "Riley Balsom",
+   "party": "PC"
+  },
+  "2": {
+   "name": "Andrea Barbour",
+   "party": "PC"
+  },
+  "3": {
+   "name": "Mark Butt",
+   "party": "PC"
+  },
+  "4": {
+   "name": "Helen Conway Ottenheimer",
+   "party": "PC"
+  },
+  "5": {
+   "name": "Hal Cormier",
+   "party": "PC"
+  },
+  "6": {
+   "name": "Bernard Davis",
+   "party": "LIB"
+  },
+  "7": {
+   "name": "Lisa Dempster",
+   "party": "LIB"
+  },
+  "8": {
+   "name": "James Dinn",
+   "party": "NPD"
+  },
+  "9": {
+   "name": "Paul Dinn",
+   "party": "PC"
+  },
+  "10": {
+   "name": "Jeff Dwyer",
+   "party": "PC"
+  },
+  "11": {
+   "name": "Lela Evans",
+   "party": "PC"
+  },
+  "12": {
+   "name": "Bettina Ford",
+   "party": "LIB"
+  },
+  "13": {
+   "name": "Pleaman Forsey",
+   "party": "PC"
+  },
+  "14": {
+   "name": "Sherry Gambin-Walsh",
+   "party": "LIB"
+  },
+  "15": {
+   "name": "Mike Goosney",
+   "party": "PC"
+  },
+  "16": {
+   "name": "John Hogan",
+   "party": "LIB"
+  },
+  "17": {
+   "name": "Fred Hutton",
+   "party": "LIB"
+  },
+  "18": {
+   "name": "Eddie Joyce",
+   "party": "IND"
+  },
+  "19": {
+   "name": "Michael King",
+   "party": "LIB"
+  },
+  "20": {
+   "name": "Jamie Korab",
+   "party": "LIB"
+  },
+  "21": {
+   "name": "Paul Lane",
+   "party": "IND"
+  },
+  "22": {
+   "name": "Elvis Loveless",
+   "party": "LIB"
+  },
+  "23": {
+   "name": "Jim McKenna",
+   "party": "PC"
+  },
+  "24": {
+   "name": "Loyola O'Driscoll",
+   "party": "PC"
+  },
+  "25": {
+   "name": "Sheilagh O'Leary",
+   "party": "NPD"
+  },
+  "26": {
+   "name": "Lin Paddock",
+   "party": "PC"
+  },
+  "27": {
+   "name": "Craig Pardy",
+   "party": "PC"
+  },
+  "28": {
+   "name": "Lloyd Parrott",
+   "party": "PC"
+  },
+  "29": {
+   "name": "Jim Parsons",
+   "party": "LIB"
+  },
+  "30": {
+   "name": "Pam Parsons",
+   "party": "LIB"
+  },
+  "31": {
+   "name": "Barry Petten",
+   "party": "PC"
+  },
+  "32": {
+   "name": "Paul Pike",
+   "party": "LIB"
+  },
+  "33": {
+   "name": "Joseph Power",
+   "party": "PC"
+  },
+  "34": {
+   "name": "Keith Russell",
+   "party": "IND"
+  },
+  "35": {
+   "name": "Sarah Stoodley",
+   "party": "LIB"
+  },
+  "36": {
+   "name": "Lucy Stoyles",
+   "party": "LIB"
+  },
+  "37": {
+   "name": "Chris Tibbs",
+   "party": "PC"
+  },
+  "38": {
+   "name": "Tony Wakeham",
+   "party": "PC"
+  },
+  "39": {
+   "name": "Joedy Wall",
+   "party": "PC"
+  },
+  "40": {
+   "name": "Keith White",
+   "party": "LIB"
+  },
+  "undefined": {
+   "name": "Keith White",
+   "party": "LIB"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Les scripts a double-cliquer sont lus par cmd.exe, qui veut des fins de ligne Windows.
+# Sans cette regle, un fichier recupere en LF (telechargement direct depuis GitHub, ou
+# clone avec core.autocrlf=false) peut faire deriver goto et blocs parentheses.
+*.cmd text eol=crlf
+
+# Les scripts shell sont lus par /bin/sh sous Linux (Vercel, GitHub Actions), qui s'arrete
+# sur un \r en fin de ligne. Le depot est en core.autocrlf=false : ce qui est sur le disque
+# est ce qui est commite. Sans cette regle, un fichier ecrit sous Windows part en CRLF et
+# fait echouer la construction avec « $'\r': command not found ». Arrive le 17 dec. 2026
+# sur scripts/vercel-deployer.sh, au tout premier deploiement.
+*.sh text eol=lf

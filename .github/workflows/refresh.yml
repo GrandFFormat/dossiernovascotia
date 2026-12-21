@@ -1,0 +1,180 @@
+# Rafraîchissement automatique des données de DossierNewfoundland.
+#
+# Repris du robot de DossierAlberta (même outillage : députés, projets de loi, votes, résumés IA),
+# avec le garde-fou des horodatages mis au point au Manitoba le 5 déc. 2026.
+#
+# Une fois par jour au plus, en un seul lot : relance les scrapers et les builds (npm run refresh),
+# puis, s'il y a un VRAI changement, committe et pousse. La poussée sur `main` déclenche le
+# redéploiement du site sur Vercel — donc un projet de loi déposé la veille se retrouve en ligne
+# tout seul.
+#
+# CE QUE LE ROBOT LIT
+# assembly.nl.ca pour les projets de loi, les votes nominatifs (relevés dans le Hansard, en prose)
+# et les fiches de député·e·s, et gov.nl.ca pour le Conseil exécutif, page par page : le robots.txt
+# de gov.nl.ca porte des jokers, donc le robot ne s'y promène pas et s'en tient à une liste blanche.
+# Le garde-fou est dans le code, pas seulement ici : scrapers/nl-commun.js refuse tout hôte hors
+# liste. 5 s entre deux lectures.
+#
+# IL NE LIT AUCUN REGISTRE DE LOBBYISTES. Le scraper albertain arrivé avec le cadre a été supprimé
+# le 17 déc. 2026 : il lisait albertalobbyistregistry.ca et aurait publié des déclarations
+# albertaines sous ce domaine.
+#
+# Clé API des résumés IA : dans le dépôt, sous
+#   Settings > Secrets and variables > Actions > New repository secret
+#   Nom : ANTHROPIC_API_KEY
+# Sans ce secret, tout tourne quand même, sauf les nouveaux résumés.
+#
+# Après une publication, IndexNow annonce à Bing (et aux autres moteurs du protocole) les pages dont
+# le <lastmod> est du jour (scripts/indexnow.js --du-jour ; clé publique dans <clé>.txt à la racine).
+
+name: Rafraîchissement des données (une fois par jour)
+
+on:
+  # Horaire ÉTEINT tant que les scrapers lisent encore Terre-Neuve : à rallumer quand ils liront
+  # la Nouvelle-Écosse (UTC−4 l'hiver). Les heures des sites sœurs : T.-N.-L. 11:00, Manitoba 13:00,
+  # Alberta 14:00 UTC.
+  # schedule:
+  #   - cron: '0 12 * * *'
+  workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
+
+# Nécessaire pour que le job puisse committer et pousser les données mises à jour.
+permissions:
+  contents: write
+
+# Deux exécutions de CE workflow ne doivent pas se marcher dessus.
+concurrency:
+  group: refresh-assemblee
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Filet de sécurité : un job ne doit jamais s'emballer (par défaut GitHub le laisserait tourner
+    # jusqu'à 6 h). Le passage est long (5 s entre deux pages) : 90 min laissent de la marge.
+    timeout-minutes: 90
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v5
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # --omit=dev : les scrapers n'utilisent que les dependencies. Playwright (devDependency) n'est
+      # pas nécessaire, aucun scraper n'a besoin de navigateur.
+      - name: Installer les dépendances
+        run: npm ci --omit=dev
+
+      # Les procès-verbaux (motions) et les textes de projets de loi (résumés) sont des PDF.
+      - name: Installer pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Rafraîchir toutes les données
+        id: refresh
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run refresh
+
+      # Rafraîchissement tolérant : `npm run refresh` sort 0 même si un scraper a échoué (il expose
+      # `builds_ok`/`failed` via $GITHUB_OUTPUT). On sort != 0 UNIQUEMENT si un build ou le garde-fou
+      # anti-corruption a cassé — auquel cas l'étape ci-dessus a déjà échoué et le commit est sauté.
+      #
+      # `git add -A` et pas `git add -u` : un projet de loi déposé la veille crée des fichiers NEUFS
+      # (projets-de-loi/N-51-1.html, en/projets-de-loi/N-51-1.html). Vercel ne construit rien pour ce
+      # dépôt : une page non commitée n'existe pas en ligne, et elle serait quand même annoncée dans
+      # sitemap.xml, donc un 404 offert à Google.
+      - name: Committer et pousser s'il y a des changements
+        id: publication
+        run: |
+          git config user.name "dossier-newfoundland-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Aucun changement — rien à committer."
+          else
+            # LE GARDE-FOU DES HORODATAGES (Martin, 5 déc. 2026, posé au Manitoba). Un matin sans
+            # nouvelle change quand même quelques lignes : les "scrapedAt" des données, le
+            # « Généré le » en tête des blocs de gabarit.html, et le <lastBuildDate> du flux
+            # (api/feed-data.xml, réécrit à chaque passage par scrapers/build-news-data.js).
+            # Les committer ferait pousser le robot TOUS les matins, donc une construction Vercel
+            # facturée par jour pour des lignes que personne ne voit.
+            # On relit donc le diff en retirant ces lignes-là : s'il ne reste plus rien, c'est qu'il
+            # ne s'est rien passé à la Chambre, et on remet l'arbre comme il était.
+            # Si jamais le filtre rate (encodage, ligne renommée), il ne retire rien et le robot
+            # committe comme avant : la panne va du bon côté.
+            SUBSTANCE=$(git diff --cached -U0 \
+              | grep -E '^[+-]' \
+              | grep -Ev '^(\+\+\+|---)' \
+              | grep -Evc '"scrapedAt"|Généré le|lastBuildDate' || true)
+            if [ "${SUBSTANCE:-0}" -eq 0 ]; then
+              echo "Rien de neuf à la Chambre : seuls les horodatages ont bougé."
+              echo "Pas de commit, pas de poussée, pas de construction."
+              git reset --hard   # remet les horodatages comme ils étaient
+              exit 0
+            fi
+            # Le sitemap est daté par scripts/build-section-pages.js : seules les pages dont le HTML
+            # a vraiment changé prennent la date du jour. Le dater ici avancerait TOUTES les dates
+            # chaque matin, et Google finit par ignorer un lastmod faux.
+            TODAY=$(date -u +%Y-%m-%d)
+            git commit -m "Rafraîchissement auto des données ($TODAY)"
+            # Quelqu'un a pu pousser pendant les scrapers : on se remet à jour avant de réessayer.
+            for essai in 1 2 3; do
+              git pull --rebase && git push && break
+              [ "$essai" = 3 ] && { echo "::error::Push refusé trois fois — rien n'est publié aujourd'hui."; exit 1; }
+              echo "Push refusé (essai $essai) — nouvel essai dans $((essai * 10)) s."
+              sleep $((essai * 10))
+            done
+            echo "publie=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Seulement si quelque chose a été publié. Doux : une panne d'IndexNow ne rougit pas le run.
+      - name: Annoncer les pages changées (IndexNow)
+        if: ${{ steps.publication.outputs.publie == 'oui' }}
+        continue-on-error: true
+        run: |
+          sleep 120   # le temps que Vercel mette la nouvelle version en ligne
+          node scripts/indexnow.js --du-jour
+
+      # Après le commit : si un scraper a échoué, on marque quand même le run en échec pour être
+      # alerté qu'une source est tombée. Le !cancelled() fait que l'étape parle aussi quand le commit
+      # a été sauté ou la poussée refusée — dans ce cas, rien n'a été publié, et il ne faut pas
+      # écrire le contraire : on lit l'issue de l'étape de poussée.
+      # UNE LOI VIENT D'ÊTRE PROCLAMÉE (19 déc. 2026). La veille écrit son constat dans
+      # data/veille-proclamations.json, mais un fichier dans le dépôt ne prévient personne. Une
+      # proclamation peut dormir des semaines sans qu'on la voie. On fait donc échouer le workflow
+      # exprès : c'est le seul canal que ce robot a pour joindre quelqu'un. Il envoie un
+      # courriel GitHub. La donnée du matin est déjà commitée et poussée à ce stade, alors rien
+      # n'est perdu : le rouge dit « viens voir », pas « c'est casse ».
+      # La carte reste à reprendre À LA MAIN : une loi peut être proclamée par morceaux, et
+      # data/nouvelles-lois.json est écrit par un humain.
+      - name: Alerter si une loi guettée a été proclamée
+        if: ${{ !cancelled() && hashFiles('data/veille-proclamations.json') != '' }}
+        run: |
+          node -e '
+            const v = require("./data/veille-proclamations.json");
+            if (v.aveugle) {
+              console.log("::warning::Veille des proclamations AVEUGLE : le canari du registre est introuvable, la page a change de forme. Derniere lecture sure : " + (v.derniereLectureSure ?? "jamais") + ".");
+              process.exit(0);
+            }
+            if (!v.proclamees.length) { console.log(v.guettees + " lois guettees, aucune proclamee."); process.exit(0); }
+            for (const p of v.proclamees) {
+              console.log("::error::PROCLAMEE : projet de loi " + p.num + ", en vigueur le " + (p.enVigueurLe ?? p.dateBrute ?? "?") + " (NLR " + (p.nlr ?? "?") + "). " + (p.titre ?? ""));
+            }
+            console.log("Reprendre data/nouvelles-lois.json a la main. Une loi peut etre proclamee PAR MORCEAUX : lire le decret avant de dire \u00ab en vigueur \u00bb.");
+            process.exit(1);
+          '
+
+      - name: Alerter si des scrapers ont échoué
+        if: ${{ !cancelled() && steps.refresh.outputs.failed != '' }}
+        env:
+          FAILED: ${{ steps.refresh.outputs.failed }}
+          PUBLICATION: ${{ steps.publication.outcome }}
+        run: |
+          echo "::warning::Scrapers en échec (données de la veille conservées) : $FAILED"
+          if [ "$PUBLICATION" = "success" ]; then
+            echo "Le reste des données a été publié. Vérifier la ou les sources en panne."
+          else
+            echo "Rien n'a été publié ce matin : la poussée n'a pas abouti. Voir l'étape plus haut."
+          fi
+          exit 1

@@ -1,0 +1,6 @@
+{
+  "_pourquoi": "Vidé le 17 déc. 2026. Ce fichier contenait encore 441 ko de données de DossierQuébec : des projets de loi de l'Assemblée nationale et leurs mandats de consultation, lus sur assnat.qc.ca. Rien à voir avec Terre-Neuve-et-Labrador, et son robot (scrapers/consultations.js) n'existe pas ici. La House of Assembly publie ses travaux sur assembly.nl.ca, que notre robot lit déjà pour les projets de loi et le Hansard. Personne n'a encore vérifié si elle publie des consultations avec dépôt de mémoires, ni sous quelle forme. Les lecteurs de ce fichier (api/_consultations.js et les alertes du matin) traitent un objet vide sans broncher.",
+  "source": null,
+  "misAJour": null,
+  "projets": {}
+}

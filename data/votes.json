@@ -1,0 +1,3801 @@
+{
+ "legislature": 51,
+ "source": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/",
+ "scrapedAt": "2026-12-21T20:09:14.553Z",
+ "note": "Votes nominatifs lus dans le Hansard de la Chambre d'assemblée de Terre-Neuve-et-Labrador, le seul compte rendu publié pour la législature en cours. Bien des projets de loi y sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
+ "seancesLues": 56,
+ "votesNonPublies": [],
+ "avertissements": [],
+ "count": 15,
+ "votes": [
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 1,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-04.htm",
+   "date": "2026-03-04",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 14,
+    "contre": 23,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 2,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-11.htm",
+   "date": "2026-03-11",
+   "title": "Amendement",
+   "titleEn": "Amendment",
+   "stage": "Amendement",
+   "stageEn": "Amendment",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the amendment",
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 16,
+    "contre": 21,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 3,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-18.htm",
+   "date": "2026-03-18",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 17,
+    "contre": 22,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 4,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-30.htm",
+   "date": "2026-03-30",
+   "title": "Clôture du débat – Projet de loi 5, Loi modifiant la Loi sur l’administration des revenus (n° 2)",
+   "titleEn": "Closure of debate – Bill 5, Revenue Administration Act No. 2 (Amdt.)",
+   "stage": "Clôture du débat",
+   "stageEn": "Closure of debate",
+   "subject": "Projet de loi 5, Loi modifiant la Loi sur l’administration des revenus (n° 2)",
+   "subjectEn": "Bill 5, Revenue Administration Act No. 2 (Amdt.)",
+   "extrait": "the closure motion",
+   "billNum": 5,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 21,
+    "contre": 17,
+    "abstentions": null
+   },
+   "presidence": 10,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 5,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-03-30.htm",
+   "date": "2026-03-30",
+   "title": "Amendement",
+   "titleEn": "Amendment",
+   "stage": "Amendement",
+   "stageEn": "Amendment",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the amendment",
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 17,
+    "contre": 21,
+    "abstentions": null
+   },
+   "presidence": 10,
+   "pour": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 6,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-04-01.htm",
+   "date": "2026-04-01",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 24,
+    "contre": 12,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 7,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-04-22.htm",
+   "date": "2026-04-22",
+   "title": "Amendement",
+   "titleEn": "Amendment",
+   "stage": "Amendement",
+   "stageEn": "Amendment",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the amendment",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 20,
+    "contre": 17,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 8,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-04-22.htm",
+   "date": "2026-04-22",
+   "title": "Motion – Motion amendée",
+   "titleEn": "Motion – Motion as amended",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": "Motion amendée",
+   "subjectEn": "Motion as amended",
+   "extrait": "the amended motion",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 20,
+    "contre": 17,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 9,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-05-05.htm",
+   "date": "2026-05-05",
+   "title": "Troisième lecture – Projet de loi 9, Loi modifiant la Loi sur le Fonds d’avenir",
+   "titleEn": "Third Reading – Bill 9, Future Fund Act (Amdt.)",
+   "stage": "Troisième lecture",
+   "stageEn": "Third Reading",
+   "subject": "Projet de loi 9, Loi modifiant la Loi sur le Fonds d’avenir",
+   "subjectEn": "Bill 9, Future Fund Act (Amdt.)",
+   "extrait": "the motion",
+   "billNum": 9,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 22,
+    "contre": 16,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 10,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-05-27.htm",
+   "date": "2026-05-27",
+   "title": "Motion – Motion du budget",
+   "titleEn": "Motion – Budget motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": "Motion du budget",
+   "subjectEn": "Budget motion",
+   "extrait": "the main budget motion",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 22,
+    "contre": 16,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 11,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-09-14.htm",
+   "date": "2026-09-14",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 21,
+    "contre": 17,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 12,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-09-17.htm",
+   "date": "2026-09-17",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 21,
+    "contre": 18,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 13,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-10-28.htm",
+   "date": "2026-10-28",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 16,
+    "contre": 21,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 14,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-11-04.htm",
+   "date": "2026-11-04",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 21,
+    "contre": 15,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 51,
+   "session": 1,
+   "num": 15,
+   "url": "https://www.assembly.nl.ca/HouseBusiness/Hansard/ga51session1/26-11-18.htm",
+   "date": "2026-11-18",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "the motion",
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 19,
+    "contre": 20,
+    "abstentions": null
+   },
+   "presidence": 21,
+   "pour": [
+    {
+     "assnatId": 16,
+     "lastName": "Hogan",
+     "riding": "Windsor Lake",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Dempster",
+     "riding": "Cartwright - L'Anse au Clair",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 6,
+     "lastName": "Davis",
+     "riding": "Virginia Waters - Pleasantville",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Stoodley",
+     "riding": "Mount Scio",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Gambin-Walsh",
+     "riding": "Placentia - St. Mary's",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "Parsons",
+     "riding": "Harbour Grace - Port de Grave",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "White",
+     "riding": "St. John's West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Pike",
+     "riding": "Burin - Grand Bank",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Loveless",
+     "riding": "Fortune Bay - Cape La Hune",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Hutton",
+     "riding": "Conception Bay East - Bell Island",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Korab",
+     "riding": "Waterford Valley",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Stoyles",
+     "riding": "Mount Pearl North",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "Parsons",
+     "riding": "Corner Brook",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Ford",
+     "riding": "Gander",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "King",
+     "riding": "Burgeo - La Poile",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Dinn",
+     "riding": "St. John's Centre",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "O'Leary",
+     "riding": "St. John's East - Quidi Vidi",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Joyce",
+     "riding": "Humber - Bay of Islands",
+     "party": "IND"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "Russell",
+     "riding": "Lake Melville",
+     "party": "IND"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 38,
+     "lastName": "Wakeham",
+     "riding": "Stephenville - Port au Port",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "Parrott",
+     "riding": "Terra Nova",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Petten",
+     "riding": "Conception Bay South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Evans",
+     "riding": "Torngat Mountains",
+     "party": "PC"
+    },
+    {
+     "assnatId": 4,
+     "lastName": "Conway Ottenheimer",
+     "riding": "Harbour Main",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Dinn",
+     "riding": "Topsail - Paradise",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Wall",
+     "riding": "Cape St. Francis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "Pardy",
+     "riding": "Bonavista",
+     "party": "PC"
+    },
+    {
+     "assnatId": 10,
+     "lastName": "Dwyer",
+     "riding": "Placentia West - Bellevue",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "O'Driscoll",
+     "riding": "Ferryland",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Barbour",
+     "riding": "St. Barbe - L'Anse aux Meadows",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Tibbs",
+     "riding": "Grand Falls-Windsor - Buchans",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Paddock",
+     "riding": "Baie Verte - Green Bay",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Forsey",
+     "riding": "Exploits",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Goosney",
+     "riding": "Humber - Gros Morne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "McKenna",
+     "riding": "Fogo Island - Cape Freels",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Butt",
+     "riding": "Lewisporte - Twillingate",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Balsom",
+     "riding": "Carbonear - Trinity - Bay de Verde",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Cormier",
+     "riding": "St. George's - Humber",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Power",
+     "riding": "Labrador West",
+     "party": "PC"
+    }
+   ],
+   "abstentions": []
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+// Rafraîchissement TOLÉRANT des données (local ET CI).
+//
+// Avant, un seul scraper en échec (source bloquée, 403, panne réseau) arrêtait
+// TOUT le rafraîchissement — donc aucune donnée n'était publiée, même celles des
+// sources qui fonctionnaient (cf. l'échec transitoire du 2026-08-12). Désormais :
+// chaque scraper est lancé à tour de rôle ; s'il échoue, on le NOTE et on
+// CONTINUE. Le scraper en échec garde simplement ses données de la veille (son
+// data/*.json n'est pas réécrit) et le build assemble le site avec ce qui est
+// disponible.
+//
+// Politique de sortie :
+//   - Un scraper qui échoue N'ARRÊTE PAS la chaîne (données partielles = publiables).
+//   - Le garde-fou anti-corruption OU un build qui échoue EST fatal : on ne publie
+//     pas un site cassé (exit 1 → le workflow saute le commit).
+//   - En CI, on écrit `builds_ok` et `failed` dans $GITHUB_OUTPUT : le workflow
+//     committe les données fraîches si builds_ok, PUIS marque le run en échec si
+//     « failed » n'est pas vide (alerte visuelle sans perdre les données).
+//
+// L'étape des résumés IA (bill-summaries) reste « best effort » : traitée comme
+// un scraper tolérant, un échec (clé absente, API en panne) ne bloque rien.
+//
+// La clé API vient de api.env en local (chargé si le fichier existe) ou des
+// variables d'environnement en CI (secret GitHub) — jamais codée en dur.
+
+import { spawnSync, execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, appendFileSync } from 'node:fs';
+
+// Lance un script node. Lève une erreur si le code de sortie n'est pas 0.
+function runOrThrow(label, nodeArgs) {
+  console.log(`\n=== ${label} ===`);
+  const res = spawnSync(process.execPath, nodeArgs, { stdio: 'inherit' });
+  if (res.status !== 0) throw new Error(`code ${res.status}`);
+}
+
+
+// Alberta : pas de pétitions en ligne ni de promesses (étapes à venir).
+const doPetitions = false;
+
+// 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
+// leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
+// des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
+// assembly.nl.ca ne demande aucun délai ; on garde quand même 10 secondes entre deux lectures.
+const SCRAPERS = [
+  ['Scrape : député·e·s et Conseil exécutif (assembly.nl.ca)', ['scrapers/deputes.js']],
+  ['Courriels des député·e·s (fiches lues par deputes.js)', ['scrapers/depute-emails.js']],
+  ['Scrape : projets de loi (assembly.nl.ca)', ['scrapers/bills.js']],
+  // LE PARRAIN DE CHAQUE PROJET (17 déc. 2026). bills.js écrit toujours sponsor:null — le parrain
+  // n'est pas au tableau des projets, il est imprimé en tête du PDF officiel. textes.js lit ces PDF
+  // (d'où pdftotext dans le workflow) et rapproche le nom de la liste des membres, donc il lui faut
+  // deputes.json ET bills.json, et il doit passer AVANT les builds qui s'en servent.
+  // Il manquait à cette liste : le premier passage du robot a remis les 44 projets à sponsor:null et
+  // fait disparaître le parrain des descriptions et du JSON-LD de 122 fichiers. Doux : si le format
+  // du PDF change, le reste du rafraîchissement continue — c'est le garde-fou ci-dessous qui
+  // empêche alors de publier des données appauvries.
+  ['Textes officiels : parrain, titre long, note explicative', ['scrapers/textes.js'], { soft: true }],
+  // Résumés en langage clair : seulement ceux qui manquent. Après textes.js, dont il lit le cache
+  // HTML. bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
+  // bloque pas le reste.
+  ['Résumés IA des projets qui n’en ont pas', ['scrapers/nl-resumes.js'], { soft: true }],
+  // « En bref » : la phrase claire qui remplace le titre sur la carte. Juste après les résumés, dont
+  // elle est le récap : un projet sans résumé est sauté, on n'invente pas depuis le seul titre.
+  // Seuls les projets qui n'ont pas encore leur phrase sont envoyés au modèle, alors un passage
+  // sans nouveau projet de loi ne coûte rien. Avant build-frontend-data.js, qui lit le fichier
+  // produit (data/bills-enbref.json) et pose enBref sur chaque projet de la page.
+  // Doux, comme les résumés : une panne de l'API laisse les cartes afficher le titre officiel.
+  ['« En bref » des projets qui n’en ont pas', ['scrapers/nl-enbref.js'], { soft: true }],
+  // LA VEILLE DES PROCLAMATIONS (19 déc. 2026). Onze lois sanctionnées attendent un décret qui
+  // peut tomber n'importe quand : sans surveillance, la page « Loi + » annonce « Date à venir »
+  // pour une loi appliquée depuis des mois. C'est arrivé au projet de loi 20, proclamé le
+  // 22 juillet et encore donné « à venir » chez nous cinq mois plus tard.
+  // Il ne lit que data/nouvelles-lois.json et le registre des règlements. Il n'écrit QUE son
+  // propre fichier : jamais les cartes, qui sont à la main et qu'une proclamation par morceaux
+  // ne suffit pas à faire passer au vert. Aucun appel à l'IA, donc aucun coût.
+  // Doux : une panne du registre ne doit pas bloquer la publication du reste.
+  ['Veille : proclamations (registre des règlements, assembly.nl.ca)', ['scrapers/proclamations.js'], { soft: true }],
+  ['Scrape : votes nominatifs (Hansard, assembly.nl.ca)', ['scrapers/votes.js']],
+  ['Scrape : motions (source NON arretee, assembly.nl.ca) — CODE ALBERTAIN', ['scrapers/motions.js'], { soft: true }],
+  // PAS DE LOBBYING ICI (17 déc. 2026). L'Alberta lit son registre des lobbyistes le lundi et affiche
+  // les inscriptions sur ses pages de projets de loi. Le scraper était arrivé tel quel avec le reste du
+  // cadre albertain et pointait encore sur albertalobbyistregistry.ca : un passage du robot aurait
+  // publié des déclarations ALBERTAINES sous dossiernewfoundland.ca. Le fichier est supprimé.
+  // Le registre de Terre-Neuve-et-Labrador existe, mais sa recherche n'offre aucun champ de projet de
+  // loi : la méthode albertaine ne s'y transpose pas. Le lexique dit déjà qu'aucune inscription n'est
+  // affichée sur les pages de projets de loi, et c'est l'état voulu. remplirLobby (commun/dq.js) reste
+  // en place et ne montre rien tant que data/site/lobby-projets.json est absent.
+];
+
+const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)
+const softFailed = [];  // sources « douces » (pétitions) → juste un log, run vert
+for (const [label, args, opts = {}] of SCRAPERS) {
+  try {
+    runOrThrow(label, args);
+  } catch (e) {
+    (opts.soft ? softFailed : failed).push(label);
+    console.error(`⚠ « ${label} » a échoué (${e.message}) — on garde ses données précédentes et on continue.`);
+  }
+}
+
+// 1.5) Garde-fou anti-corruption : refuse de publier si les données fraîches
+// semblent catastrophiquement cassées (une source qui change de format et vide
+// un champ pour tout le monde — déjà vu : régions des députés passées à 0).
+// Seuils très bas : on n'attrape que les effondrements évidents. Un scraper qui
+// a ÉCHOUÉ garde ses données de la veille → il passe ce garde-fou (normal).
+function sanityCheck() {
+  const arr = (path, key) => {
+    try { return JSON.parse(readFileSync(path, 'utf-8'))[key] || []; }
+    catch { return []; }
+  };
+  const deputes = arr('data/deputes.json', 'deputes');
+  // Projets de loi : scrapers/bills.js ne garde que la législature la plus récente. Au premier
+  // projet de la 44e (après le 17 nov. 2026), la liste passe de ~143 à 1, puis grandit : un
+  // plancher fixe de 50 bloquerait TOUT le rafraîchissement pendant des semaines. Le plancher
+  // suit donc la veille (git HEAD) : 1 le jour où la législature change, sinon min(50, veille).
+  // Une législature qui recule, ou absente, reste suspecte.
+  const bills = arr('data/bills.json', 'bills');
+  let plancherBills = 50;
+  let plancherParrains = 0;
+  try {
+    const veille = JSON.parse(execFileSync('git', ['show', 'HEAD:data/bills.json'], { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 })).bills || [];
+    const leg = bills[0]?.legislature, legVeille = veille[0]?.legislature;
+    if (!leg || (legVeille && leg < legVeille)) plancherBills = Infinity;
+    else if (legVeille && leg > legVeille) plancherBills = 1;
+    else plancherBills = Math.max(1, Math.min(50, veille.length));
+    // Les parrains suivent la veille, avec 3 de jeu : un projet tout neuf dont le PDF n'est pas
+    // encore publié n'a pas de parrain, et c'est normal. Une chute plus franche veut dire que
+    // textes.js n'a pas tourné ou ne sait plus lire le PDF. Législature neuve : on repart à 0.
+    const veilleParrains = veille.filter((x) => x.sponsor).length;
+    if (!(legVeille && leg > legVeille)) plancherParrains = Math.max(0, Math.min(veilleParrains, bills.length) - 3);
+  } catch { /* pas de veille lisible : on garde 50 */ }
+  const checks = [
+    ['projets de loi', bills.length, plancherBills],
+    // Terre-Neuve-et-Labrador : 40 sièges (quelques-uns peuvent être vacants), pas de régions.
+    // Les seuils étaient restés ceux de l'Alberta et ses 87 sièges (70) : avec 40 député·e·s, le
+    // garde-fou se déclenchait à CHAQUE passage, le rafraîchissement sortait en erreur et le robot
+    // n'aurait jamais rien publié. 32, soit 8 sièges vacants tolérés.
+    ['député·e·s', deputes.length, 32],
+    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 32],
+    ['ministres', arr('data/ministers.json', 'ministers').length, 10],
+    ['projets avec parrain', bills.filter((b) => b.sponsor).length, plancherParrains],
+  ];
+  const failures = checks.filter(([, n, min]) => n < min);
+  if (failures.length) {
+    console.error('\n✖ Garde-fou : données suspectes — AUCUNE injection, aucun commit.');
+    for (const [label, n, min] of failures) console.error(`   - ${label} : ${n} (minimum attendu : ${min})`);
+    throw new Error('garde-fou anti-corruption déclenché');
+  }
+  console.log('\n✓ Garde-fou OK : ' + checks.map(([l, n]) => `${l}=${n}`).join(', '));
+}
+
+// 2) Builds (data/*.json -> gabarit.html) — FATAL : on ne publie pas un site cassé.
+let publishOk = true;
+try {
+  sanityCheck();
+  const BUILDS = [
+    ['Build : projets de loi -> gabarit.html', ['scrapers/build-frontend-data.js']],
+    ['Build : députés -> gabarit.html', ['scrapers/build-deputes-data.js']],
+    ['Build : courriels -> gabarit.html', ['scrapers/build-depute-emails-data.js']],
+    ['Build : votes -> gabarit.html', ['scrapers/build-votes-data.js']],
+    ['Build : ministres -> gabarit.html', ['scrapers/build-ministers-data.js']],
+    ...(doPetitions ? [['Build : pétitions -> gabarit.html (hebdo)', ['scrapers/build-petitions-data.js']]] : []),
+    // « Quoi de neuf » dérivé des projets de loi et des votes déjà scrapés —
+    // APRÈS eux, donc, pour refléter les données du jour.
+    ['Build : quoi de neuf -> gabarit.html', ['scrapers/build-news-data.js']],
+    // Pages de section pré-rendues (SEO) : APRÈS toutes les injections ci-dessus.
+    ['Build : les 7 pages, depuis gabarit.html', ['scripts/build-section-pages.js']],
+  ];
+  for (const [label, args] of BUILDS) runOrThrow(label, args);
+} catch (e) {
+  publishOk = false;
+  console.error(`\n✖ Étape critique échouée (${e.message}) — rien ne sera publié.`);
+}
+
+console.log('\n──────── Résumé du rafraîchissement ────────');
+console.log(`  scrapers critiques en échec : ${failed.length ? failed.join(' | ') : 'aucun'}`);
+console.log(`  sources douces en échec     : ${softFailed.length ? softFailed.join(' | ') : 'aucune'} (garde les données de la veille, pas d'alerte)`);
+console.log(`  garde-fou + build           : ${publishOk ? 'OK' : 'ÉCHEC'}`);
+
+// Sorties pour GitHub Actions (ignorées en local, où $GITHUB_OUTPUT n'existe pas).
+if (process.env.GITHUB_OUTPUT) {
+  appendFileSync(process.env.GITHUB_OUTPUT, `builds_ok=${publishOk}\n`);
+  appendFileSync(process.env.GITHUB_OUTPUT, `failed=${failed.join(' | ')}\n`);
+}
+
+// Fatal UNIQUEMENT si le garde-fou/build a cassé. Un scraper raté ne fait pas
+// échouer ce process (sinon l'étape de commit serait sautée et on ne publierait
+// pas les données fraîches des autres) : c'est le workflow qui transforme
+// « failed » en échec de run APRÈS le commit, pour l'alerte.
+process.exit(publishOk ? 0 : 1);

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierNewfoundland">
+  <!--
+    Monogramme NL, la marque de DossierNewfoundland (17 décembre 2026).
+      tuile   #ba0c2f  le cramoisi terreneuvien : tient sur barre d'onglets claire ET sombre
+      lettres #f2f0ea  le crème du papier : 5,8:1 sur le cramoisi
+      bandeau #ffa400  l'or du trident : 3,3:1 sur le cramoisi
+    Refait par scripts/fabriquer-images.mjs, pas à la main.
+  -->
+  <rect width="64" height="64" fill="#ba0c2f"/>
+  <g fill="#f2f0ea" transform="translate(8,9)">
+    <!-- N : hampe gauche, diagonale, hampe droite. -->
+    <path d="M0,0 H8 L19,20 V0 H26 V34 H18 L7,14 V34 H0 Z"/>
+    <!-- L : hampe et pied. -->
+    <path d="M31,0 H38 V27 H48 V34 H31 Z"/>
+  </g>
+  <rect y="52" width="64" height="12" fill="#ffa400"/>
+</svg>
