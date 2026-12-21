@@ -33,17 +33,17 @@ $$;
 revoke execute on function public.ns_my_recent_flag_count() from public, anon;
 grant execute on function public.ns_my_recent_flag_count() to authenticated;
 
-drop policy if exists "nl insert own flag" on public.ns_bill_flags;
-drop policy if exists "nl select own flag" on public.ns_bill_flags;
-drop policy if exists "nl delete own flag" on public.ns_bill_flags;
-drop policy if exists "nl admins view all flags" on public.ns_bill_flags;
-create policy "nl insert own flag" on public.ns_bill_flags for insert
+drop policy if exists "ns insert own flag" on public.ns_bill_flags;
+drop policy if exists "ns select own flag" on public.ns_bill_flags;
+drop policy if exists "ns delete own flag" on public.ns_bill_flags;
+drop policy if exists "ns admins view all flags" on public.ns_bill_flags;
+create policy "ns insert own flag" on public.ns_bill_flags for insert
   with check (auth.uid() = user_id and public.ns_my_recent_flag_count() < 10);
-create policy "nl select own flag" on public.ns_bill_flags for select
+create policy "ns select own flag" on public.ns_bill_flags for select
   using (auth.uid() = user_id);
-create policy "nl delete own flag" on public.ns_bill_flags for delete
+create policy "ns delete own flag" on public.ns_bill_flags for delete
   using (auth.uid() = user_id);
-create policy "nl admins view all flags" on public.ns_bill_flags for select
+create policy "ns admins view all flags" on public.ns_bill_flags for select
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
 grant select, insert, delete on public.ns_bill_flags to authenticated;
 grant select, insert, update, delete on public.ns_bill_flags to service_role;
@@ -82,17 +82,17 @@ create table if not exists public.ns_bill_campaign (
 alter table public.ns_bill_campaign enable row level security;
 grant select, insert, update, delete on public.ns_bill_campaign to service_role;
 
-drop policy if exists "nl admins read campaign" on public.ns_bill_campaign;
-drop policy if exists "nl admins write campaign" on public.ns_bill_campaign;
-drop policy if exists "nl admins update campaign" on public.ns_bill_campaign;
-drop policy if exists "nl admins delete campaign" on public.ns_bill_campaign;
-create policy "nl admins read campaign" on public.ns_bill_campaign for select
+drop policy if exists "ns admins read campaign" on public.ns_bill_campaign;
+drop policy if exists "ns admins write campaign" on public.ns_bill_campaign;
+drop policy if exists "ns admins update campaign" on public.ns_bill_campaign;
+drop policy if exists "ns admins delete campaign" on public.ns_bill_campaign;
+create policy "ns admins read campaign" on public.ns_bill_campaign for select
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
-create policy "nl admins write campaign" on public.ns_bill_campaign for insert
+create policy "ns admins write campaign" on public.ns_bill_campaign for insert
   with check (exists (select 1 from public.admins a where a.user_id = auth.uid()));
-create policy "nl admins update campaign" on public.ns_bill_campaign for update
+create policy "ns admins update campaign" on public.ns_bill_campaign for update
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
-create policy "nl admins delete campaign" on public.ns_bill_campaign for delete
+create policy "ns admins delete campaign" on public.ns_bill_campaign for delete
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
 grant select, insert, update, delete on public.ns_bill_campaign to authenticated;
 
@@ -114,12 +114,12 @@ create table if not exists public.ns_follows (
   unique (user_id, person_type, person_key)
 );
 alter table public.ns_follows enable row level security;
-drop policy if exists "nl select own follows" on public.ns_follows;
-drop policy if exists "nl insert own follows" on public.ns_follows;
-drop policy if exists "nl delete own follows" on public.ns_follows;
-create policy "nl select own follows" on public.ns_follows for select using (auth.uid() = user_id);
-create policy "nl insert own follows" on public.ns_follows for insert with check (auth.uid() = user_id);
-create policy "nl delete own follows" on public.ns_follows for delete using (auth.uid() = user_id);
+drop policy if exists "ns select own follows" on public.ns_follows;
+drop policy if exists "ns insert own follows" on public.ns_follows;
+drop policy if exists "ns delete own follows" on public.ns_follows;
+create policy "ns select own follows" on public.ns_follows for select using (auth.uid() = user_id);
+create policy "ns insert own follows" on public.ns_follows for insert with check (auth.uid() = user_id);
+create policy "ns delete own follows" on public.ns_follows for delete using (auth.uid() = user_id);
 grant select, insert, delete on public.ns_follows to authenticated;
 grant select on public.ns_follows to service_role;
 
@@ -158,12 +158,12 @@ create table if not exists public.ns_dossiers_suivis (
   unique (user_id, ville, dossier_id)
 );
 alter table public.ns_dossiers_suivis enable row level security;
-drop policy if exists "nl select own suivis" on public.ns_dossiers_suivis;
-drop policy if exists "nl insert own suivis" on public.ns_dossiers_suivis;
-drop policy if exists "nl delete own suivis" on public.ns_dossiers_suivis;
-create policy "nl select own suivis" on public.ns_dossiers_suivis for select using (auth.uid() = user_id);
-create policy "nl insert own suivis" on public.ns_dossiers_suivis for insert with check (auth.uid() = user_id);
-create policy "nl delete own suivis" on public.ns_dossiers_suivis for delete using (auth.uid() = user_id);
+drop policy if exists "ns select own suivis" on public.ns_dossiers_suivis;
+drop policy if exists "ns insert own suivis" on public.ns_dossiers_suivis;
+drop policy if exists "ns delete own suivis" on public.ns_dossiers_suivis;
+create policy "ns select own suivis" on public.ns_dossiers_suivis for select using (auth.uid() = user_id);
+create policy "ns insert own suivis" on public.ns_dossiers_suivis for insert with check (auth.uid() = user_id);
+create policy "ns delete own suivis" on public.ns_dossiers_suivis for delete using (auth.uid() = user_id);
 grant select, insert, delete on public.ns_dossiers_suivis to authenticated;
 grant select on public.ns_dossiers_suivis to service_role;
 
@@ -325,16 +325,16 @@ create index if not exists ns_preoccupations_par_statut on public.ns_preoccupati
 create index if not exists ns_preoccupations_par_compte on public.ns_preoccupations (user_id, created_at desc);
 alter table public.ns_preoccupations enable row level security;
 drop policy if exists "nl écrire son message" on public.ns_preoccupations;
-drop policy if exists "nl relire ses messages" on public.ns_preoccupations;
-drop policy if exists "nl les admins lisent tout" on public.ns_preoccupations;
-drop policy if exists "nl les admins corrigent" on public.ns_preoccupations;
+drop policy if exists "ns relire ses messages" on public.ns_preoccupations;
+drop policy if exists "ns les admins lisent tout" on public.ns_preoccupations;
+drop policy if exists "ns les admins corrigent" on public.ns_preoccupations;
 create policy "nl écrire son message" on public.ns_preoccupations
   for insert to authenticated with check (user_id = auth.uid());
-create policy "nl relire ses messages" on public.ns_preoccupations
+create policy "ns relire ses messages" on public.ns_preoccupations
   for select to authenticated using (user_id = auth.uid());
-create policy "nl les admins lisent tout" on public.ns_preoccupations
+create policy "ns les admins lisent tout" on public.ns_preoccupations
   for select to authenticated using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
-create policy "nl les admins corrigent" on public.ns_preoccupations
+create policy "ns les admins corrigent" on public.ns_preoccupations
   for update to authenticated
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()))
   with check (exists (select 1 from public.admins a where a.user_id = auth.uid()));
