@@ -36,7 +36,7 @@ export function construireLlms() {
     '',
     "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (nslegislature.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNovaScotia, pas DossierNovaScotia seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
-    "- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca) pour les projets de loi, les votes et les député·e·s, et le gouvernement (novascotia.ca) pour le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.",
+    "- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca) pour les projets de loi, les votes, les député·e·s et le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.",
     "- L’Assemblée législative ne publie pas de registre des votes. Les noms paraissent dans le Hansard, en tableau (« Yeas » / « Nays ») avec le compte du greffier, et c'est là qu'ils sont relevés, séance par séance. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
     `- Les règles complètes : ${SITE}/regles`,
     '',

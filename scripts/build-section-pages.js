@@ -202,7 +202,7 @@ const PAGES = [
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
     title: 'Le Conseil exécutif de N.-É. — DossierNovaScotia',
-    desc: "Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 40 député·e·s de l’Assemblée législative, parti par parti.",
+    desc: "Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
@@ -347,7 +347,7 @@ function jsonLd(page) {
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
 // N.-B. : une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
 const ASSNAT = '<a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>';
-const GOUV_NL = '<a href="https://novascotia.ca/cabinet-ministers/" rel="noopener">novascotia.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
+const SOURCE_CABINET = '<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">nslegislature.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -421,8 +421,8 @@ function prerendus(valeurs, en = false) {
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
       en
-        ? `Nova Scotia’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${GOUV_NL}.`
-        : `Le Conseil exécutif de la Nouvelle-Écosse compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${GOUV_NL}.`, !en),
+        ? `Nova Scotia’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${SOURCE_CABINET}.`
+        : `Le Conseil exécutif de la Nouvelle-Écosse compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0])} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${SOURCE_CABINET}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(x[3])})</span>`),
       en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
@@ -807,7 +807,7 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
   "/": ["Nova Scotia’s House of Assembly in plain language — DossierNovaScotia", "Follow Nova Scotia’s House of Assembly in plain language: bills and their stages, how each MLA voted, and the Executive Council."],
-  "/ministres": ["Nova Scotia’s Executive Council and MLAs — DossierNovaScotia", "Who sits on Nova Scotia’s Executive Council: each minister and their portfolios, then the 40 MLAs of the House of Assembly, party by party."],
+  "/ministres": ["Nova Scotia’s Executive Council and MLAs — DossierNovaScotia", "Who sits on Nova Scotia’s Executive Council: each minister and their portfolios, then the 56 MLAs of the House of Assembly, party by party."],
   "/projets-de-loi": ["Nova Scotia bills — DossierNovaScotia", "Bills before Nova Scotia’s House of Assembly, with their actual stage, the date of each reading and a link to the official text on nslegislature.ca."],
   "/votes": ["Recorded divisions in Nova Scotia — DossierNovaScotia", "Recorded divisions of Nova Scotia’s House of Assembly: who voted for or against, MLA by MLA, without interpretation or verdict."],
   "/represente-ta-ville": ["Represent your city — DossierNovaScotia", "Put your city council’s decisions in plain language on DossierNovaScotia: how it works, what it costs, and the price for every Nova Scotia city."],

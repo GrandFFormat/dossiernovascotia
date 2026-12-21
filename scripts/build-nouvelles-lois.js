@@ -9,7 +9,7 @@
 // chaque build.
 import { readFileSync } from 'node:fs';
 
-const CONFIG = {"fuseau":"America/St_Johns","source":{"fr":"l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca)","en":"the House of Assembly of Nova Scotia (nslegislature.ca)"}};
+const CONFIG = {"fuseau":"America/Halifax","source":{"fr":"l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca)","en":"the House of Assembly of Nova Scotia (nslegislature.ca)"}};
 
 const MOIS = { fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
@@ -142,6 +142,12 @@ export function nouvellesLois(bills) {
   const parNum = new Map(de2026.map((b) => [String(b.num).toLowerCase(), b]));
   const connues = new Set(lois.map((l) => String(l.num).toLowerCase()));
   for (const b of de2026) if (!connues.has(String(b.num).toLowerCase())) console.warn(`⚠ nouvelles lois : le projet de loi ${b.num} (${b.note}) manque dans data/nouvelles-lois.json`);
+
+  // Liste encore vide : on le dit, sans date de lecture ni compteur. Les projets à l'étude restent montrés.
+  if (!triees.length) return `<p class="nl-etude-note">${deux(
+    'Aucune loi n’est encore présentée ici : chaque loi sanctionnée doit d’abord être lue dans son texte officiel.',
+    'No Act is presented here yet: each Act must first be read in its official text.')}</p>
+${aLEtude(bills)}`;
 
   const mois = [...new Set(triees.map((l) => l.sanction.slice(0, 7)))];
   const nom = (m, l) => MOIS[l][Number(m.slice(5)) - 1];

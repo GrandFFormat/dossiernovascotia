@@ -115,7 +115,7 @@ export function construirePagesChefs() {
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
       <h2>${deux('Coordonnées officielles', 'Official contact')}</h2>
-      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://nslegislature.ca/Members/members.aspx" rel="noopener">Coordonnées sur nslegislature.ca</a>', '<a href="https://nslegislature.ca/Members/members.aspx" rel="noopener">Contact details on nslegislature.ca</a>')}`}</p>
+      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">Coordonnées sur nslegislature.ca</a>', '<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">Contact details on nslegislature.ca</a>')}`}</p>
       ${w.url ? `<p class="min-source">${deux('Source :', 'Source:')} <a href="${esc(w.url)}" rel="noopener">Wikipédia</a></p>` : ''}
     </div></div>
   </section>`;

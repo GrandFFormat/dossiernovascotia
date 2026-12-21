@@ -211,7 +211,7 @@ const translations = {
     'h.ministres':"Ministers and MLAs",
     'h.ministres2':"The ministers",
     'min.merged.sub':"The Cabinet, then all 125 MNAs from every party — one search box for both",
-    'min.sub2b':" members of the Executive Council in office (novascotia.ca)",
+    'min.sub2b':" members of the Executive Council in office (nslegislature.ca)",
     'min.legende43':"Attendance and bills sponsored: the current legislature only. “n/a” and 0 for anyone who has not yet voted or sponsored a bill in it.",
     'min.restTitle':"The rest of the Assembly",
     'min.restNote':"Every party",
@@ -293,9 +293,9 @@ const translations = {
     // Bills
     'proj.sub':"43rd Legislature — real status as of June 12, 2026 (adjournment)",
     // Votes
-    'votes.sub':"The current General Assembly — names are published only in the Hansard, the word-for-word record of the debates",
+    'votes.sub':"The current General Assembly — names are read in the Hansard, the word-for-word record of the debates",
     'votes.info.b':"On the \u201cwho voted what\u201d detail",
-    'votes.info.text':"— the House of Assembly does not publish a register of votes for the current General Assembly. Its <i>Journals</i> do name both sides, but the series stops at the 50th General Assembly. Each MLA's name is therefore published only in the Hansard, the word-for-word record of the debates, during a recorded division. That is where we read them, sitting by sitting.<br><br>Most bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. When the totals are announced in the House we check them against what we read and the vote is not published if they differ. Nor is a vote where even one name can't be matched to the list of MLAs. The party shown is each MLA's current party.",
+    'votes.info.text':"— names are read in the Hansard, the word-for-word record of the debates, during a recorded division, sitting by sitting.<br><br>Most bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. We check the names against the Clerk's count. When they differ, the totals shown are the Clerk's and the card says so. A vote where even one name can't be matched to the list of MLAs is not published. The party shown is each MLA's current party.",
     // Find your MNA
     'trouve.sub':"125 ridings — full list, real National Assembly data",
     'trouve.info':"These entries come directly from the official list of sitting MLAs at Nova Scotia's House of Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
@@ -339,14 +339,14 @@ const translations = {
     'pers.2.badge':"Ceremonial + assent to laws",
     'pers.3.role':"Auditor General", 'pers.3.desc':"Independently examines government spending and management. In office since May 3, 2021, for a ten-year term, appointed with the unanimous approval of the House.",
     'pers.4.role':"Ombudsman", 'pers.4.desc':"Investigates provincial and municipal administration, not the political decisions of elected officials. An independent Officer of the Legislature, appointed on January 25, 2023 for five years.",
-    'pers.5.role':"Chief Electoral Officer (Elections Nova Scotia)", 'pers.5.desc':"Heads Elections Nova Scotia: general elections, by-elections and the political finance rules. Appointment approved by the House on November 8, 2022, for a ten-year term.",
-    'pers.6.role':"Conflict of Interest Commissioner", 'pers.6.desc':"Receives the private-interest disclosures of MLAs and Executive Council members and advises them on conflicts of interest. A former Chief Justice, in office since November 12, 2019; on September 17, 2024 the House voted to reappoint him for five years, part-time. Does not handle lobbying: in Nova Scotia that is a separate registry.",
+    'pers.5.role':"Chief Electoral Officer (Elections Nova Scotia)", 'pers.5.desc':"Heads Elections Nova Scotia and supervises the conduct of elections. Accountable to the House of Assembly. Appointment approved by the House on November 8, 2022, for a ten-year term.",
+    'pers.6.role':"Conflict of Interest Commissioner", 'pers.6.desc':"Can open an inquiry under the <i>Members and Public Employees Disclosure Act</i> and the <i>Conflict of Interest Act</i>. A former Chief Justice, appointed on November 12, 2019. On September 17, 2024, the House passed a motion calling for his reappointment for five years, part-time.",
     'pers.badge.designee':"Appointed officer",
     'pers.info':"These people hold official public functions and are appointed through a legally defined process — that's what makes the information above public. That doesn't mean everything about them becomes public: I stick to their official function here, as with the rest of the site.",
     'h.lobby':"The lobbyist registry",
     'lobby.sub':"Who's paid to influence public decisions — and how to look it up",
     'pers.source':"Official source →",
-    'lobby.body':"Lobbyists covered by the Act, paid to communicate with <b>public office holders</b> (ministers, MLAs, senior officials…) to influence a decision must register in Nova Scotia's <b>Registry of Lobbyists</b>, set up under the <i>Lobbyists' Registration Act</i>. They declare who they work for and on what subjects. Searching it is free, with no account. The registry is kept by the provincial government, not by the House — a separate thing from the Conflict of Interest Commissioner, who oversees MLAs' ethics.",
+    'lobby.body':"Lobbyists covered by the Act, paid to communicate with <b>public office holders</b> (ministers, MLAs, senior officials…) to influence a decision must register in Nova Scotia's <b>Registry of Lobbyists</b>, set up under the <i>Lobbyists' Registration Act</i>. They declare who they work for and on what subjects. Searching it is free, with no account. The registry is kept by the provincial government, not by the House.",
     'lobby.note':"This site does not copy the registry: to search it, use the official tool. The registry also forbids any bulk transfer of its data, and this site respects that rule. No registration is shown on any bill page.",
     'lobby.link1':"Search the registry ↗",
     'lobby.link2':"Registry home ↗",
@@ -390,10 +390,10 @@ const translations = {
     'mdhero.sub':"What you follow at the National Assembly and in the cities, with one account. <b><a class=\"md-lien\" href=\"#villes\">Your city projects</a> are further down.</b>",
     'lp.titre':"How to read vote attendance",
     'lp.lien':"Full definition → Glossary",
-    'lp.formule':"<b>93%</b>: of the recorded divisions read since their first vote of the General Assembly, the person rose in 93% of them — yea or nay, whichever way.",
-    'lp.debut':"The count starts at each person's first vote: someone elected mid-term is not counted absent from votes held before they arrived.",
+    'lp.formule':"<b>93%</b>: of the recorded divisions of the General Assembly, the person rose in 93% of them — yea or nay, whichever way.",
+    'lp.debut':"The count starts at the first recorded division of the General Assembly. For someone elected mid-term, it starts when they arrived.",
     'lp.pres':"<b>—</b>: the Speaker of the Assembly*, who rises in none of the divisions read. A rate would mean nothing for the Speaker.",
-    'lp.aster2':"** For the current General Assembly, recorded divisions are published only in the Hansard, in prose. We read them there sitting by sitting, but most bills are adopted on a voice vote: <b>the rates above cover recorded divisions only</b>, not attendance in the House.",
+    'lp.aster2':"** For the current General Assembly, recorded divisions are read in the Hansard, sitting by sitting. Most bills are adopted on a voice vote: <b>the rates above cover recorded divisions only</b>, not attendance in the House.",
     'lp.aster':"* The Speaker of the Assembly is not the same as the Premier: the Speaker runs the debates and stays neutral, while the Premier heads the government and votes like every other member. <a href=\"/lexique#role-presidence\">See the Assembly's presidency in the Glossary →</a>",
     'lp.comite':"A division a member <b>presided over</b> does not count in their total — neither the Assembly nor the Committee of the Whole, which another member chairs. That is why one member's denominator can be lower than another's.",
     'lp.nd':"<b>n/a</b>: no recorded vote for this person.",
@@ -450,7 +450,7 @@ const translations = {
     'regles.1.h':"No invented data",
     'regles.1.p':"This is rule number one. If a piece of information is missing, the field stays empty or the site says so. We do not guess and we do not fill in.",
     'regles.2.h':"Primary sources only",
-    'regles.2.p':"We quote the institution itself, never someone talking about it: Nova Scotia's <b>House of Assembly</b> (nslegislature.ca) for bills, their stages and the MLAs. The Executive Council comes from the government itself (novascotia.ca). For the current General Assembly, recorded divisions are published only in the Hansard: that is where we read them.",
+    'regles.2.p':"We quote the institution itself, never someone talking about it: Nova Scotia's <b>House of Assembly</b> (nslegislature.ca) for bills, their stages and the MLAs. The Executive Council comes from the MLAs' official profiles on the same site. For the current General Assembly, recorded divisions are read in the Hansard.",
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
@@ -3175,7 +3175,7 @@ async function adminReset(billId){
 
 /* ---------------- RENDER ---------------- */
 const mailIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
-const deputesDirectoryUrl = 'https://nslegislature.ca/Members/members.aspx';   // N.-B. : les courriels sont masqués sur nslegislature.ca, la fiche reste le chemin
+const deputesDirectoryUrl = 'https://nslegislature.ca/members/profiles-table';   // N.-B. : les courriels sont masqués sur nslegislature.ca, la fiche reste le chemin
 
 
 
@@ -3682,7 +3682,7 @@ function personCard(p){
   const attTitle = presidingNote
     ? (isEn ? 'The Assembly\'s President and Vice-Presidents referee the debates (nothing to do with the Premier). To stay neutral, they vote little or not at all — so a low or absent vote count does not mean they were absent.' : 'La présidence et les vice-présidences de l\'Assemblée arbitrent les débats (rien à voir avec la ou le premier ministre). Par neutralité, elles votent peu ou pas du tout — un faible taux ou une absence de vote ne veut donc pas dire qu\'elles étaient absentes.')
     : isEn
-    ? 'Share of the recorded divisions of the 51st General Assembly in which this MLA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
+    ? 'Share of the recorded divisions of the 65th General Assembly in which this MLA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
     : "Part des votes par appel nominal de la 65e Assemblée générale où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
   // Carte au format de la maquette (Ministres.dc.html) : badge parti + Suivre
   // en tête, nom 800 uppercase, portefeuille bleu, puis les faits en rangées
@@ -3839,8 +3839,8 @@ function renderMinistres(filter){
     combinedTitle.innerHTML = `<span>${isEn
       ? `All elected members — ${ministresSortMode === 'desc' ? 'most present at votes first' : 'least present at votes first'} (${combined.length} shown)`
       : `Tou·te·s les élu·e·s — ${ministresSortMode === 'desc' ? 'les plus présents aux votes d’abord' : 'les moins présents aux votes d’abord'} (${combined.length} affiché·e·s)`}</span><span class="tri-vote">${triVoteHtml()}</span><span class="tri-vote-avis">${isEn
-      ? '<b>A low rank does not always mean absent by choice.</b> A missed vote can be an official mission, an illness or a scheduling conflict: the Assembly’s register does not give the reason. Distance can also play a part: some districts are very far from St. John’s, Labrador first of all. The Speaker and Deputy Speakers vote little or not at all, out of neutrality.'
-      : '<b>Un bas de classement ne veut pas toujours dire absent par choix.</b> Un vote manqué peut être une mission officielle, une maladie ou un conflit d’horaire : le registre de l’Assemblée n’en donne pas la raison. La distance compte aussi : certaines circonscriptions sont très loin de St. John’s, à commencer par celles du Labrador. La présidence et les vice-présidences votent peu ou pas du tout, par neutralité.'}</span>`;
+      ? '<b>A low rank does not always mean absent by choice.</b> A missed vote can be an official mission, an illness or a scheduling conflict: the Assembly’s register does not give the reason. The Speaker and Deputy Speakers vote little or not at all, out of neutrality.'
+      : '<b>Un bas de classement ne veut pas toujours dire absent par choix.</b> Un vote manqué peut être une mission officielle, une maladie ou un conflit d’horaire : le registre de l’Assemblée n’en donne pas la raison. La présidence et les vice-présidences votent peu ou pas du tout, par neutralité.'}</span>`;
     grid.innerHTML = combined.length
       ? combined.map(personCard).join('')
       : `<div class="no-results">${isEn ? 'No results for this search.' : 'Aucun résultat pour cette recherche.'}</div>`;
@@ -5482,7 +5482,7 @@ function renderVotes(keyword){
     const bill = v.billId ? bills.find(b=>b.id===v.billId) : null;
     // Le Hansard ne nomme pas toujours l'objet du vote. Dans ce cas la carte le dit, au lieu
     // d'afficher « Motion — Motion mise aux voix », qui répète le mot sans rien apprendre.
-    const title = bill ? (isEn ? (bill.titleEn||bill.title) : bill.title) : ((isEn ? v.subjectEn : v.subject) || '');
+    const title = bill ? (isEn ? (bill.titleEn||bill.title) : (bill.title||bill.titleEn)) : ((isEn ? v.subjectEn : v.subject) || '');
     const sansObjet = !bill && !title;
     // L'étape aussi se dit dans la langue de la page.
     const etape = isEn ? (v.stageEn || v.stage) : v.stage;
@@ -5511,7 +5511,7 @@ function renderVotes(keyword){
           <span class="result-badge ${isAdopted ? 'adopte' : 'rejete'}">${isAdopted ? (isEn ? 'Passed' : 'Adopté') : (isEn ? 'Rejected' : 'Rejeté')}</span>
           <div class="vc-head-main">
             <h3>${headTitle}</h3>
-            <div class="vc-meta">${metaLine}</div>${ligneSansObjet}
+            <div class="vc-meta">${metaLine}</div>${ligneSansObjet}${v.avertissement ? `<div class="vc-meta vc-sans-objet">${isEn ? (v.avertissementEn || v.avertissement) : v.avertissement}</div>` : ''}
           </div>
           <div class="vc-counts">
             <span class="vcc pour"><b>${v.totals.pour}</b> ${isEn?'yea':'pour'}</span>

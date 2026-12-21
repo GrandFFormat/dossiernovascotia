@@ -82,7 +82,10 @@ function lignesDe($) {
   $('table tbody tr').each((i, tr) => {
     const td = $(tr).find('td');
     if (td.length !== COLONNES.length) return;
-    const nom = texte(td.eq(0).html());
+    // La cellule porte DEUX lignes : le nom (le lien), puis le type du projet (« Government Bill »).
+    const nom = texte(td.eq(0).find('a[href]').first().html() ?? '');
+    const typeListe = texte(td.eq(0).html()).slice(nom.length).trim() || null;
+    if (typeListe && !TYPES[typeListe]) throw new Error(`type de projet inconnu dans la liste : « ${typeListe} » (n° ${texte(td.eq(1).html())})`);
     const fiche = td.eq(0).find('a[href]').attr('href') || null;
     const num = texte(td.eq(1).html());
     const urlTexte = td.eq(1).find('a[href]').attr('href') || null;
@@ -90,6 +93,7 @@ function lignesDe($) {
     lignes.push({
       num: +num,
       nom,
+      typeListe,
       amende: /\(amended\)\s*$/i.test(nom),
       fiche: absolue(fiche),
       urlTexte: urlTexte ? absolue(urlTexte) : null,
@@ -215,11 +219,16 @@ async function main() {
     const dc = dateDe(etapes, 'Committee of the Whole House') ?? dateDe(etapes, 'Reported to the House'); if (dc) dates.comite = dc;
     const d3 = dateDe(etapes, 'Third Reading Passed'); if (d3) dates.troisieme = d3;
     const ds = dateDe(etapes, 'Royal Assent'); if (ds) dates.sanction = ds;
-    const [status, note, noteEn, statusDeduit] = statutEtNote(dates, true, ses.libelle);
+    let [status, note, noteEn, statusDeduit] = statutEtNote(dates, true, ses.libelle);
+    // La liste officielle dit « RA » (sanction royale), mais la fiche n'a pas encore pu être lue :
+    // le projet est sanctionné, sa date de sanction reste inconnue et on ne la devine pas.
+    if (l.code === 'RA' && !dates.sanction) {
+      [status, note, noteEn, statusDeduit] = ['sanctionne', 'Sanctionné selon la liste de l’Assemblée', 'Royal Assent, according to the House’s list', false];
+    }
     const stepListe = CODES[l.code] ?? null;
     const step = Math.max(stepListe ?? 0, dates.sanction || dates.troisieme ? 5 : dates.comite ? 3 : dates.deuxieme ? 2 : dates.premiere ? 1 : 0) || null;
     const datees = Object.values(dates).filter(Boolean).sort();
-    const typeInfo = TYPES[f.meta?.['Bill Type']] ?? { type: null, typeEn: f.meta?.['Bill Type'] ?? null };
+    const typeInfo = TYPES[f.meta?.['Bill Type'] ?? l.typeListe] ?? { type: null, typeEn: f.meta?.['Bill Type'] ?? null };
     const parrain = f.parrainSlug ? (parSlug.get(f.parrainSlug) ?? parCle.get(cleNom(f.parrainNom)) ?? null) : null;
     const titleEn = f.titreLong || titreLisible(l.nom);
     const titreFr = TITRES_FR?.titres?.[cle(l)] ?? null;

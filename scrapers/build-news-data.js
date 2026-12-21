@@ -118,7 +118,7 @@ function main() {
 
   // Martin (3 déc. 2026) : la page ne montre que les 14 derniers jours (2 semaines). Le robot passe chaque jour ;
   // le flux RSS garde tout l'historique.
-  const depuis = new Date(Date.now() - 14 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/St_Johns' });
+  const depuis = new Date(Date.now() - 14 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Halifax' });
   const semaine = retenus.filter((it) => it.date >= depuis);
 
   const block =

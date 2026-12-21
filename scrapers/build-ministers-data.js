@@ -15,8 +15,10 @@ function esc(s) {
 function main() {
   const data = JSON.parse(readFileSync(IN_PATH, 'utf-8'));
 
-  const rows = data.ministers
-    .map((m) => `  {name:'${esc(m.name)}', role:'${esc(m.role)}', party:'${m.party ?? ''}', roleEn:'${esc(m.roleEn)}'},`)
+  // La N.-É. ne publie aucun titre français : la page française montre le titre officiel anglais,
+  // tel quel, plutôt qu'un blanc. Le ou la première ministre d'abord.
+  const rows = [...data.ministers].sort((a, b) => Number(b.premier) - Number(a.premier))
+    .map((m) => `  {name:'${esc(m.name)}', role:'${esc(m.role ?? m.roleEn)}', party:'${m.party ?? ''}', roleEn:'${esc(m.roleEn)}'},`)
     .join('\n');
 
   const html = readFileSync(HTML_PATH, 'utf-8');
@@ -26,7 +28,7 @@ function main() {
     throw new Error(`Marqueurs MINISTERS_DATA_START/END introuvables dans ${HTML_PATH}`);
   }
 
-  const block = `${START_MARKER} — généré automatiquement par scrapers/build-ministers-data.js\n   à partir de data/ministers.json (voir scrapers/ministres.js). Scrapé en direct\n   depuis la liste du Cabinet sur novascotia.ca. Ne pas éditer\n   ce bloc à la main. */\nconst ministers = [\n${rows}\n];\n`;
+  const block = `${START_MARKER} — généré automatiquement par scrapers/build-ministers-data.js\n   à partir de data/ministers.json (voir scrapers/ministres.js). Scrapé en direct\n   depuis les profils de nslegislature.ca. Ne pas éditer\n   ce bloc à la main. */\nconst ministers = [\n${rows}\n];\n`;
 
   // `html.slice(endIdx)` (et non endIdx + END_MARKER.length) : on CONSERVE le
   // marqueur END, sinon on le supprimerait et la prochaine exécution planterait

@@ -52,7 +52,7 @@ const END_MARKER = '/* VOTES_DATA_END */';
 // Deux de ces trois partis n'existent pas ici, et les 20 sièges PC comme les 15 LIB n'y étaient
 // pas. Comme un seul parti réel (NPD) était reconnu, le calcul ne voyait jamais qu'un camp :
 // les 15 votes ressortaient « divisés 0 » alors que les 15 le sont. Les sigles viennent de
-// data/deputes.json, lu sur nslegislature.ca : PC 20, LIB 15, NPD 2, IND 3.
+// data/deputes.json, lu sur nslegislature.ca : PC 43, NPD 9, LIB 3, IND 1 (21 déc. 2026).
 const PARTIS = ['PC', 'LIB', 'NPD'];   // N.-É. : les partis. IND n'est pas un parti — trois
                                        // indépendant·e·s peuvent voter chacun·e de son côté sans
                                        // qu'aucune ligne ne soit cassée.
@@ -76,7 +76,7 @@ function voteDivise(nominal) {
 
 // Député·e·s arrivé·e·s en cours de législature, par élection partielle : identifiant → jour de
 // l'élection. Leur présence se compte à partir de là, pas du premier vote de la législature.
-// VIDE pour la 51e : les 40 sièges viennent de l'élection générale, aucune partielle depuis.
+// VIDE tant qu'aucune date officielle d'élection partielle de la 65e n'a été relevée.
 // Ne rien y mettre sans la date officielle, prise à Elections Nova Scotia.
 // (L'exemple qui vivait ici nommait une circonscription du Nouveau-Brunswick et citait assembly.ab.ca.)
 const ELU_LE = {};
@@ -110,7 +110,11 @@ function calculerPresences(out) {
     // Alberta (3 déc. 2026) : une personne arrivée par élection partielle a une fiche de l'Assemblée
     // plus récente (numéro plus haut) que toutes celles du premier jour de votes. Pour elle, le compte part
     // de son premier vote ; pour les autres, du premier vote de la législature.
-    const nouvelle = Number(id) > premiersIds;
+    // N.-É. (21 déc. 2026) : nos numéros sont ALPHABÉTIQUES jusqu'à 56 (première récolte), pas
+    // chronologiques : seul un numéro ajouté ensuite (57 et plus) peut être une nouvelle arrivée.
+    const nouvelle = Number(id) > Math.max(56, premiersIds);
+    if (!nouvelle && !ELU_LE[id] && (new Date(siens[0].date) - new Date(parDate[0].date)) > 60 * 864e5)
+      console.warn(`⚠ présence : la personne n° ${id} apparaît pour la première fois le ${siens[0].date} — élection partielle ? (ELU_LE)`);
     const depuis = ELU_LE[id] || (nouvelle ? siens[0].date : parDate[0].date);
     // Qui préside un vote ne vote pas : ce vote-là ne compte pas dans son dénominateur.
     // Sans ça, Jeff Dwyer tombait à 80 % pour trois votes qu'il avait présidés lui-même.
@@ -229,6 +233,7 @@ function main() {
       presidence: v.presidence ?? null,
       url: v.url,
       totals: v.totals,
+      ...(v.avertissement ? { avertissement: v.avertissement, avertissementEn: v.avertissementEn } : {}),
       nominal: {
         pour: toPairs(v.pour),
         contre: toPairs(v.contre),

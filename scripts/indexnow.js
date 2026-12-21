@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 
 const HOTE = 'dossiernovascotia.ca';
-const CLE = '2cf1958668951a633ccea5f6212122af';   // Nouvelle-Écosse : clé propre au site (17 déc. 2026), fichier 2cf1958668951a633ccea5f6212122af.txt à la racine.
+const CLE = '9954fd95ffdd8de03dd55a7fc4ca9dd8';   // Nouvelle-Écosse : clé propre au site (21 déc. 2026), fichier 9954fd95ffdd8de03dd55a7fc4ca9dd8.txt à la racine.
 // Elle etait restée celle de l'Alberta (7f57f0…), copiée avec le cadre, et son fichier manquait : IndexNow
 // aurait refusé chaque annonce.
 

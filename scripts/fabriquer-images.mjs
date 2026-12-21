@@ -114,7 +114,7 @@ try {
   if (polices.titre > 1124) throw new Error(`le titre déborde (${polices.titre} > 1124)`);
 
   await page.screenshot({ path: 'dossiernovascotia-partage.png' });
-  console.log('images faites : commun/ns.svg, nl-48/180/512.png, favicon.ico, dossiernovascotia-partage.png');
+  console.log('images faites : commun/ns.svg, ns-48/180/512.png, favicon.ico, dossiernovascotia-partage.png');
   console.log(`titre : le mot se termine à ${polices.titre} px sur 1124 de bord utile`);
 } finally {
   await navigateur.close();

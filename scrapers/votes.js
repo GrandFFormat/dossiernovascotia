@@ -236,7 +236,7 @@ async function main() {
     if (s.illisible) { rejetes.push(`${s.fichier} : séance jamais lue (la source a refusé ou échoué)`); continue; }
     for (const v of s.votes) {
       const raisons = [];
-      const notes = [];
+      const notes = [], notesEn = [];
       const camp = (noms) => noms.map((n) => {
         const d = trouver(n);
         if (!d) raisons.push(`« ${n} » ne se rattache à personne (ou à plusieurs)`);
@@ -250,6 +250,7 @@ async function main() {
       if (v.annonce && (v.pour.length !== v.annonce.pour || v.contre.length !== v.annonce.contre)) {
         // Publié quand même, avec le décompte du greffier : c'est lui qui fait foi. La carte le dit.
         notes.push(`Le Hansard nomme ${v.pour.length} pour et ${v.contre.length} contre, mais le greffier a compté ${v.annonce.pour} pour et ${v.annonce.contre} contre : un ou des noms manquent au compte rendu.`);
+        notesEn.push(`The Hansard names ${v.pour.length} yeas and ${v.contre.length} nays, but the Clerk counted ${v.annonce.pour} yeas and ${v.annonce.contre} nays: one or more names are missing from the record.`);
         avertissements.push(`${s.fichier} : noms ${v.pour.length}/${v.contre.length}, greffier ${v.annonce.pour}/${v.annonce.contre} — publié avec le décompte du greffier`);
       }
       numParSession[s.session] = (numParSession[s.session] || 0) + 1;
@@ -281,7 +282,7 @@ async function main() {
         pour,
         contre,
         abstentions: [],
-        ...(notes.length ? { avertissement: notes.join(' ') } : {}),
+        ...(notes.length ? { avertissement: notes.join(' '), avertissementEn: notesEn.join(' ') } : {}),
       });
     }
   }
