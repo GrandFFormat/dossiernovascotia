@@ -1,4 +1,491 @@
 {
- "verifieLe": null,
- "lois": []
+ "verifieLe": "2026-12-21",
+ "lois": [
+  {
+   "num": "57",
+   "sanction": "2026-09-18",
+   "chapitre": "SNS 2026, c. 13",
+   "fr": {
+    "titre": "Le 21 mars devient la Journée de la trisomie 21",
+    "texte": "La loi désigne le 21 mars de chaque année comme la Journée de la trisomie 21 en Nouvelle-Écosse."
+   },
+   "en": {
+    "titre": "March 21 becomes Down Syndrome Day",
+    "texte": "The Act names March 21 of every year as Down Syndrome Day in Nova Scotia."
+   },
+   "etapes": [
+    {
+     "date": "2026-09-18",
+     "fr": "la loi s’applique",
+     "en": "the Act applies"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Fall/c013.pdf"
+  },
+  {
+   "num": "186",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 6",
+   "fr": {
+    "titre": "La province aura un commissaire aux incendies",
+    "texte": "La ministre ou le ministre de la Gestion des urgences nomme un commissaire aux incendies, qui supervise aussi le Fire Marshal. Les municipalités et les services d’incendie doivent évaluer leur niveau de service selon les règlements. Une personne qui enfreint la loi risque jusqu’à 10 000 $ d’amende ou six mois de prison, une entreprise jusqu’à 100 000 $."
+   },
+   "en": {
+    "titre": "The province will have a Fire Commissioner",
+    "texte": "The Minister of Emergency Management names a Fire Commissioner, who also supervises the Fire Marshal. Municipalities and fire services must review their level of service, as the regulations require. A person who breaks the Act faces a fine of up to $10,000 or six months in jail, a corporation up to $100,000."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-09",
+     "fr": "le poste de commissaire et la surveillance des services d’incendie",
+     "en": "the Fire Commissioner and oversight of fire services"
+    },
+    {
+     "date": null,
+     "fr": "l’accréditation obligatoire des programmes de formation en incendie ; le gouvernement fixera la date par proclamation",
+     "en": "mandatory accreditation of fire training programs; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c006.pdf"
+  },
+  {
+   "num": "190",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 12",
+   "prive": true,
+   "fr": {
+    "titre": "Trois églises de Halifax réunissent leurs biens",
+    "texte": "Les fiduciaires de Fort Massey, de St. Andrew’s et de St. Matthew’s deviennent un seul organisme, les Trustees of Halifax United Church. Les biens, les dons et les legs des trois églises lui sont transférés, avec les conditions qui s’y rattachent déjà."
+   },
+   "en": {
+    "titre": "Three Halifax churches bring their property together",
+    "texte": "The trustees of Fort Massey, St. Andrew’s and St. Matthew’s become a single body, the Trustees of Halifax United Church. The property, gifts and bequests of the three churches move to it, with the conditions already attached to them."
+   },
+   "etapes": [
+    {
+     "date": "2026-07-01",
+     "fr": "les trois groupes de fiduciaires n’en font plus qu’un",
+     "en": "the three groups of trustees become one"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c012.pdf"
+  },
+  {
+   "num": "193",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 5",
+   "fr": {
+    "titre": "Éolien en mer, hydrogène et géothermie : de nouvelles règles pour l’énergie",
+    "texte": "La ministre ou le ministre de l’Énergie peut fixer des cibles d’électricité renouvelable et obliger un service public à acheter l’électricité produite en mer. Deux lois nouvelles suivront. La première impose aux projets d’énergie renouvelable en mer une redevance annuelle de 7 000 $ par mégawatt, sauf si un règlement fixe un autre montant. La seconde remplace la Loi sur les ressources pétrolières et couvre le pétrole, le gaz, l’hydrogène naturel, la géothermie et le stockage de carbone. Elle interdit la fracturation hydraulique, sauf autorisation prévue par la loi ou les règlements."
+   },
+   "en": {
+    "titre": "Offshore wind, hydrogen and geothermal: new rules for energy",
+    "texte": "The Minister of Energy can set renewable electricity targets and require a public utility to buy power produced offshore. Two new Acts will follow. The first charges offshore renewable energy projects an annual levy of $7,000 per megawatt, unless regulations set another amount. The second replaces the Petroleum Resources Act and covers oil, gas, natural hydrogen, geothermal heat and carbon storage. It bars hydraulic fracturing unless the Act or the regulations authorize it."
+   },
+   "etapes": [
+    {
+     "date": "2025-10-03",
+     "fr": "une précision à l’article 33 de la Loi sur l’électricité, appliquée rétroactivement",
+     "en": "a clarification to section 33 of the Electricity Act, applied retroactively"
+    },
+    {
+     "date": "2026-04-09",
+     "fr": "les cibles d’électricité renouvelable et l’achat de l’électricité produite en mer",
+     "en": "renewable electricity targets and the purchase of offshore power"
+    },
+    {
+     "date": null,
+     "fr": "la redevance sur l’énergie en mer et la loi sur les ressources du sous-sol ; le gouvernement fixera la date par proclamation",
+     "en": "the offshore energy levy and the subsurface resources Act; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c005.pdf"
+  },
+  {
+   "num": "196",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 8",
+   "fr": {
+    "titre": "Le gouvernement choisit la présidence du collège communautaire",
+    "texte": "La présidente ou le président du Nova Scotia Community College est maintenant nommé par le gouvernement, sur recommandation de la ministre ou du ministre du Travail, des Compétences et de l’Immigration. La sous-ministre ou le sous-ministre siège au conseil. La loi permet aussi de créer un institut des métiers spécialisés, avec un conseil dont les premiers membres sont nommés par la ou le ministre."
+   },
+   "en": {
+    "titre": "Government picks the head of the community college",
+    "texte": "The president of the Nova Scotia Community College is now appointed by government, on the recommendation of the Minister of Labour, Skills and Immigration. The deputy minister sits on the board. The Act also allows an Institute of Skilled Trades to be created, with a council whose first members are named by the Minister."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-09",
+     "fr": "la loi s’applique",
+     "en": "the Act applies"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c008.pdf"
+  },
+  {
+   "num": "198",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 3",
+   "fr": {
+    "titre": "Budget : 500 $ aux deux ans pour une auto électrique",
+    "texte": "Les propriétaires paient un prélèvement tous les deux ans avec le permis du véhicule : 500 $ pour un véhicule électrique, 250 $ pour un hybride. La taxe sur le capital des institutions financières est fixée à 6 %. La Commission des ponts Halifax-Dartmouth est dissoute et ses biens passent à Link Nova Scotia. Les produits de vapotage sans timbre provincial peuvent être saisis si la personne n’a pas de permis de grossiste."
+   },
+   "en": {
+    "titre": "Budget: $500 every two years for an electric car",
+    "texte": "Owners pay a levy every two years with the vehicle permit: $500 for an electric vehicle, $250 for a hybrid. The capital tax on financial institutions is set at 6%. The Halifax-Dartmouth Bridge Commission is dissolved and its property goes to Link Nova Scotia. Vaping products without a provincial stamp can be seized if the person has no wholesale permit."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-01",
+     "fr": "les règles sur les produits de vapotage",
+     "en": "the vaping product rules"
+    },
+    {
+     "date": "2026-04-09",
+     "fr": "la plupart des autres mesures",
+     "en": "most of the other measures"
+    },
+    {
+     "date": "2026-04-23",
+     "fr": "l’inspection des viandes",
+     "en": "meat inspection"
+    },
+    {
+     "date": "2026-05-01",
+     "fr": "la Commission des ponts est dissoute",
+     "en": "the Bridge Commission is dissolved"
+    },
+    {
+     "date": "2026-07-28",
+     "fr": "les avis d’assurance par voie électronique, avec le consentement de la personne",
+     "en": "insurance notices sent electronically, with the person’s consent"
+    },
+    {
+     "date": "2026-08-06",
+     "fr": "la pénalité liée à la taxe des non-résidentes et non-résidents",
+     "en": "the penalty tied to the non-resident tax"
+    },
+    {
+     "date": "2026-09-03",
+     "fr": "le crédit d’impôt à l’investissement, prolongé jusqu’à la fin de 2035",
+     "en": "the investment tax credit, extended to the end of 2035"
+    },
+    {
+     "date": "2026-10-01",
+     "fr": "le prélèvement sur les véhicules électriques et hybrides",
+     "en": "the levy on electric and hybrid vehicles"
+    },
+    {
+     "date": "2026-11-01",
+     "fr": "la taxe de 6 % sur le capital, pour les années d’imposition qui finissent à partir de ce jour",
+     "en": "the 6% capital tax, for taxation years ending on or after that day"
+    },
+    {
+     "date": null,
+     "fr": "d’autres articles, dont ceux sur les droits d’entrée dans les parcs et les baux miniers ; le gouvernement fixera la date par proclamation",
+     "en": "other sections, including those on park entry fees and mining leases; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c003.pdf"
+  },
+  {
+   "num": "200",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 7",
+   "fr": {
+    "titre": "Cannabis illégal : des amendes d’au moins 10 000 $",
+    "texte": "Vendre du cannabis illégalement coûte de 10 000 $ à 25 000 $. Annoncer une vente non autorisée aussi. Une ou un propriétaire qui laisse servir son local à la vente illégale s’expose à une amende de 5 000 $ à 25 000 $. Le tribunal peut descendre sous le minimum dans des circonstances exceptionnelles."
+   },
+   "en": {
+    "titre": "Illegal cannabis: fines of at least $10,000",
+    "texte": "Selling cannabis illegally costs $10,000 to $25,000. So does advertising an unauthorized sale. An owner who lets their premises be used for illegal sales faces a fine of $5,000 to $25,000. The court can go below the minimum in exceptional circumstances."
+   },
+   "etapes": [
+    {
+     "date": "2026-06-25",
+     "fr": "la loi s’applique, par proclamation",
+     "en": "the Act applies, by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c007.pdf"
+  },
+  {
+   "num": "201",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 4",
+   "fr": {
+    "titre": "Violence familiale : des ordonnances qui peuvent durer un an",
+    "texte": "Une ordonnance de protection d’urgence peut maintenant durer jusqu’à un an, au lieu de 30 jours. La Loi sur les travailleurs sociaux est abrogée et la profession relève de la loi commune aux professions de la santé. Plus tard, la province pourra offrir des services aux jeunes de 19 à 25 ans qui ont été pris en charge avant leurs 19 ans. L’interdiction de révéler l’identité d’un enfant visera aussi les réseaux sociaux."
+   },
+   "en": {
+    "titre": "Family violence: orders that can last a year",
+    "texte": "An emergency protection order can now last up to one year, instead of 30 days. The Social Workers Act is repealed and the profession falls under the Act shared by health professions. Later, the province will be able to offer services to people aged 19 to 25 who were in care before turning 19. The ban on revealing a child’s identity will also cover social media."
+   },
+   "etapes": [
+    {
+     "date": "2015-03-17",
+     "fr": "une correction à la Loi sur les services à l’enfance et à la famille, appliquée rétroactivement",
+     "en": "a correction to the Children and Family Services Act, applied retroactively"
+    },
+    {
+     "date": "2026-04-09",
+     "fr": "les ordonnances de protection et les règles sur le travail social",
+     "en": "protection orders and the social work rules"
+    },
+    {
+     "date": null,
+     "fr": "les services aux jeunes de 19 à 25 ans et la protection de l’identité des enfants ; le gouvernement fixera la date par proclamation",
+     "en": "services for people aged 19 to 25 and the protection of children’s identity; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c004.pdf"
+  },
+  {
+   "num": "203",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 10",
+   "fr": {
+    "titre": "Une 56e circonscription, autour de Chéticamp",
+    "texte": "La circonscription d’Inverness est divisée en deux. La nouvelle s’appelle Chéticamp–Margarees–Pleasant Bay et l’Assemblée passe de 55 à 56 sièges. La personne élue dans Inverness y reste. Le nouveau siège est considéré comme vacant dès l’entrée en vigueur."
+   },
+   "en": {
+    "titre": "A 56th electoral district, around Chéticamp",
+    "texte": "The district of Inverness is split in two. The new one is called Chéticamp–Margarees–Pleasant Bay and the House goes from 55 to 56 seats. The member elected in Inverness stays there. The new seat is treated as vacant from the day the Act takes effect."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-09",
+     "fr": "la loi s’applique",
+     "en": "the Act applies"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c010.pdf"
+  },
+  {
+   "num": "204",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 11",
+   "prive": true,
+   "fr": {
+    "titre": "Kentville : la règle de taxe du parc industriel est précisée",
+    "texte": "La règle de taxation du parc industriel régional de la vallée de l’Annapolis vise les propriétés classées industrielles ou manufacturières. L’entreposage, la transformation et l’emballage d’aliments en font partie."
+   },
+   "en": {
+    "titre": "Kentville: the industrial park tax rule is clarified",
+    "texte": "The tax rule for the Annapolis Valley Regional Industrial Park covers properties classed as industrial or manufacturing. Food storage, processing and packaging are included."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-09",
+     "fr": "la loi s’applique",
+     "en": "the Act applies"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c011.pdf"
+  },
+  {
+   "num": "205",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 9",
+   "fr": {
+    "titre": "Élections : plus de dépôt à payer pour se présenter",
+    "texte": "Le dépôt de candidature est aboli. Une candidate ou un candidat peut payer jusqu’à 5 000 $ de publicité par carte de crédit, avec l’accord de son agente ou agent officiel. Les défilés et les haut-parleurs en appui à une candidature sont interdits à moins de 50 mètres d’un bureau de vote. Les militaires hors de la province peuvent voter par Internet."
+   },
+   "en": {
+    "titre": "Elections: no more deposit to run",
+    "texte": "The nomination deposit is abolished. A candidate can pay up to $5,000 in advertising by credit card, with their official agent’s approval. Parades and loudspeakers in support of a candidate are banned within 50 metres of a polling station. Military members outside the province can vote online."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-09",
+     "fr": "la plupart des mesures",
+     "en": "most of the measures"
+    },
+    {
+     "date": null,
+     "fr": "la liste électronique quotidienne des personnes qui ont voté ; le gouvernement fixera la date par proclamation",
+     "en": "the daily electronic list of people who have voted; government will set the date by proclamation"
+    },
+    {
+     "date": null,
+     "fr": "à la dissolution de l’Assemblée, il faudra avoir 18 ans et la citoyenneté canadienne pour siéger",
+     "en": "when the House is dissolved, members will have to be 18 and Canadian citizens"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c009.pdf"
+  },
+  {
+   "num": "212",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 1",
+   "fr": {
+    "titre": "Logement : la province peut imposer des travaux à Halifax",
+    "texte": "La ou le ministre peut modifier la zone desservie par l’aqueduc et les égouts de Halifax. La province peut aussi ordonner à la municipalité de bâtir ces réseaux. Si elle fait les travaux à sa place, la municipalité ne paie rien pendant les 12 premiers mois. Les personnes nouvellement élues aux conseils municipaux devront suivre une formation."
+   },
+   "en": {
+    "titre": "Housing: the province can order work in Halifax",
+    "texte": "The Minister can change the area served by Halifax’s water and sewer systems. The province can also order the municipality to build them. If the province does the work instead, the municipality pays nothing for the first 12 months. Newly elected municipal councillors will have to take training."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-09",
+     "fr": "la plupart des mesures, dont la zone de services de Halifax",
+     "en": "most of the measures, including Halifax’s service area"
+    },
+    {
+     "date": "2026-07-14",
+     "fr": "les ordres de construire des aqueducs et des égouts",
+     "en": "orders to build water and sewer systems"
+    },
+    {
+     "date": null,
+     "fr": "la formation obligatoire des nouveaux conseils municipaux ; le gouvernement fixera la date par proclamation",
+     "en": "mandatory training for new councillors; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c001.pdf"
+  },
+  {
+   "num": "247",
+   "sanction": "2026-04-09",
+   "chapitre": "SNS 2026, c. 2",
+   "fr": {
+    "titre": "Le budget 2026-2027 des ministères est autorisé",
+    "texte": "La loi autorise les dépenses de l’année. Les plus gros montants vont à la Santé, avec 6 714 896 000 $, puis à l’Éducation, avec 2 343 767 000 $. Le service de la dette compte pour 1 030 107 000 $. Le gouvernement peut emprunter jusqu’à 3 400 000 000 $."
+   },
+   "en": {
+    "titre": "Department budgets for 2026-27 are approved",
+    "texte": "The Act authorizes the year’s spending. The largest amounts include $6,714,896,000 for Health and $2,343,767,000 for Education. Debt servicing accounts for $1,030,107,000. Government can borrow up to $3,400,000,000."
+   },
+   "etapes": [
+    {
+     "date": "2026-04-01",
+     "fr": "les ministères peuvent dépenser les sommes votées",
+     "en": "departments can spend the amounts voted"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Spring/c002.pdf"
+  },
+  {
+   "num": "253",
+   "sanction": "2026-09-18",
+   "chapitre": "SNS 2026, c. 16",
+   "fr": {
+    "titre": "Peggy’s Cove, pêche, copropriétés : une loi qui touche à tout",
+    "texte": "Dans une copropriété, une petite rénovation des parties communes demande maintenant l’accord des propriétaires de 66 ⅔ % de ces parties. Une rénovation importante en demande 80 %. Plus tard, la commission de Peggy’s Cove sera dissoute et le secteur relèvera de Halifax. Les règles du permis de pêche récréative passeront dans la loi sur les pêches."
+   },
+   "en": {
+    "titre": "Peggy’s Cove, fishing, condos: an Act that touches everything",
+    "texte": "In a condominium, a small renovation of the common elements now needs the approval of owners holding 66 ⅔% of them. A substantial one needs 80%. Later, the Peggy’s Cove Commission will be dissolved and the area will fall under Halifax. Recreational fishing licence rules will move into the fisheries Act."
+   },
+   "etapes": [
+    {
+     "date": "2026-09-18",
+     "fr": "les votes en copropriété et plusieurs changements de responsabilité entre ministères",
+     "en": "condominium votes and several shifts of responsibility between departments"
+    },
+    {
+     "date": null,
+     "fr": "Peggy’s Cove, la pêche récréative, les archives, les services vétérinaires pour le bétail et la sécurité technique ; le gouvernement fixera la date par proclamation",
+     "en": "Peggy’s Cove, recreational fishing, government records, livestock veterinary services and technical safety; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Fall/c016.pdf"
+  },
+  {
+   "num": "256",
+   "sanction": "2026-09-18",
+   "chapitre": "SNS 2026, c. 17",
+   "fr": {
+    "titre": "Les pourboires appartiendront au personnel",
+    "texte": "Un pourboire sera la propriété de la personne qui le reçoit. L’employeur pourra le retenir seulement pour le partager entre les membres du personnel. Il devra afficher les règles du partage. Il n’aura droit à une part que s’il fait régulièrement le même travail. Le seuil hebdomadaire de 48 heures inscrit à l’article 40 du Code passe à 44 heures."
+   },
+   "en": {
+    "titre": "Tips will belong to workers",
+    "texte": "A tip will be the property of the employee who receives it. The employer will be able to withhold it only to share it among employees. The rules for sharing must be posted. The employer gets a share only by regularly doing the same work. The 48-hour weekly threshold in section 40 of the Code drops to 44 hours."
+   },
+   "etapes": [
+    {
+     "date": "2027-04-01",
+     "fr": "les pourboires et le seuil de 44 heures",
+     "en": "tips and the 44-hour threshold"
+    },
+    {
+     "date": null,
+     "fr": "la responsabilité des administratrices et administrateurs pour la paye impayée ; le gouvernement fixera la date par proclamation",
+     "en": "directors’ liability for unpaid pay; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Fall/c017.pdf"
+  },
+  {
+   "num": "263",
+   "sanction": "2026-09-18",
+   "chapitre": "SNS 2026, c. 14",
+   "fr": {
+    "titre": "Nova Scotia Power : ses revenus liés à sa performance ?",
+    "texte": "La Régie de l’énergie doit ouvrir une enquête dans les 30 jours pour voir si les revenus de Nova Scotia Power devraient dépendre de résultats, comme la fiabilité, le prix ou le service. Elle remettra ses recommandations à la ou au ministre de l’Énergie, qui devra les publier dans les 60 jours, sauf les renseignements confidentiels."
+   },
+   "en": {
+    "titre": "Nova Scotia Power: should its revenue depend on performance?",
+    "texte": "The Nova Scotia Energy Board must open a proceeding within 30 days to look at whether Nova Scotia Power’s revenue should depend on results, such as reliability, affordability or service. It will send recommendations to the Minister of Energy, who must publish them within 60 days, except for confidential information."
+   },
+   "etapes": [
+    {
+     "date": "2026-10-01",
+     "fr": "la loi s’applique et la Régie a 30 jours pour commencer",
+     "en": "the Act applies and the Board has 30 days to start"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Fall/c014.pdf"
+  },
+  {
+   "num": "269",
+   "sanction": "2026-09-18",
+   "chapitre": "SNS 2026, c. 15",
+   "fr": {
+    "titre": "Fausses images intimes créées par IA : un recours devant le tribunal",
+    "texte": "La loi vise maintenant les fausses images intimes, y compris celles créées par intelligence artificielle, ainsi que la menace d’en diffuser. Une personne peut retirer son consentement en tout temps. Dans le cas d’une vraie image, c’est à la personne accusée de l’avoir diffusée de prouver qu’il n’y avait pas d’attente raisonnable de vie privée. Il est aussi interdit de faire de fausses demandes au 911."
+   },
+   "en": {
+    "titre": "Fake intimate images made with AI: a remedy in court",
+    "texte": "The Act now covers fake intimate images, including those made with artificial intelligence, as well as threats to share them. A person can withdraw consent at any time. For a real image, the person accused of sharing it must prove there was no reasonable expectation of privacy. False 911 requests are also banned."
+   },
+   "etapes": [
+    {
+     "date": "2026-09-18",
+     "fr": "les images intimes et le 911",
+     "en": "intimate images and 911"
+    },
+    {
+     "date": null,
+     "fr": "le service d’agentes et agents de conservation, la dissolution des groupes inscrits comme terroristes, les couloirs d’ambulance aérienne et les lieux liés aux gangs ; le gouvernement fixera la date par proclamation",
+     "en": "the conservation officer service, the dissolution of groups listed as terrorist entities, air ambulance corridors and properties tied to gangs; government will set the date by proclamation"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Fall/c015.pdf"
+  },
+  {
+   "num": "274",
+   "sanction": "2026-09-18",
+   "chapitre": "SNS 2026, c. 18",
+   "prive": true,
+   "fr": {
+    "titre": "Lunenburg : la commission des incendies change de nom et de règles",
+    "texte": "La commission devient la Lunenburg Area Fire Commission. Les commissaires doivent avoir 18 ans, habiter le district représenté et y posséder une propriété. Le personnel municipal, les membres du conseil et les pompières et pompiers du district ne peuvent pas en faire partie. Les avis d’assemblée peuvent être publiés en ligne."
+   },
+   "en": {
+    "titre": "Lunenburg: the fire commission gets a new name and rules",
+    "texte": "The commission becomes the Lunenburg Area Fire Commission. Commissioners must be 18, live in the district they represent and own property there. Municipal staff, council members and firefighters serving in the district cannot sit on it. Meeting notices can be posted online."
+   },
+   "etapes": [
+    {
+     "date": "2026-09-18",
+     "fr": "la loi s’applique",
+     "en": "the Act applies"
+    }
+   ],
+   "source": "https://nslegislature.ca/sites/default/files/legc/PDFs/annual%20statutes/2026%20Fall/c018.pdf"
+  }
+ ]
 }
