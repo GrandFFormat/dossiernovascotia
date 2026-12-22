@@ -95,7 +95,7 @@ export function construirePagesProjets() {
     ...lire('data/site/ministers.json', []).map((m) => [norm(m.name), `/ministres/${slugMinistre(m.name)}`]),
     ...lire('data/site/chefsOpposition.json', []).map((c) => [norm(c.name), `/deputes/${slugMinistre(c.name)}`]),
   ]);
-  const partiesDuNom = (sponsor) => String(sponsor ?? '').split(' — ')[0].split(',').map((x) => x.trim()).filter(Boolean);
+  const partiesDuNom = (sponsor) => String(sponsor ?? '').split(' — ')[0].replace(/\bHon\.\s*/, '').split(',').map((x) => x.trim()).filter(Boolean);
   const ficheDuParrain = (sponsor) => {
     const p = partiesDuNom(sponsor);
     return p.length >= 2 ? fiches.get(norm(p.at(-1) + p[0])) ?? null : null;

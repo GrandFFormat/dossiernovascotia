@@ -32,7 +32,9 @@ const END_MARKER = '/* BILLS_DATA_END */';
 function shortSponsorName(raw) {
   if (!raw) return null;
   const [namePart] = raw.split('—');
-  const trimmed = namePart.trim();
+  // N.-É. : « Houston, Hon. Tim ». Le titre au milieu empêchait la jonction avec les député·e·s : les
+  // fiches de ministre disaient toutes « Aucun projet de loi parrainé » (22 déc. 2026).
+  const trimmed = namePart.trim().replace(/\bHon\.\s*/, '');
   const match = trimmed.match(/^([^,]+),\s*(.+)$/); // "Nom, Prénom" -> "Prénom Nom"
   return match ? `${match[2]} ${match[1]}` : trimmed;
 }
