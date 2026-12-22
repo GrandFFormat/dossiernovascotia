@@ -162,7 +162,7 @@ function renderArchivesNote(){
 /* ---------------- I18N ---------------- */
 const translations = {
   fr: {
-    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois de la Nouvelle-Écosse",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi de la Nouvelle-Écosse sanctionnée depuis mars 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
+    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois de la Nouvelle-Écosse",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi de la Nouvelle-Écosse sanctionnée en 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
     'nav.close':"Fermer",'nav.villes':"Villes",'nav.rtv':"Représentez votre ville",'nav.apercu':"Aperçu",'nav.ministres':"Ministres",'nav.projets':"Projets de loi",
     'nav.votes':"Votes",'nav.quoideneuf':"Quoi de neuf",'nav.compte':"Compte & à propos",'nav.trouve':"Trouvez votre député",
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.petitions':"Pétitions",'nav.apropos':"D'où viennent ces données",
@@ -199,7 +199,7 @@ const translations = {
     'footer.source':"Code source",
   },
   en: {
-    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Nova Scotia's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Nova Scotia law given Royal Assent since March 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
+    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Nova Scotia's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Nova Scotia law given Royal Assent in 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
     'signales.avis':"<b>No online petitions in Nova Scotia.</b> The Assembly only accepts paper petitions, tabled by an MLA. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
     'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
@@ -468,14 +468,14 @@ const translations = {
     'benevoles.reddit.h':"The easiest: r/DossierCanada",
     'benevoles.reddit.p':"On <a href=\"https://www.reddit.com/r/DossierCanada/\" target=\"_blank\" rel=\"noopener\">r/DossierCanada</a>, you can ask a question about a bill, report an error in a summary or propose your own summary. A Reddit account is all you need.",
     'benevoles.autres.h':"Other ways to get involved",
-    'benevoles.autres.1':"<b>Your city</b>: raise your hand on the <a href=\"/en/represente-ta-ville\">Represent your city</a> page so we cover your city council.",
+    'benevoles.autres.1':"<b>Your city</b>: raise your hand on the <a href=\"/en/represent-your-city\">Represent your city</a> page so we cover your city council.",
     'benevoles.autres.2':"<b>Spread the word</b>: every bill has a Share button. Send it to someone it affects.",
     'saut.contenu':"Skip to content",
     'legend.s1':"First reading",
     'legend.s2':"Second reading & committee",
     'legend.s3':"Third reading / Assent",
     'benevoles.1.h':"Pick a bill",
-    'benevoles.1.p':"Choose a bill you care about from the <a href=\"/en/projets-de-loi\">list of bills</a> and read its official text.",
+    'benevoles.1.p':"Choose a bill you care about from the <a href=\"/en/bills\">list of bills</a> and read its official text.",
     'benevoles.2.h':"Make a post on r/DossierCanada",
     'benevoles.2.p':"Put the province and the bill number in the title, for example “Nova Scotia – Bill 12”. In the post, write your summary or correction in a few short bullet points. Say what the bill changes and who it affects, without saying whether it is a good idea.",
     'benevoles.3.h':"We check it, then publish it",
@@ -614,10 +614,21 @@ function arriveeParHistorique(){
 // mène à la bonne jumelle au lieu de traduire sur place. cheminFr() : le chemin sans /en, pour tout
 // ce qui lit l'adresse (vue, projet ouvert, législature).
 const PAGE_EN = /^\/en(\/|$)/.test(location.pathname);
-function cheminFr(){ return location.pathname.replace(/^\/en(?=\/|$)/, '') || '/'; }
+// Les adresses anglaises ont leurs mots anglais (/en/new-laws). Même table que scripts/adresses-en.js.
+const SEGMENTS_EN = { 'nouvelles-lois':'new-laws', 'projets-de-loi':'bills', 'ministres':'ministers', 'deputes':'mlas', 'lexique':'glossary', 'regles':'rules', 'benevoles':'volunteers', 'represente-ta-ville':'represent-your-city' };
+const SEGMENTS_FR = Object.fromEntries(Object.entries(SEGMENTS_EN).map(([fr, en]) => [en, fr]));
+// « /en/bills/3-65-1 » → « /projets-de-loi/3-65-1 », et l'inverse.
+function versCheminFr(chemin){
+  if(!/^\/en(\/|$)/.test(chemin)) return chemin;
+  return chemin.replace(/^\/en(?=\/|$)/, '').replace(/^\/([^/.]+)/, (tout, s) => SEGMENTS_FR[s] ? '/' + SEGMENTS_FR[s] : tout) || '/';
+}
+function versCheminEn(chemin){
+  return chemin === '/' ? '/en/' : '/en' + chemin.replace(/^\/([^/.]+)/, (tout, s) => SEGMENTS_EN[s] ? '/' + SEGMENTS_EN[s] : tout);
+}
+function cheminFr(){ return versCheminFr(location.pathname); }
 function aUneJumelle(chemin){
   const p = String(chemin).replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
-  return /^\/(ministres|projets-de-loi|votes|archives|represente-ta-ville|lexique|regles|benevoles|sources)?$/.test(p) || /^\/(ministres|projets-de-loi|deputes)\/[^/]+$/.test(p);
+  return /^\/(ministres|projets-de-loi|votes|nouvelles-lois|archives|represente-ta-ville|lexique|regles|benevoles|sources)?$/.test(p) || /^\/(ministres|projets-de-loi|deputes)\/[^/]+$/.test(p);
 }
 // L'adresse de cette page dans l'autre langue, ou null si elle n'a pas de jumelle.
 function adresseDansLaLangue(lang){
@@ -625,7 +636,7 @@ function adresseDansLaLangue(lang){
   if(!aUneJumelle(p) || document.getElementById('view-introuvable')) return null;
   const url = new URL(location.href);
   url.searchParams.delete('lang');
-  url.pathname = lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p;
+  url.pathname = lang === 'en' ? versCheminEn(p) : p;
   return url.pathname + url.search + url.hash;
 }
 function langueDeDepart(){
@@ -673,10 +684,10 @@ function lienDansLaLangue(e){
   // N.-B. : en anglais, un lien vers une page qui a sa jumelle mène à la jumelle (/en/…) ; en
   // français, un lien vers /en/… mène à la page française.
   if(currentLang === 'en'){
-    if(!versEn && aUneJumelle(url.pathname)){ url.pathname = url.pathname === '/' ? '/en/' : '/en' + url.pathname; url.searchParams.delete('lang'); }
+    if(!versEn && aUneJumelle(url.pathname)){ url.pathname = versCheminEn(url.pathname); url.searchParams.delete('lang'); }
     else if(!versEn) url.searchParams.set('lang', 'en');
   }else{
-    if(versEn) url.pathname = url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+    if(versEn) url.pathname = versCheminFr(url.pathname);
     url.searchParams.delete('lang');
   }
   if(url.href !== avant) a.href = url.href;
@@ -808,7 +819,7 @@ function applyLanguage(){
   const rtv = document.getElementById('lienRtv');
   // Depuis le 9 novembre 2026, DossierNovaScotia a SA page : la pastille et le pied de page
   // n'envoient plus sur dossierquebec.ca, qui montrait une liste de villes québécoises.
-  for(const a of [rtv, ...document.querySelectorAll('.lienRtv')]) if(a) a.href = (currentLang === 'en' ? '/en' : '') + '/represente-ta-ville';
+  for(const a of [rtv, ...document.querySelectorAll('.lienRtv')]) if(a) a.href = currentLang === 'en' ? '/en/represent-your-city' : '/represente-ta-ville';
   // L'infobulle de la bascule de thème suit la langue elle aussi.
   if(typeof appliquerTheme === 'function') appliquerTheme();
 }
@@ -6262,7 +6273,7 @@ function nbSuivisDecorer(){
 // « Les projets les plus consultés » de l'accueil. Aucun témoin et rien sur la personne : un total
 // par projet et par jour. Une fois par projet et par onglet ; ni le site en local ni les robots.
 (function compterVueProjet(){
-  const m = location.pathname.match(/^(?:\/en)?\/projets-de-loi\/(\d{1,3})-(\d{2})-(\d)(?:\.html)?\/?$/);
+  const m = cheminFr().match(/^\/projets-de-loi\/(\d{1,3})-(\d{2})-(\d)(?:\.html)?\/?$/);
   if(!m) return;
   if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   if(navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(navigator.userAgent)) return;

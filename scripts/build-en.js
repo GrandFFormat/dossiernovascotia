@@ -3,7 +3,7 @@
 // Avant, l'anglais n'existait que dans le navigateur : ?lang=en servait la page française, que
 // commun/dq.js traduisait après coup. Google ne voyait donc qu'une page, en français, alors qu'au
 // Alberta deux recherches sur trois se font en anglais. Chaque page publique a maintenant
-// sa jumelle anglaise écrite dans le HTML : /en/projets-de-loi/14-61-3, /en/ministres/susan-holt…
+// sa jumelle anglaise écrite dans le HTML : /en/bills/14-65-1, /en/ministers/tim-houston…
 // avec son titre, sa description, son <html lang="en">, son canonical et ses liens vers /en/.
 // Les deux versions se désignent l'une l'autre (hreflang fr-CA, en-CA, x-default = français).
 //
@@ -20,13 +20,13 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node
 import { dirname } from 'node:path';
 import * as cheerio from 'cheerio';
 import { PAGES_EN } from './pages-en.js';
+import { SEGMENTS_EN, enAnglais, corrigerAdresses } from './adresses-en.js';
 
 const SITE = 'https://dossiernovascotia.ca';
 const DOSSIER = 'en';
 
 // « index.html » → « / », « ministres/susan-holt.html » → « /ministres/susan-holt ».
 const cheminDe = (fichier) => (fichier === 'index.html' ? '/' : `/${fichier.replace(/\.html$/, '')}`);
-const enAnglais = (chemin) => (chemin === '/' ? '/en/' : `/en${chemin}`);
 
 // Le dictionnaire anglais de commun/dq.js : `const translations = { fr: {…}, en: {…} };`. On lit
 // l'objet en comptant les accolades hors des chaînes, puis on l'évalue (c'est notre propre code).
@@ -56,6 +56,9 @@ const NOMS_EN = {
 
 export function construirePagesAnglaises() {
   const en = dictionnaireAnglais();
+  // La table des adresses de commun/dq.js doit être la même que celle de scripts/adresses-en.js.
+  const table = readFileSync('commun/dq.js', 'utf8').match(/const SEGMENTS_EN = (\{[^}]*\});/);
+  if (!table || JSON.stringify(new Function(`return ${table[1]}`)()) !== JSON.stringify(SEGMENTS_EN)) throw new Error('build-en : SEGMENTS_EN diffère entre commun/dq.js et scripts/adresses-en.js');
   const chemins = new Set([...PAGES_EN.keys()].map(cheminDe));
   // Un lien interne mène à la version anglaise quand elle existe ; sinon il garde ?lang=en (Mon dossier…).
   const lienAnglais = (href) => {
@@ -144,9 +147,9 @@ export function construirePagesAnglaises() {
     // Les liens internes mènent aux pages anglaises.
     $('a[href]').each((_, e) => { const h = $(e).attr('href'); const n2 = lienAnglais(h); if (n2 !== h) $(e).attr('href', n2); });
 
-    const sortie = `${DOSSIER}/${fichier}`;
+    const sortie = fichier === 'index.html' ? `${DOSSIER}/index.html` : `${enAnglais(chemin).slice(1)}.html`;
     mkdirSync(dirname(sortie), { recursive: true });
-    let html = $.html();
+    let html = corrigerAdresses($.html());
     // Garde-fous : un seul <h1>, la bonne langue, le bon canonical.
     if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`build-en : ${sortie} n'a pas exactement un <h1>`);
     if (!html.includes(`<link rel="canonical" href="${urlEn}">`)) throw new Error(`build-en : canonical manquant sur ${sortie}`);

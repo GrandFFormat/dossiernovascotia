@@ -78,7 +78,7 @@ jobs:
       # anti-corruption a cassé — auquel cas l'étape ci-dessus a déjà échoué et le commit est sauté.
       #
       # `git add -A` et pas `git add -u` : un projet de loi déposé la veille crée des fichiers NEUFS
-      # (projets-de-loi/N-65-1.html, en/projets-de-loi/N-65-1.html). Vercel ne construit rien pour ce
+      # (projets-de-loi/N-65-1.html, en/bills/N-65-1.html). Vercel ne construit rien pour ce
       # dépôt : une page non commitée n'existe pas en ligne, et elle serait quand même annoncée dans
       # sitemap.xml, donc un 404 offert à Google.
       - name: Committer et pousser s'il y a des changements

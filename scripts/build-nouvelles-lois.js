@@ -64,13 +64,9 @@ function carte(l, b, jour) {
 // ce qu'on devine de son intention. L'Assemblée ne publie aucun classement par sujet, alors
 // la page dit que celui-ci vient de nous. Un numéro absent des listes sort sans sujet et
 // garde le gris : on n'invente pas un groupe pour le remplir.
-const SUJETS = {
-  justice: { nums: [205], fr: "Justice et sécurité", en: "Justice and safety" },
-  sante: { nums: [208, 219], fr: "Santé et travail", en: "Health and work" },
-  terre: { nums: [215, 217], fr: "Terre, énergie et recherche", en: "Land, energy and research" },
-  commerce: { nums: [216], fr: "Commerce et consommation", en: "Business and consumers" },
-  argent: { nums: [218], fr: "Argent public et démocratie", en: "Public money and democracy" },
-};
+// Vide en Nouvelle-Écosse : la liste reprise de Terre-Neuve collait ses sujets à d'autres projets
+// portant les mêmes numéros (retirée le 21 déc. 2026). La note sur les couleurs sort avec les sujets.
+const SUJETS = {};
 function sujet(num) {
   const n = Number(num);
   for (const [cle, v] of Object.entries(SUJETS)) if (v.nums.includes(n)) return { cle, ...v };
@@ -108,10 +104,10 @@ function aLEtude(bills) {
       <p class="nl-etude-note">${deux(
         "Déposés à l'Assemblée, pas encore adoptés. Les lois qui suivent, elles, sont sanctionnées.",
         'Introduced in the Assembly, not yet passed. The laws below have received Royal Assent.')}</p>
-      <p class="nl-etude-note nl-etude-note2">${deux(
+${liste.some((b) => sujet(b.num)) ? `      <p class="nl-etude-note nl-etude-note2">${deux(
         'Les couleurs regroupent les projets par sujet, selon la loi que chacun crée ou modifie. Ce classement est le nôtre, pas celui de l’Assemblée.',
         'The colours group the bills by subject, based on the act each one creates or amends. This grouping is ours, not the Assembly’s.')}</p>
-      <div class="nl-etude-liste">
+` : ''}      <div class="nl-etude-liste">
 ${liste.map((b) => {
       const fiche = `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`;
       const su = sujet(b.num);

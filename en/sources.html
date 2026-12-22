@@ -143,7 +143,7 @@
       </summary>
       <ul>
         <!-- Nouvelle-Écosse : aucun volet de ville pour l'instant. -->
-        <li class="villes-rtv"><a id="lienRtv" href="/en/represente-ta-ville">+ <span data-i18n="nav.rtv">Represent your city</span></a></li>
+        <li class="villes-rtv"><a id="lienRtv" href="/en/represent-your-city">+ <span data-i18n="nav.rtv">Represent your city</span></a></li>
       </ul>
     </details>
     <!-- Les volets municipaux (DossierVille) : un bouton « Villes » qui ouvre la liste.
@@ -162,19 +162,19 @@
     <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
          /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
     <a href="/en/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Overview</span></a>
-    <a href="/en/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministers</span></a>
-    <a href="/en/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Bills</span></a>
+    <a href="/en/ministers" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministers</span></a>
+    <a href="/en/bills" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Bills</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première -->
-    <a href="/en/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Law +</span></a>
-    <a href="/en/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Glossary</span></a>
+    <a href="/en/new-laws" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Law +</span></a>
+    <a href="/en/glossary" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Glossary</span></a>
     <a href="/mon-dossier?lang=en" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">My file</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
   </nav>
   <div class="header-ctrls">
-    <a class="lien-benevoles" href="/en/benevoles" aria-label="S’impliquer / Get involved" title="S’impliquer / Get involved"><img class="paix-clair" src="/commun/paix-plein.svg" alt="" width="21" height="22"><img class="paix-sombre" src="/commun/paix-contour.svg" alt="" width="21" height="22"></a>
+    <a class="lien-benevoles" href="/en/volunteers" aria-label="S’impliquer / Get involved" title="S’impliquer / Get involved"><img class="paix-clair" src="/commun/paix-plein.svg" alt="" width="21" height="22"><img class="paix-sombre" src="/commun/paix-contour.svg" alt="" width="21" height="22"></a>
     <div class="font-size-ctrl" id="fontSizeCtrl">
       <button id="fontMinus" aria-label="Smaller text">A−</button>
       <span id="fontPct">100%</span>
@@ -353,21 +353,21 @@ function goToFederal(evt){
 <footer>
   <nav class="footer-nav" aria-label="Plan du site">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
-    <a href="/en/ministres" data-i18n="nav.ministres">Ministers</a>
-    <a href="/en/projets-de-loi" data-i18n="nav.projets">Bills</a>
+    <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
+    <a href="/en/bills" data-i18n="nav.projets">Bills</a>
     <a href="/en/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/en/nouvelles-lois" data-i18n="fil.nouvelleslois">New laws</a>
-    <a href="/en/lexique" data-i18n="nav.lexique">Glossary</a>
+    <a href="/en/new-laws" data-i18n="fil.nouvelleslois">New laws</a>
+    <a href="/en/glossary" data-i18n="nav.lexique">Glossary</a>
     <a href="/en/sources" data-i18n="fil.bd">Site updates</a>
     <a href="/mon-dossier?lang=en" data-i18n="nav.mondossier">My file</a>
     <span class="footer-nav-villes"><span data-i18n="footer.villes">Cities:</span>
-      <a class="lienRtv" href="/en/represente-ta-ville">+ <span data-i18n="nav.rtv">Represent your city</span></a>
+      <a class="lienRtv" href="/en/represent-your-city">+ <span data-i18n="nav.rtv">Represent your city</span></a>
     </span>
   </nav>
   <div class="footer-inner">
   <span class="footer-left-line"><span id="footerLeft">Unofficial site — public data from Nova Scotia's House of Assembly ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
-    <a class="footer-gh" href="/en/regles" data-i18n="footer.regles">The rules</a>
+    <a class="footer-gh" href="/en/rules" data-i18n="footer.regles">The rules</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
     <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernovascotia" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
   </span>

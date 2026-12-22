@@ -232,12 +232,12 @@ const PAGES = [
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
-    // Les lois sanctionnées depuis mars 2026, mois par mois (14 déc. 2026, repris de DossierQuébec) :
+    // Les lois sanctionnées en 2026, mois par mois (14 déc. 2026, repris de DossierQuébec) :
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
     title: "Nouvelles lois de N.-É., mois par mois — DossierNovaScotia",
-    desc: "Chaque loi de la Nouvelle-Écosse sanctionnée depuis mars 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    desc: "Chaque loi de la Nouvelle-Écosse sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
@@ -811,7 +811,7 @@ const EN = {
   "/projets-de-loi": ["Nova Scotia bills — DossierNovaScotia", "Bills before Nova Scotia’s House of Assembly, with their actual stage, the date of each reading and a link to the official text on nslegislature.ca."],
   "/votes": ["Recorded divisions in Nova Scotia — DossierNovaScotia", "Recorded divisions of Nova Scotia’s House of Assembly: who voted for or against, MLA by MLA, without interpretation or verdict."],
   "/represente-ta-ville": ["Represent your city — DossierNovaScotia", "Put your city council’s decisions in plain language on DossierNovaScotia: how it works, what it costs, and the price for every Nova Scotia city."],
-  "/nouvelles-lois": ["New laws in Nova Scotia, month by month — DossierNovaScotia", "Every Nova Scotia law given Royal Assent since March 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/nouvelles-lois": ["New laws in Nova Scotia, month by month — DossierNovaScotia", "Every Nova Scotia law given Royal Assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
   "/lexique": ["House of Assembly glossary — DossierNovaScotia", "First reading, royal assent, recorded division: the vocabulary of Nova Scotia’s House of Assembly explained simply, with sources."],
   "/benevoles": ["Volunteers: bill summaries — DossierNovaScotia", "Help replace AI summaries of Nova Scotia bills with summaries written and reviewed by people, on r/DossierCanada."],
   "/regles": ["DossierNovaScotia’s sourcing rules — DossierNovaScotia", "DossierNovaScotia’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],

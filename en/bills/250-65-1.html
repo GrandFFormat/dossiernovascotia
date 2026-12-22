@@ -1,0 +1,746 @@
+<!DOCTYPE html><html lang="en"><head>
+<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
+     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+</script>
+<script src="/commun/consentement.js" defer=""></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* La langue, avant d'afficher quoi que ce soit — EXACTEMENT la décision de langueDeDepart
+   (commun/dq.js) : « ?lang=en » dans l'adresse, sinon le choix gardé dans dvq:langue (commun à
+   tout le site) ; en revenant par Précédent ou Suivant, le choix gardé passe avant l'adresse.
+   En anglais, la page reste cachée le temps que dq.js la traduise : 1,5 s au plus, même s'il
+   échoue. lang="en" n'est posé qu'au moment de traduire (dq.js) : si la traduction n'arrive pas,
+   la page française ne s'annonce pas en anglais.
+   Tout est dans une fonction : une variable globale ici entrerait en collision avec les
+   déclarations de dq.js et le ferait planter en entier. */
+(function(){
+  try{
+    var valide = function(l){ return l === 'en' || l === 'fr'; };
+    var gardee = null;
+    try{ gardee = localStorage.getItem('dvq:langue'); }catch(e){}
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var parHistorique = !!nav && nav.type === 'back_forward';
+    var choix = (parHistorique && valide(gardee)) ? gardee : (valide(q) ? q : gardee);
+    if(choix !== 'en') return;
+    var racine = document.documentElement;
+    racine.classList.add('dq-en');
+    setTimeout(function(){ racine.classList.add('dq-pret'); }, 1500);
+  }catch(e){}
+})();
+</script>
+<title>Bill 250 (N.S.): An Act to Expand the Colon Cancer Prevention Program — DossierNovaScotia</title>
+<meta name="description" content="Bill 250: Requires the Minister of Health and Wellness to expand the Colon Cancer Prevention Program. The program must cover all Nova Scotia residents aged 45…">
+<link rel="canonical" href="https://dossiernovascotia.ca/en/bills/250-65-1">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernovascotia.ca/projets-de-loi/250-65-1">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernovascotia.ca/en/bills/250-65-1">
+<link rel="alternate" hreflang="x-default" href="https://dossiernovascotia.ca/projets-de-loi/250-65-1">
+
+
+
+<!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
+     21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E4FC1">
+
+<!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DossierNovaScotia">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:title" content="Bill 250 (N.S.): An Act to Expand the Colon Cancer Prevention Program — DossierNovaScotia">
+<meta property="og:description" content="Bill 250: Requires the Minister of Health and Wellness to expand the Colon Cancer Prevention Program. The program must cover all Nova Scotia residents aged 45…">
+<meta property="og:url" content="https://dossiernovascotia.ca/en/bills/250-65-1">
+<meta property="og:image" content="https://dossiernovascotia.ca/dossiernovascotia-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DossierNovaScotia — veille citoyenne de l’Assemblée législative de la Nouvelle-Écosse">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bill 250 (N.S.): An Act to Expand the Colon Cancer Prevention Program — DossierNovaScotia">
+<meta name="twitter:description" content="Bill 250: Requires the Minister of Health and Wellness to expand the Colon Cancer Prevention Program. The program must cover all Nova Scotia residents aged 45…">
+<meta name="twitter:image" content="https://dossiernovascotia.ca/dossiernovascotia-partage.png">
+
+<link rel="icon" type="image/svg+xml" href="/commun/ns.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/ns-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/ns-512.png">
+<link rel="apple-touch-icon" href="/commun/ns-512.png">
+
+<!-- Données structurées (aide Google à comprendre le site) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dossiernovascotia.ca/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bills",
+          "item": "https://dossiernovascotia.ca/en/bills"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bill 250",
+          "item": "https://dossiernovascotia.ca/en/bills/250-65-1"
+        }
+      ]
+    },
+    {
+      "@type": "Legislation",
+      "name": "An Act to Expand the Colon Cancer Prevention Program",
+      "alternateName": "Bill 250",
+      "legislationIdentifier": "65-1-250",
+      "legislationJurisdiction": "Nova Scotia",
+      "legislationType": "Private Member's Bill",
+      "inLanguage": "en-CA",
+      "legislationDate": "2026-03-26",
+      "author": {
+        "@type": "Person",
+        "name": "Iain Rankin"
+      },
+      "sameAs": "https://nslegislature.ca/legc/bills/65th_1st/1st_read/b250.htm",
+      "url": "https://dossiernovascotia.ca/en/bills/250-65-1"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/commun/dq.css">
+<!-- Le design de la Nouvelle-Écosse (ns.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/ns.css">
+</head>
+<body data-page="projets" data-donnees="bills,deputesRaw,stats" class="lang-en">
+<a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Skip to content</a>
+
+<!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
+     données par renderTicker() (appelé une fois les datasets chargés). -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-text" id="tickerA">● DossierNovaScotia — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNovaScotia — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div id="dq-topbar">
+<header class="top">
+  <div class="brand">
+    <div class="brand-text" role="button" tabindex="0" aria-label="Back to the overview" onclick="goToTab('apercu')">
+      <!-- Volontairement un div, et non un titre de niveau 1 : le nom du site se
+           répète sur chaque page, alors que le titre de niveau 1 doit annoncer
+           le sujet de LA page. C'est le titre de une de la vue active qui joue
+           ce rôle, et le générateur de pages de section s'en assure.
+           (Pas de balise écrite en toutes lettres dans ce commentaire : elle
+           fausserait les outils qui comptent les titres à l'expression
+           régulière.) -->
+      <div class="brand-title">Dossier<span class="brand-blue">Nova Scotia</span></div>
+      <p>Qui siège, qui légifère, qui vote quoi</p>
+    </div>
+    <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
+         Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+      <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
+    </a>
+    <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
+         7 novembre. Deux raisons de la ramener ici : ce menu ne mène pas à une section du site
+         mais à d'AUTRES sites, et dans la barre il vivait à l'intérieur d'un conteneur qui défile
+         (nav.tabs, overflow-x:auto). Or overflow-x:auto force overflow-y:auto : le panneau qui
+         descend sous la barre était découpé, donc invisible, et son débordement faisait
+         apparaître une barre de défilement grise en travers des onglets. Hors de la barre, le
+         conflit n'existe pas. -->
+    <details class="villes-menu" id="villesMenu">
+      <summary class="city-flip nav-villes" title="City sections" aria-label="City sections">
+        <span data-i18n="nav.villes">Cities</span>
+      </summary>
+      <ul>
+        <!-- Nouvelle-Écosse : aucun volet de ville pour l'instant. -->
+        <li class="villes-rtv"><a id="lienRtv" href="/en/represent-your-city">+ <span data-i18n="nav.rtv">Represent your city</span></a></li>
+      </ul>
+    </details>
+    <!-- Les volets municipaux (DossierVille) : un bouton « Villes » qui ouvre la liste.
+         Vrais liens <a href> : le clavier, le clic du milieu et « ouvrir dans un
+         nouvel onglet » fonctionnent sans une ligne de code. La barre oblique finale
+         est OBLIGATOIRE — sans elle, les chemins relatifs du volet (assets/, data/)
+         se résolvent depuis la racine du site. Plus de rel="nofollow" depuis le
+         21 sept. 2026 : les volets sont ouverts aux moteurs de recherche. Le chemin dit /quebec/ : c'est la
+         liste, sous « Villes », qui dit qu'il s'agit de la ville. -->
+  </div>
+  <!-- Nav DANS la ligne du header (maquette : logo | menu | contrôles sur
+       UNE seule rangée). Sur mobile, le nav devient le panneau plein écran
+       du hamburger (position:fixed), peu importe où il vit dans le DOM. -->
+  <nav class="tabs">
+    <div class="close-menu" id="closeMenuBtn"><span data-i18n="nav.close">Close</span> ✕</div>
+    <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
+         /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
+    <a href="/en/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Overview</span></a>
+    <a href="/en/ministers" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministers</span></a>
+    <a class="active" aria-current="page" href="/en/bills" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Bills</span></a>
+    <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
+         loi, et /votes reste lié du pied de page et de la page des projets. -->
+    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première -->
+    <a href="/en/new-laws" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Law +</span></a>
+    <a href="/en/glossary" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Glossary</span></a>
+    <a href="/mon-dossier?lang=en" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">My file</span></a>
+    <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
+         pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
+  </nav>
+  <div class="header-ctrls">
+    <a class="lien-benevoles" href="/en/volunteers" aria-label="S’impliquer / Get involved" title="S’impliquer / Get involved"><img class="paix-clair" src="/commun/paix-plein.svg" alt="" width="21" height="22"><img class="paix-sombre" src="/commun/paix-contour.svg" alt="" width="21" height="22"></a>
+    <div class="font-size-ctrl" id="fontSizeCtrl">
+      <button id="fontMinus" aria-label="Smaller text">A−</button>
+      <span id="fontPct">100%</span>
+      <button id="fontPlus" aria-label="Larger text">A+</button>
+    </div>
+    <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
+         vient donc entièrement de aria-label, que le JS tient à jour. -->
+    <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+</div>
+
+<script>
+/* Bascule le bloc logo+menu en mode compact après un peu de défilement.
+   Hystérésis (80 vs 20) pour éviter le clignotement autour du seuil. */
+(function(){
+  var bar = document.getElementById('dq-topbar');
+  var compact = false;
+  function onScroll(){
+    var y = window.scrollY;
+    if(!compact && y > 80){ compact = true; bar.classList.add('compact'); }
+    else if(compact && y < 20){ compact = false; bar.classList.remove('compact'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+// Ouvre le site fédéral DossierCanada dans un nouvel onglet.
+function goToFederal(evt){
+  if(evt) evt.stopPropagation();
+  window.open('https://dossiercanada.ca/', '_blank', 'noopener');
+}
+// Feuille d'érable : flippe jaune ↔ rouge toutes les 20 secondes.
+(function(){
+  var leaf = document.getElementById('mapleFlip');
+  if(!leaf) return;
+  setInterval(function(){ leaf.classList.toggle('is-red'); }, 20000);
+})();
+
+// Menu « Villes » : compte les clics vers chaque volet municipal (événement
+// personnalisé Vercel Web Analytics — onglet « Events » du tableau de bord), et
+// referme le menu quand on clique ailleurs ou qu'on appuie sur Échap.
+(function(){
+  var menu = document.getElementById('villesMenu');
+  if(!menu) return;
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.va) window.va('event', { name: 'clic_icone_ville', data: { ville: a.getAttribute('href') } });
+    });
+  });
+  document.addEventListener('click', function(e){ if(menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+})();
+</script>
+
+<div class="app" id="contenu" tabindex="-1">
+
+  <!-- APERÇU -->
+  <section class="view active" id="view-projets">
+    <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/en/" data-i18n="fil.accueil">Home</a><span class="sep" aria-hidden="true">›</span><a href="/en/bills" data-i18n="fil.projets">Bills</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Bill 250</span></nav>
+    <!-- Hero de vue (refonte brutaliste) -->
+    <div class="view-hero">
+      <div class="hero-h1 hero-h1-md">
+        <h1 class="hero-sujet">Bill 250: An Act to Expand the Colon Cancer Prevention Program</h1>
+        <span data-i18n="projhero.l1">Bills,</span>
+        <span class="hero-outline" data-i18n="projhero.l2">translated plainly.</span>
+      </div>
+      <p class="view-hero-sub" data-i18n="projhero.sub">Every bill with its real stage and the date of each reading. The full text is always one click away on nslegislature.ca.</p>
+
+      <!-- Recherche façon maquette + 4 filtres rapides (actif = noir/jaune) -->
+      <div class="projets-controls">
+        <div class="brutal-search">
+          <span class="bs-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="searchBills" data-i18n-placeholder="ph.searchBills" placeholder="Number, title or keyword…">
+        </div>
+        <!-- Tri par activité. La logique existait déjà (toggleBillsSort) mais
+             AUCUN bouton ne la déclenchait : la liste était figée sur « activité
+             la plus récente » sans que personne puisse en sortir. -->
+        <button class="sort-toggle" id="sortToggle" onclick="toggleBillsSort()">↓ Activité récente</button>
+        <div class="quick-filters" id="billsQuickFilters"></div>
+      </div>
+    </div>
+
+    <!-- Bande légende : le chemin d'un projet (les 3 étapes RÉELLES du site) -->
+    <div class="legend-strip bleed">
+      <span class="legend-label" data-i18n="legend.label">A bill's path:</span>
+      <span class="legend-chips">
+        <span class="bstep" data-i18n="legend.s1">First reading</span><span class="legend-arrow">→</span>
+        <a class="bstep bstep-lien" href="/en/glossary#etape-etude" data-i18n="legend.s2">Second reading &amp; committee</a><span class="legend-arrow">→</span>
+        <a class="bstep bstep-lien" href="/en/glossary#etape-adoption" data-i18n="legend.s3">Third reading / Assent</a>
+      </span>
+      <!-- #etapes : les étapes du Lexique, plutôt que le haut de la page (lobbyistes d'abord). -->
+      <a class="legend-link" href="/en/glossary#etapes" data-i18n="legend.link">What are these stages? → Glossary</a>
+    </div>
+    <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
+         comprises, reste sur /votes (30 oct. 2026). -->
+    <p class="archives-note" id="lienTousVotes"><a href="/en/votes" data-i18n="projets.tousvotes">All recorded votes, motions included →</a></p>
+
+    <!-- Titre de résultats (change avec le filtre actif) -->
+    <div class="section-head min-group-head" id="billsResultHead">
+      <div><h2 id="billsResultTitle">Tous les projets</h2></div>
+      <span class="head-note" id="billsResultNote"></span>
+    </div>
+
+    <div id="billsList"><article class="bill-prerendu">
+<h2><span class="enbref-tag">In short · </span>Nova Scotians aged 45 to 74 would get coverage under an expanded Colon Cancer Prevention Program funded by the Legislature.</h2>
+<p class="titre-officiel-court"><b>Official title:</b> An Act to Expand the Colon Cancer Prevention Program</p>
+<p>Introduced at first reading on March 26, 2026 · Sponsor: Iain Rankin</p>
+<ul class="bill-summary-list"><li>Requires the Minister of Health and Wellness to expand the Colon Cancer Prevention Program</li><li>The program must cover all Nova Scotia residents aged 45 to 74, inclusive</li><li>The program is administered by the Nova Scotia Health Authority</li><li>Funding for this expansion must come from money appropriated by the Legislature</li></ul>
+<p><a href="https://nslegislature.ca/legc/bills/65th_1st/1st_read/b250.htm" rel="noopener">The bill on the House of Assembly website (nslegislature.ca)</a></p>
+</article></div>
+    <div class="prerendu" data-prerendu="bills">
+      <h2>Other bills of the 1st session</h2>
+      <ul aria-label="Bills">
+        <li><a href="/en/bills/240-65-1">Bill 240</a> — An Act to Establish a 2SLGBTQIA+ Advisory Committee</li>
+        <li><a href="/en/bills/58-65-1">Bill 58</a> — An Act to Establish a 2SLGBTQIA+ Bill of Rights</li>
+        <li><a href="/en/bills/214-65-1">Bill 214</a> — An Act to Amend Chapter 18 of the Acts of 2006, the Midwifery Act</li>
+        <li><a href="/en/bills/112-65-1">Bill 112</a> — An Act to Amend Chapter 7 of the Acts of 2011, the Fair Drug Pricing Act, to Expand Access to PrEP</li>
+        <li><a href="/en/bills/285-65-1">Bill 285</a> — An Act to Improve Access to Primary Care</li>
+        <li><a href="/en/bills/106-65-1">Bill 106</a> — An Act to Ensure Public Accountability with Respect to Unproclaimed Legislation</li>
+        <li><a href="/en/bills/287-65-1">Bill 287</a> — An Act to Establish an Action Plan on Access to Emergency Care</li>
+        <li><a href="/en/bills/246-65-1">Bill 246</a> — An Act Respecting A Provincial Framework on Attention Deficit Hyperactivity Disorder</li>
+        <li><a href="/en/bills/11-65-1">Bill 11</a> — An Act Respecting Administrative Efficiency and Accountability in Healthcare</li>
+        <li><a href="/en/bills/212-65-1">Bill 212</a> — An Act Respecting Administrative Measures for Housing</li>
+        <li><a href="/en/bills/12-65-1">Bill 12</a> — An Act Respecting Advanced Education and Research</li>
+        <li><a href="/en/bills/167-65-1">Bill 167</a> — An Act to Make Child Care Affordable and Accessible</li>
+        <li><a href="/en/bills/207-65-1">Bill 207</a> — An Act to Make Child Care Affordable and Accessible</li>
+        <li><a href="/en/bills/254-65-1">Bill 254</a> — An Act to Establish an Affordable Housing Land Trust</li>
+        <li><a href="/en/bills/181-65-1">Bill 181</a> — An Act Respecting Affordable Housing Accountability</li>
+        <li><a href="/en/bills/222-65-1">Bill 222</a> — An Act Respecting Affordable Housing Accountability</li>
+        <li><a href="/en/bills/278-65-1">Bill 278</a> — An Act to Recognize African Nova Scotian Heritage</li>
+        <li><a href="/en/bills/179-65-1">Bill 179</a> — An Act Respecting Income Stability for Agricultural Producers</li>
+        <li><a href="/en/bills/40-65-1">Bill 40</a> — An Act to Establish the Agriculture and Food Security Secretariat</li>
+        <li><a href="/en/bills/66-65-1">Bill 66</a> — An Act to Expand Agriculture in Nova Scotia</li>
+        <li><a href="/en/bills/6-65-1">Bill 6</a> — An Act Respecting Agriculture, Energy and Natural Resources</li>
+        <li><a href="/en/bills/81-65-1">Bill 81</a> — An Act to Provide for Defraying Certain Charges and Expenses of the Public Service of the Province</li>
+        <li><a href="/en/bills/247-65-1">Bill 247</a> — An Act to Provide for Defraying Certain Charges and Expenses of the Public Service of the Province</li>
+        <li><a href="/en/bills/63-65-1">Bill 63</a> — An Act to Modernize Aquaculture in Nova Scotia</li>
+        <li><a href="/en/bills/80-65-1">Bill 80</a> — An Act to Amend Chapter 23 of the Revised Statutes, 1989, the Assessment Act</li>
+        <li><a href="/en/bills/9-65-1">Bill 9</a> — An Act to Reduce Interprovincial Trade Barriers in Atlantic Canada</li>
+        <li><a href="/en/bills/8-65-1">Bill 8</a> — An Act Respecting an Atlantic Coalition</li>
+        <li><a href="/en/bills/115-65-1">Bill 115</a> — An Act to Amend Chapter 194 of the Revised Statutes, 1989, the Atlantic Provinces Special Education Authority Act</li>
+        <li><a href="/en/bills/294-65-1">Bill 294</a> — An Act to Improve Access to Autism Spectrum Disorder Assessments for Young Children</li>
+        <li><a href="/en/bills/146-65-1">Bill 146</a> — An Act to Amend Chapter 90 of the Acts of 1915, An Act to Incorporate Banook Canoe Club, Limited, and to Amend Chapter 285, Acts of 1903, entitled "An Act to Incorporate The Banook Canoe Club, Limited"</li>
+        <li><a href="/en/bills/187-65-1">Bill 187</a> — An Act to Declare Windsor, Nova Scotia, to be the Birthplace of Ice Hockey</li>
+        <li><a href="/en/bills/114-65-1">Bill 114</a> — An Act to Amend Chapter 18 of the Acts of 1998, the Municipal Government Act, and Chapter 39 of the Acts of 2008, the Halifax Regional Municipality Charter, to Empower Municipalities to Tax Vacant Properties</li>
+        <li><a href="/en/bills/161-65-1">Bill 161</a> — An Act Respecting Border Community Equity</li>
+        <li><a href="/en/bills/260-65-1">Bill 260</a> — An Act to Amend Chapter 27 of the Acts of 2000, the Employment Support and Income Assistance Act, Respecting Equal Support for the Unhoused</li>
+        <li><a href="/en/bills/156-65-1">Bill 156</a> — An Act to Dissolve the Bridgewater Museum Commission</li>
+        <li><a href="/en/bills/251-65-1">Bill 251</a> — An Act to Amend Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act, Respecting Attendance for Certain Votes</li>
+        <li><a href="/en/bills/199-65-1">Bill 199</a> — An Act to Require Disclosure of Budget Impacts</li>
+        <li><a href="/en/bills/121-65-1">Bill 121</a> — An Act to Amend Chapter 46 of the Revised Statutes, 1989, the Building Code Act, Respecting Mass Timber</li>
+        <li><a href="/en/bills/218-65-1">Bill 218</a> — An Act to Build More Model Homes Faster</li>
+        <li><a href="/en/bills/261-65-1">Bill 261</a> — An Act to Establish Country of Origin Labelling Requirements</li>
+        <li><a href="/en/bills/200-65-1">Bill 200</a> — An Act to Amend Chapter 3 of the Acts of 2018, the Cannabis Control Act</li>
+        <li><a href="/en/bills/74-65-1">Bill 74</a> — An Act to Protect the Cape Breton Rail Line</li>
+        <li><a href="/en/bills/233-65-1">Bill 233</a> — An Act to Protect the Cape Breton Rail Line</li>
+        <li><a href="/en/bills/28-65-1">Bill 28</a> — An Act to Provide for the Development of a Charter for Cape Breton Regional Municipality</li>
+        <li><a href="/en/bills/105-65-1">Bill 105</a> — An Act Respecting the Viability of Cape Breton Regional Municipality</li>
+        <li><a href="/en/bills/216-65-1">Bill 216</a> — An Act to Increase the Caregiver Benefit</li>
+        <li><a href="/en/bills/202-65-1">Bill 202</a> — An Act to Establish the Nova Scotia Child Care Organization and a Centralized Child Care Registration and Waitlist System</li>
+        <li><a href="/en/bills/189-65-1">Bill 189</a> — An Act Respecting the Clean Energy Transition and Electricity Affordability</li>
+        <li><a href="/en/bills/160-65-1">Bill 160</a> — An Act to Ensure Clear Grocery Pricing</li>
+        <li><a href="/en/bills/259-65-1">Bill 259</a> — An Act to Ensure Clear Grocery Pricing</li>
+        <li><a href="/en/bills/273-65-1">Bill 273</a> — An Act to Amend Chapter 92 of the Revised Statutes, 1989, the Consumer Protection Act, Respecting Subscription Contracts</li>
+        <li><a href="/en/bills/43-65-1">Bill 43</a> — An Act to Amend Chapter 3 of the Acts of 2019, the Coastal Protection Act</li>
+        <li><a href="/en/bills/67-65-1">Bill 67</a> — An Act to Support Commercial and Household Greenhouses</li>
+        <li><a href="/en/bills/177-65-1">Bill 177</a> — An Act Respecting a Commercial Rent Cap</li>
+        <li><a href="/en/bills/69-65-1">Bill 69</a> — An Act to Establish a Nova Scotia Community Assembly</li>
+        <li><a href="/en/bills/196-65-1">Bill 196</a> — An Act to Amend Chapter 4 of the Acts of 1995-96, the Community Colleges Act</li>
+        <li><a href="/en/bills/95-65-1">Bill 95</a> — An Act Respecting the Community Use of Public School Facilities</li>
+        <li><a href="/en/bills/85-65-1">Bill 85</a> — An Act to Create a Comprehensive Economic Strategy</li>
+        <li><a href="/en/bills/197-65-1">Bill 197</a> — An Act to Create a Comprehensive Economic Strategy</li>
+        <li><a href="/en/bills/206-65-1">Bill 206</a> — An Act to Avoid Conflict of Interest by Members of the House of Assembly, Members of the Executive Council and Public Employees</li>
+        <li><a href="/en/bills/243-65-1">Bill 243</a> — An Act to Establish a Construction Mitigation Fund for Businesses</li>
+        <li><a href="/en/bills/136-65-1">Bill 136</a> — Consumer Reporting Act</li>
+        <li><a href="/en/bills/54-65-1">Bill 54</a> — An Act to Amend Chapter 104 of the Revised Statutes, 1989, the Costs and Fees Act</li>
+        <li><a href="/en/bills/42-65-1">Bill 42</a> — An Act to Establish a Cross-border Emergency Ambulance Services Strategy</li>
+        <li><a href="/en/bills/291-65-1">Bill 291</a> — An Act to Protect Water Resources and Electricity Ratepayers from the Impacts of Data Centres</li>
+        <li><a href="/en/bills/173-65-1">Bill 173</a> — An Act Respecting Funding for Municipal Public Transportation</li>
+        <li><a href="/en/bills/135-65-1">Bill 135</a> — An Act Respecting the Delivery of Safer Mental Healthcare to Nova Scotians</li>
+        <li><a href="/en/bills/297-65-1">Bill 297</a> — An Act Respecting the Disclosure of Information to Protect Against Domestic Violence</li>
+        <li><a href="/en/bills/249-65-1">Bill 249</a> — An Act to Amend Chapter 7 of the Acts of 2017, the Intimate Images and Cyber-protection Act, Respecting Artificially Generated Intimate Images</li>
+        <li><a href="/en/bills/57-65-1">Bill 57</a> — An Act to Establish Down Syndrome Day</li>
+        <li><a href="/en/bills/96-65-1">Bill 96</a> — An Act to Amend Schedule A of Chapter 1 of the Acts of 2018, the Education Act, Respecting School Weather Closings</li>
+        <li><a href="/en/bills/44-65-1">Bill 44</a> — An Act to Expand Home Efficiency Programs to Small Landlords</li>
+        <li><a href="/en/bills/205-65-1">Bill 205</a> — An Act to Amend Chapter 5 of the Acts of 2011, the Elections Act, and Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act</li>
+        <li><a href="/en/bills/132-65-1">Bill 132</a> — An Act Respecting Electric Utility Capital Accountability and Transmission Competition</li>
+        <li><a href="/en/bills/209-65-1">Bill 209</a> — An Act Respecting Interest on Estimated Billing by Electric Utilities</li>
+        <li><a href="/en/bills/129-65-1">Bill 129</a> — An Act to Strengthen Electric Utility Reliability Standards</li>
+        <li><a href="/en/bills/33-65-1">Bill 33</a> — An Act to Amend Chapter 4 of the Acts of 1992, the Emergency "911" Act</li>
+        <li><a href="/en/bills/237-65-1">Bill 237</a> — An Act to Provide Accountability Respecting Emergency Departments</li>
+        <li><a href="/en/bills/116-65-1">Bill 116</a> — An Act to Provide Transparency and Accountability Respecting Hospital Emergency Departments</li>
+        <li><a href="/en/bills/100-65-1">Bill 100</a> — An Act to Amend Chapter 5 of the Acts of 2005, the Emergency Health Services Act, to Make Ambulance Trips Free</li>
+        <li><a href="/en/bills/32-65-1">Bill 32</a> — An Act to Amend Chapter 8 of the Acts of 1990, the Emergency Management Act, Respecting Emergency Alerts</li>
+        <li><a href="/en/bills/83-65-1">Bill 83</a> — An Act to Protect Nova Scotia Workers from Tariffs through Employment Insurance Top-ups</li>
+        <li><a href="/en/bills/109-65-1">Bill 109</a> — An Act to Amend Chapter 401 of the Revised Statutes, 1989, the Residential Tenancies Act, Respecting Fixed-term Leases</li>
+        <li><a href="/en/bills/7-65-1">Bill 7</a> — An Act Respecting Energy Affordability</li>
+        <li><a href="/en/bills/97-65-1">Bill 97</a> — An Act to Enhance Breast Screenings</li>
+        <li><a href="/en/bills/228-65-1">Bill 228</a> — An Act Respecting Environmental Racism</li>
+        <li><a href="/en/bills/79-65-1">Bill 79</a> — An Act to Amend Chapter 7 of the Acts of 2011, the Fair Drug Pricing Act, Respecting the Seniors' Pharmacare Program</li>
+        <li><a href="/en/bills/300-65-1">Bill 300</a> — An Act to Amend Chapter 380 of the Revised Statutes, 1989, the Public Utilities Act, Respecting Energy Efficiency and Conservation</li>
+        <li><a href="/en/bills/119-65-1">Bill 119</a> — An Act to Ensure Fair Representation for Independent Members of the House of Assembly</li>
+        <li><a href="/en/bills/308-65-1">Bill 308</a> — An Act to Amend Chapter 23 of the Revised Statutes, 1989, the Assessment Act, and the Schedule to Chapter 4 of the Acts of 2022, the Non-resident Deed Transfer Tax Act</li>
+        <li><a href="/en/bills/174-65-1">Bill 174</a> — An Act to Amend Chapter 31 of the Acts of 2001, the Fatality Investigations Act</li>
+        <li><a href="/en/bills/107-65-1">Bill 107</a> — An Act Respecting Fetal Alcohol Spectrum Disorder</li>
+        <li><a href="/en/bills/4-65-1">Bill 4</a> — An Act to Amend Chapter 2 of the Acts of 2010, the Finance Act</li>
+        <li><a href="/en/bills/25-65-1">Bill 25</a> — An Act to Amend Chapter 2 of the Acts of 2010, the Finance Act</li>
+        <li><a href="/en/bills/90-65-1">Bill 90</a> — An Act to Amend Chapter 2 of the Acts of 2010, the Finance Act</li>
+        <li><a href="/en/bills/195-65-1">Bill 195</a> — An Act to Amend Chapter 2 of the Acts of 2010, the Finance Act</li>
+        <li><a href="/en/bills/194-65-1">Bill 194</a> — An Act to Establish a Financial Accountability Office</li>
+        <li><a href="/en/bills/68-65-1">Bill 68</a> — An Act Respecting Certain Financial and Other Government Measures</li>
+        <li><a href="/en/bills/198-65-1">Bill 198</a> — An Act Respecting Certain Financial and other Government Measures</li>
+        <li><a href="/en/bills/158-65-1">Bill 158</a> — An Act to Promote and Encourage Fire Safety and Fire Services</li>
+        <li><a href="/en/bills/288-65-1">Bill 288</a> — An Act to Prevent Occupational Cancer in Firefighters</li>
+        <li><a href="/en/bills/102-65-1">Bill 102</a> — An Act to Amend Chapter 25 of the Acts of 1996, the Fisheries and Coastal Resources Act, and Chapter 504 of the Revised Statutes, 1989, the Wildlife Act</li>
+        <li><a href="/en/bills/34-65-1">Bill 34</a> — An Act Respecting the Sale of Products Containing Perfluoroalkyl and Polyfluoroalkyl Substances</li>
+        <li><a href="/en/bills/84-65-1">Bill 84</a> — An Act to Amend Chapter 197 of the Revised Statutes, 1989, the Health Services and Insurance Act, Respecting Free Birth Control</li>
+        <li><a href="/en/bills/76-65-1">Bill 76</a> — An Act to Create a Free Heat-pump Program</li>
+        <li><a href="/en/bills/36-65-1">Bill 36</a> — An Act Respecting Free Trade and Mobility within Canada</li>
+        <li><a href="/en/bills/75-65-1">Bill 75</a> — An Act to Provide Free Testing of Well Water</li>
+        <li><a href="/en/bills/104-65-1">Bill 104</a> — An Act to Amend Chapter 1 of the Acts of 1994-95, the Environment Act</li>
+        <li><a href="/en/bills/150-65-1">Bill 150</a> — An Act Respecting the Right of Access to Records of Public Bodies and the Right of Privacy with Respect to Personal Information Held by Public Bodies</li>
+        <li><a href="/en/bills/108-65-1">Bill 108</a> — An Act to Amend Chapter 4 of the Acts of 1994-95, the Gaming Control Act</li>
+        <li><a href="/en/bills/239-65-1">Bill 239</a> — An Act to Prevent Gender-based Violence</li>
+        <li><a href="/en/bills/2-65-1">Bill 2</a> — An Act Respecting Funding for the Prevention of Gender-based Violence</li>
+        <li><a href="/en/bills/1-65-1">Bill 1</a> — An Act Respecting Government Organization and Administration</li>
+        <li><a href="/en/bills/241-65-1">Bill 241</a> — An Act Respecting a Grocery Price Study and Food Affordability in Nova Scotia</li>
+        <li><a href="/en/bills/41-65-1">Bill 41</a> — An Act to Implement a Guaranteed Basic Income Pilot Project</li>
+        <li><a href="/en/bills/56-65-1">Bill 56</a> — An Act Respecting Down Syndrome</li>
+        <li><a href="/en/bills/35-65-1">Bill 35</a> — An Act to Amend Chapter 32 of the Acts of 2014, the Health Authorities Act</li>
+        <li><a href="/en/bills/284-65-1">Bill 284</a> — An Act Respecting Patient Safety Accountability and to Establish the Office of Health Ombudsman</li>
+        <li><a href="/en/bills/122-65-1">Bill 122</a> — An Act to Amend Chapter 197 of the Revised Statutes, 1989, the Health Services and Insurance Act</li>
+        <li><a href="/en/bills/286-65-1">Bill 286</a> — An Act to Amend Chapter 32 of the Acts of 2014, the Health Authorities Act, to Increase Accountability in Healthcare</li>
+        <li><a href="/en/bills/53-65-1">Bill 53</a> — An Act Respecting Healthcare for New and Expectant Mothers</li>
+        <li><a href="/en/bills/86-65-1">Bill 86</a> — An Act to Establish the Nova Scotia Healthcare Trust</li>
+        <li><a href="/en/bills/283-65-1">Bill 283</a> — An Act to Encourage the Reporting of Wrongdoing and Protect Healthcare Whistle-blowers</li>
+        <li><a href="/en/bills/111-65-1">Bill 111</a> — An Act to Protect Whistle-blowing by Healthcare Workers</li>
+        <li><a href="/en/bills/169-65-1">Bill 169</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code</li>
+        <li><a href="/en/bills/262-65-1">Bill 262</a> — An Act to Help Workers Get Ahead</li>
+        <li><a href="/en/bills/234-65-1">Bill 234</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code, to Help Working People Get Ahead</li>
+        <li><a href="/en/bills/65-65-1">Bill 65</a> — An Act Respecting a Homelessness Task Force</li>
+        <li><a href="/en/bills/120-65-1">Bill 120</a> — An Act to Amend Chapter 203 of the Revised Statutes, 1989, the Homes for Special Care Act, Respecting Comfort in Long-term Care</li>
+        <li><a href="/en/bills/165-65-1">Bill 165</a> — An Act to Honour Members and Retired Members of the Canadian Armed Forces in Nova Scotia</li>
+        <li><a href="/en/bills/126-65-1">Bill 126</a> — An Act to Amend Chapter 208 of the Revised Statutes, 1989, the Hospitals Act</li>
+        <li><a href="/en/bills/3-65-1">Bill 3</a> — An Act to Amend Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act</li>
+        <li><a href="/en/bills/22-65-1">Bill 22</a> — An Act to Amend Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act,</li>
+        <li><a href="/en/bills/203-65-1">Bill 203</a> — An Act to Amend Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act</li>
+        <li><a href="/en/bills/248-65-1">Bill 248</a> — An Act to Amend Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act, Respecting Reform and Healthy Workplaces</li>
+        <li><a href="/en/bills/176-65-1">Bill 176</a> — An Act to Increase the Housing Supply</li>
+        <li><a href="/en/bills/123-65-1">Bill 123</a> — An Act to Amend Chapter 36 of the Acts of 2022, the Housing Supply and Services Act</li>
+        <li><a href="/en/bills/52-65-1">Bill 52</a> — An Act to Improve Access to Cancer Care Treatments</li>
+        <li><a href="/en/bills/271-65-1">Bill 271</a> — An Act to Improve Access to Women's Healthcare</li>
+        <li><a href="/en/bills/229-65-1">Bill 229</a> — An Act Respecting the Study and Improvement of Provincial Trade Infrastructure</li>
+        <li><a href="/en/bills/170-65-1">Bill 170</a> — An Act to Amend Chapter 7 of the Acts of 1996, the Occupational Health and Safety Act</li>
+        <li><a href="/en/bills/290-65-1">Bill 290</a> — An Act to Amend Schedule A of Chapter 1 of the Acts of 2018, the Education Act</li>
+        <li><a href="/en/bills/182-65-1">Bill 182</a> — An Act to Amend Chapter 27 of the Acts of 2000, the Employment Support and Income Assistance Act, Respecting Equal Support for the Unhoused</li>
+        <li><a href="/en/bills/152-65-1">Bill 152</a> — An Act to Amend Chapter 217 of the Revised Statutes, 1989, the Income Tax Act Respecting the Basic Personal Amount</li>
+        <li><a href="/en/bills/73-65-1">Bill 73</a> — An Act to Amend Chapter 217 of the Revised Statutes, 1989, the Income Tax Act, Respecting a Primary Caregiver Tax Credit</li>
+        <li><a href="/en/bills/255-65-1">Bill 255</a> — An Act to Increase Grocery Competition</li>
+        <li><a href="/en/bills/224-65-1">Bill 224</a> — An Act to Amend Chapter 385 of the Revised Statutes, 1989, the Real Property Act, to Eliminate Competitor Property Controls that Restrict Access to Food</li>
+        <li><a href="/en/bills/296-65-1">Bill 296</a> — An Act to Eliminate Competitor Property Controls that Restrict Access to Food</li>
+        <li><a href="/en/bills/89-65-1">Bill 89</a> — An Act to Recognize the International Day against Homophobia, Biphobia and Transphobia</li>
+        <li><a href="/en/bills/55-65-1">Bill 55</a> — An Act to Prevent Intimate Partner Violence</li>
+        <li><a href="/en/bills/27-65-1">Bill 27</a> — An Act to Amend Chapter 16 of the Acts of 1998, the Juries Act</li>
+        <li><a href="/en/bills/21-65-1">Bill 21</a> — An Act Respecting the Administration of Justice</li>
+        <li><a href="/en/bills/134-65-1">Bill 134</a> — An Act Respecting the Administration of Justice</li>
+        <li><a href="/en/bills/201-65-1">Bill 201</a> — An Act Respecting Justice and Social Services</li>
+        <li><a href="/en/bills/26-65-1">Bill 26</a> — An Act to Increase Funding to the Justice System</li>
+        <li><a href="/en/bills/19-65-1">Bill 19</a> — An Act to Amend Chapter 238 of the Revised Statutes, 1989, the Provincial Court Act</li>
+        <li><a href="/en/bills/204-65-1">Bill 204</a> — An Act to Amend Chapter 76 of the Acts of 1983, An Act Relating to Taxation by the Town of Kentville of Industrial and Commercial Properties in the Annapolis Valley Regional Industrial Park</li>
+        <li><a href="/en/bills/29-65-1">Bill 29</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code, to Stimulate the Economy and Reduce Income Inequality</li>
+        <li><a href="/en/bills/31-65-1">Bill 31</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code, Respecting Sick Leave</li>
+        <li><a href="/en/bills/219-65-1">Bill 219</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code, Respecting a Leave for Victims of Gender-based Violence</li>
+        <li><a href="/en/bills/256-65-1">Bill 256</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code</li>
+        <li><a href="/en/bills/281-65-1">Bill 281</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code, and Chapter 396 of the Revised Statutes, 1989, the Remembrance Day Act, Respecting Remembrance Day</li>
+        <li><a href="/en/bills/157-65-1">Bill 157</a> — An Act to Amend Chapter 108 of the Acts of 1954, the LaHave and District Fire Department Act</li>
+        <li><a href="/en/bills/306-65-1">Bill 306</a> — An Act to Raise Awareness of the Harmful Impacts of Lead and to Enhance Environmental Protection and Public Safety</li>
+        <li><a href="/en/bills/191-65-1">Bill 191</a> — An Act Respecting the Office of the Legislative Budget Officer</li>
+        <li><a href="/en/bills/307-65-1">Bill 307</a> — An Act to Limit the Harmful Effects of Energy Drinks</li>
+        <li><a href="/en/bills/45-65-1">Bill 45</a> — An Act to Support Local Action on Climate Change</li>
+        <li><a href="/en/bills/163-65-1">Bill 163</a> — An Act to Establish the Local Grocery Infrastructure Fund</li>
+        <li><a href="/en/bills/94-65-1">Bill 94</a> — An Act to Reintroduce Local School Boards</li>
+        <li><a href="/en/bills/171-65-1">Bill 171</a> — An Act Respecting a Strategy for the Provision of Long-term Care</li>
+        <li><a href="/en/bills/128-65-1">Bill 128</a> — An Act to Amend Chapter 31 of the Acts of 1996, the Sales Tax Act</li>
+        <li><a href="/en/bills/274-65-1">Bill 274</a> — An Act to Amend Chapter 91 of the Acts of 1960, An Act to Enable the Residents of District Numbers One and Two of the Municipality of the District of Lunenburg to Provide Themselves with Fire Protection</li>
+        <li><a href="/en/bills/137-65-1">Bill 137</a> — An Act Respecting Regulatory Burden Reduction and Service Efficiency to Enable Economic Growth</li>
+        <li><a href="/en/bills/268-65-1">Bill 268</a> — An Act to Make Women's Reproductive Healthcare Free</li>
+        <li><a href="/en/bills/60-65-1">Bill 60</a> — An Act to Provide for a Maritime Health Network</li>
+        <li><a href="/en/bills/17-65-1">Bill 17</a> — An Act to Amend Chapter 38 of the Acts of 2011, the Medical Act, Respecting Sexual Assault by Medical Practitioners</li>
+        <li><a href="/en/bills/113-65-1">Bill 113</a> — An Act to Create a Medically at-Risk Registry</li>
+        <li><a href="/en/bills/37-65-1">Bill 37</a> — An Act to Establish a Mental Health Bill of Rights</li>
+        <li><a href="/en/bills/118-65-1">Bill 118</a> — An Act to Establish Mobile Care Teams for Mental Health</li>
+        <li><a href="/en/bills/99-65-1">Bill 99</a> — An Act to Amend Chapter 18 of the Acts of 2006, the Midwifery Act</li>
+        <li><a href="/en/bills/183-65-1">Bill 183</a> — An Act to Amend Chapter 3 of the Acts of 2016, the Mineral Resources Act</li>
+        <li><a href="/en/bills/217-65-1">Bill 217</a> — An Act to Stop the Misuse of Non-disclosure Agreements</li>
+        <li><a href="/en/bills/117-65-1">Bill 117</a> — An Act to Amend Chapter 293 of the Revised Statutes, 1989, the Motor Vehicle Act</li>
+        <li><a href="/en/bills/141-65-1">Bill 141</a> — An Act Respecting Municipal Modernization</li>
+        <li><a href="/en/bills/280-65-1">Bill 280</a> — An Act to Protect the Nappan Research Farm</li>
+        <li><a href="/en/bills/14-65-1">Bill 14</a> — An Act to Assess Natural Resource Opportunities in Nova Scotia</li>
+        <li><a href="/en/bills/15-65-1">Bill 15</a> — An Act Prohibiting Non-disclosure Agreements with Political Parties</li>
+        <li><a href="/en/bills/13-65-1">Bill 13</a> — An Act Respecting Non-disclosure Agreements</li>
+        <li><a href="/en/bills/305-65-1">Bill 305</a> — An Act Respecting Nova Scotia Jobs Agreements for Major Projects</li>
+        <li><a href="/en/bills/139-65-1">Bill 139</a> — An Act to Ensure Transparency and Accountability in Cybersecurity at Nova Scotia Power</li>
+        <li><a href="/en/bills/188-65-1">Bill 188</a> — An Act to Initiate a Regulatory and Ownership Review of Nova Scotia Power Incorporated</li>
+        <li><a href="/en/bills/266-65-1">Bill 266</a> — An Act to Establish a Nova Scotia Rent Bank</li>
+        <li><a href="/en/bills/70-65-1">Bill 70</a> — An Act to Support Nova Scotian Businesses and Workers</li>
+        <li><a href="/en/bills/0-65-1">Bill 0</a> — An Act Respecting Oaths of Office</li>
+        <li><a href="/en/bills/47-65-1">Bill 47</a> — An Act to Amend Chapter 13 of the Acts of 2012, the Patient Safety Act</li>
+        <li><a href="/en/bills/185-65-1">Bill 185</a> — An Act to Amend Chapter 13 of the Acts of 2012, the Patient Safety Act</li>
+        <li><a href="/en/bills/98-65-1">Bill 98</a> — An Act Respecting Pay Equity and Pay Transparency</li>
+        <li><a href="/en/bills/263-65-1">Bill 263</a> — An Act to Review Performance-based Regulation for Nova Scotia Power Incorporated</li>
+        <li><a href="/en/bills/46-65-1">Bill 46</a> — An Act to Amend Chapter 41 of the Acts of 2010, the Personal Health Information Act</li>
+        <li><a href="/en/bills/59-65-1">Bill 59</a> — An Act Respecting Physician Recruitment</li>
+        <li><a href="/en/bills/164-65-1">Bill 164</a> — An Act Respecting a Poverty Reduction Strategy</li>
+        <li><a href="/en/bills/23-65-1">Bill 23</a> — An Act to Reduce Power Bills and Support Nova Scotia’s Green Economy</li>
+        <li><a href="/en/bills/193-65-1">Bill 193</a> — An Act Respecting Energy</li>
+        <li><a href="/en/bills/149-65-1">Bill 149</a> — An Act Respecting Energy</li>
+        <li><a href="/en/bills/124-65-1">Bill 124</a> — An Act to Prevent the Contamination of Drinking Water</li>
+        <li><a href="/en/bills/131-65-1">Bill 131</a> — An Act Respecting Privacy and Credit Protection</li>
+        <li><a href="/en/bills/140-65-1">Bill 140</a> — Private Data Protection Act</li>
+        <li><a href="/en/bills/184-65-1">Bill 184</a> — An Act to Protect Additional Nature Areas in Nova Scotia</li>
+        <li><a href="/en/bills/230-65-1">Bill 230</a> — An Act to Amend Chapter 367 of the Revised Statutes, 1989, the Provincial Parks Act, and to Protect Nature and Provincial Parks</li>
+        <li><a href="/en/bills/127-65-1">Bill 127</a> — An Act to Protect Nova Scotians</li>
+        <li><a href="/en/bills/220-65-1">Bill 220</a> — An Act to Protect Renters from Unfair Practices</li>
+        <li><a href="/en/bills/236-65-1">Bill 236</a> — An Act to Amend Chapter 475 of the Revised Statutes, 1989, the Trade Union Act, to Protect Workers from Retaliatory Workplace Closures</li>
+        <li><a href="/en/bills/175-65-1">Bill 175</a> — An Act to Protect Renters from Unfair Practices</li>
+        <li><a href="/en/bills/39-65-1">Bill 39</a> — An Act Respecting the Creation of a Provincial Ambulance Service</li>
+        <li><a href="/en/bills/125-65-1">Bill 125</a> — An Act to Establish a Provincial Lake Advisory Commission</li>
+        <li><a href="/en/bills/235-65-1">Bill 235</a> — An Act to Amend Chapter 246 of the Revised Statutes, 1989, the Labour Standards Code, and Chapter 475 of the Revised Statutes, 1989, the Trade Union Act, Respecting Integrity in Public Investment</li>
+        <li><a href="/en/bills/88-65-1">Bill 88</a> — An Act to Amend Chapter 12 of the Acts of 2011, the Public Procurement Act</li>
+        <li><a href="/en/bills/269-65-1">Bill 269</a> — An Act Respecting Public Safety</li>
+        <li><a href="/en/bills/208-65-1">Bill 208</a> — An Act to Amend Chapter 380 of the Revised Statutes, 1989, the Public Utilities Act, Respecting a Rate Plan</li>
+        <li><a href="/en/bills/210-65-1">Bill 210</a> — An Act to Amend Chapter 380 of the Revised Statutes, 1989, the Public Utilities Act, Respecting a Savings Review of Nova Scotia Power Incorporated</li>
+        <li><a href="/en/bills/211-65-1">Bill 211</a> — An Act to Amend Chapter 380 of the Revised Statutes, 1989, the Public Utilities Act, to Restrict Nova Scotia Power Incorporated's Return on Equity</li>
+        <li><a href="/en/bills/225-65-1">Bill 225</a> — An Act to Establish the Rapid Transit Infrastructure Fund</li>
+        <li><a href="/en/bills/82-65-1">Bill 82</a> — An Act to Amend Chapter 385 of the Revised Statutes, 1989, the Real Property Act, to Eliminate Competitor Property Controls that Restrict Access to Food or Medicine</li>
+        <li><a href="/en/bills/50-65-1">Bill 50</a> — An Act to Reduce the Eligibility Threshold for the Canada-Nova Scotia Targeted Housing Benefit Rent Supplement Program and Increase the Maximum Benefit</li>
+        <li><a href="/en/bills/62-65-1">Bill 62</a> — An Act Respecting Rent-to-own Starter Homes</li>
+        <li><a href="/en/bills/64-65-1">Bill 64</a> — An Act to Secure Fairness for Renters</li>
+        <li><a href="/en/bills/258-65-1">Bill 258</a> — An Act to Protect Renters from Unfair Practices</li>
+        <li><a href="/en/bills/142-65-1">Bill 142</a> — An Act to Amend Chapter 197 of the Revised Statutes, 1989, the Health Services and Insurance Act, to Make Reproductive Healthcare Free</li>
+        <li><a href="/en/bills/257-65-1">Bill 257</a> — An Act Respecting Residential Addiction Treatment and Rehabilitation Services</li>
+        <li><a href="/en/bills/77-65-1">Bill 77</a> — An Act to Amend Chapter 401 of the Revised Statutes, 1989, the Residential Tenancies Act, Respecting Early Termination for Domestic Violence</li>
+        <li><a href="/en/bills/180-65-1">Bill 180</a> — An Act to Amend Chapter 401 of the Revised Statutes, 1989, the Residential Tenancies Act, Respecting Protection for Pet Owners</li>
+        <li><a href="/en/bills/265-65-1">Bill 265</a> — An Act to Amend Chapter 401 of the Revised Statutes, 1989, the Residential Tenancies Act, Respecting Carbon Monoxide and Radon Detectors</li>
+        <li><a href="/en/bills/5-65-1">Bill 5</a> — An Act Respecting Enforcement of the Residential Tenancies Act</li>
+        <li><a href="/en/bills/87-65-1">Bill 87</a> — An Act to Give Nova Scotians the Right to Primary Care</li>
+        <li><a href="/en/bills/270-65-1">Bill 270</a> — An Act to Amend Chapter 92 of the Revised Statutes, 1989, the Consumer Protection Act</li>
+        <li><a href="/en/bills/92-65-1">Bill 92</a> — An Act to Provide Relief from Expenses Due to Road Construction</li>
+        <li><a href="/en/bills/172-65-1">Bill 172</a> — An Act to Provide Accountability Respecting Emergency Department Closures</li>
+        <li><a href="/en/bills/154-65-1">Bill 154</a> — An Act to Improve the Collection of Data and Statistics Respecting Rural Areas</li>
+        <li><a href="/en/bills/178-65-1">Bill 178</a> — An Act to Amend Chapter 401 of the Revised Statutes, 1989, the Residential Tenancies Act, Respecting Safe and Clean Apartments</li>
+        <li><a href="/en/bills/267-65-1">Bill 267</a> — An Act Respecting Safe Indoor Temperatures</li>
+        <li><a href="/en/bills/292-65-1">Bill 292</a> — An Act Respecting Safe Temperatures in Public Schools</li>
+        <li><a href="/en/bills/299-65-1">Bill 299</a> — An Act to Amend Schedule A of Chapter 1 of the Acts of 2018, the Education Act, Respecting the Safe and Responsible Use of Technology in Schools</li>
+        <li><a href="/en/bills/38-65-1">Bill 38</a> — An Act to Amend Chapter 31 of the Acts of 1996, the Sales Tax Act, Respecting Children's Essentials</li>
+        <li><a href="/en/bills/151-65-1">Bill 151</a> — An Act to Amend Chapter 31 of the Acts of 1996, the Sales Tax Act, Respecting Veterinary Services</li>
+        <li><a href="/en/bills/264-65-1">Bill 264</a> — An Act to Amend Chapter 254 of the Revised Statutes, 1989, the Libraries Act, to Save Public Libraries</li>
+        <li><a href="/en/bills/302-65-1">Bill 302</a> — An Act to Prevent Scrap Metal and Copper Theft</li>
+        <li><a href="/en/bills/138-65-1">Bill 138</a> — An Act Respecting the Provision of Security Services and Investigative Services</li>
+        <li><a href="/en/bills/282-65-1">Bill 282</a> — An Act to Establish a Seniors Advocate</li>
+        <li><a href="/en/bills/279-65-1">Bill 279</a> — An Act to Support Seniors Centres in Nova Scotia</li>
+        <li><a href="/en/bills/238-65-1">Bill 238</a> — An Act Respecting Hearing Aid Coverage under the Seniors' Pharmacare Program</li>
+        <li><a href="/en/bills/253-65-1">Bill 253</a> — An Act to Improve Service Efficiency</li>
+        <li><a href="/en/bills/16-65-1">Bill 16</a> — An Act to Provide Protection for Victims Who Disclose Sexual Assault</li>
+        <li><a href="/en/bills/18-65-1">Bill 18</a> — An Act to Support Sexual Assault Victims</li>
+        <li><a href="/en/bills/147-65-1">Bill 147</a> — An Act Respecting Minimum Nurse-to-patient Ratios</li>
+        <li><a href="/en/bills/242-65-1">Bill 242</a> — An Act to Establish a Small Business Commissioner and Improve Fairness in Business Disputes and Commercial Tenancy</li>
+        <li><a href="/en/bills/133-65-1">Bill 133</a> — An Act to Control Access to Age-restricted Social Media Platforms</li>
+        <li><a href="/en/bills/232-65-1">Bill 232</a> — An Act to Control Access to Age-restricted Social Media Platforms</li>
+        <li><a href="/en/bills/143-65-1">Bill 143</a> — An Act Respecting Funding for the SolarHomes Program</li>
+        <li><a href="/en/bills/190-65-1">Bill 190</a> — An Act to Amend Chapter 158 of the Acts of 1919, An Act to Incorporate the Trustees of St. Matthew’s Church in Halifax, and to Consolidate the Trustees of Fort Massey United Church, St. Andrew’s United Church and St. Matthew’s United Church</li>
+        <li><a href="/en/bills/10-65-1">Bill 10</a> — An Act to Provide for the Evaluation of Statutory Programs</li>
+        <li><a href="/en/bills/226-65-1">Bill 226</a> — An Act to Strengthen Consumer Protection with Respect to Rewards Points, Surveillance-based Price Discrimination and Warranties</li>
+        <li><a href="/en/bills/303-65-1">Bill 303</a> — An Act to Amend Chapter 37 of the Acts of 2022, the Invest Nova Scotia Act, Respecting an Intellectual Property Bank</li>
+        <li><a href="/en/bills/231-65-1">Bill 231</a> — An Act to Amend Chapter 10 of the Acts of 1994-95, the Workers' Compensation Act, to Strengthen Workers' Compensation Fairness</li>
+        <li><a href="/en/bills/49-65-1">Bill 49</a> — An Act to Amend Chapter 475 of the Revised Statutes, 1989, the Trade Union Act, Respecting Strike Integrity and Worker Protection</li>
+        <li><a href="/en/bills/192-65-1">Bill 192</a> — An Act to Amend Chapter 34 of the Acts of 2001, the Lobbyists' Registration Act</li>
+        <li><a href="/en/bills/223-65-1">Bill 223</a> — An Act Respecting a Provincial Student Housing Strategy</li>
+        <li><a href="/en/bills/276-65-1">Bill 276</a> — An Act Respecting a Suicide Prevention Strategy</li>
+        <li><a href="/en/bills/186-65-1">Bill 186</a> — An Act to Provide Support for Fire Protection Services</li>
+        <li><a href="/en/bills/227-65-1">Bill 227</a> — An Act to Support Local Craft Brewers</li>
+        <li><a href="/en/bills/295-65-1">Bill 295</a> — An Act to Strengthen Nova Scotia's Local Food System</li>
+        <li><a href="/en/bills/103-65-1">Bill 103</a> — An Act to Amend Chapter 10 of the Acts of 1994-95, the Workers’ Compensation Act, to Support Mine Rescue Workers</li>
+        <li><a href="/en/bills/244-65-1">Bill 244</a> — An Act to Provide Support for Small Businesses</li>
+        <li><a href="/en/bills/61-65-1">Bill 61</a> — An Act to Provide Accountability for Sustainable Forest Practices</li>
+        <li><a href="/en/bills/71-65-1">Bill 71</a> — An Act to Eliminate the Payment of Taxes on Tax</li>
+        <li><a href="/en/bills/245-65-1">Bill 245</a> — An Act to Establish a Technology Sector Growth and Talent Development Strategy for Nova Scotia</li>
+        <li><a href="/en/bills/24-65-1">Bill 24</a> — An Act Respecting Temporary Access to Adjacent Land, and to Amend Chapter 23 of the Acts of 2021, the Joint Regional Transportation Agency Act</li>
+        <li><a href="/en/bills/48-65-1">Bill 48</a> — An Act to Amend Chapter 211 of the Acts of 1902, An Act to incorporate the Trustees of the Third Cornwallis or Billtown Baptist Church, Kings County</li>
+        <li><a href="/en/bills/289-65-1">Bill 289</a> — An Act Respecting the Prevention of Tick-borne Illnesses</li>
+        <li><a href="/en/bills/78-65-1">Bill 78</a> — An Act to Amend Chapter 469 of the Revised Statutes, 1989, the Time Definition Act</li>
+        <li><a href="/en/bills/51-65-1">Bill 51</a> — An Act to Amend Chapter 475 of the Revised Statutes, 1989, the Trade Union Act, Respecting Certification</li>
+        <li><a href="/en/bills/130-65-1">Bill 130</a> — An Act Respecting Highways and Traffic Safety</li>
+        <li><a href="/en/bills/148-65-1">Bill 148</a> — An Act to Strengthen Nova Scotia's Transmission Infrastructure</li>
+        <li><a href="/en/bills/159-65-1">Bill 159</a> — An Act to Implement the Calls to Action of the Truth and Reconciliation Commission of Canada</li>
+        <li><a href="/en/bills/91-65-1">Bill 91</a> — An Act to Establish Two-Spirit and Indigenous LGBTQQIA+ Awareness and Celebration Day</li>
+        <li><a href="/en/bills/162-65-1">Bill 162</a> — An Act Respecting the United Nations Declaration on the Rights of Indigenous Peoples</li>
+        <li><a href="/en/bills/293-65-1">Bill 293</a> — An Act to Ensure Universal Access to Local and Nutritious School Food</li>
+        <li><a href="/en/bills/153-65-1">Bill 153</a> — An Act Respecting Used Vehicle Sales</li>
+        <li><a href="/en/bills/72-65-1">Bill 72</a> — An Act Respecting Used Vehicles Sales</li>
+        <li><a href="/en/bills/221-65-1">Bill 221</a> — An Act to Provide for a Review of the Victim Services Program</li>
+        <li><a href="/en/bills/145-65-1">Bill 145</a> — An Act to Enable Virtual Power Plants</li>
+        <li><a href="/en/bills/301-65-1">Bill 301</a> — An Act Respecting the Fair Use and Valuation of Nova Scotia's Water Resources</li>
+        <li><a href="/en/bills/304-65-1">Bill 304</a> — An Act Respecting a Provincial Strategy for Drought Preparedness and Water</li>
+        <li><a href="/en/bills/252-65-1">Bill 252</a> — An Act Respecting a Well-being Budget</li>
+        <li><a href="/en/bills/168-65-1">Bill 168</a> — An Act to Ensure Safe Well Water and Indoor Air Quality for Residents near Mining Operations</li>
+        <li><a href="/en/bills/101-65-1">Bill 101</a> — An Act to Amend Chapter 27 of the Acts of 1998, the Wilderness Areas Protection Act</li>
+        <li><a href="/en/bills/30-65-1">Bill 30</a> — An Act to Authorize the Windsor Curling Club to Convert to a Society under the Societies Act</li>
+        <li><a href="/en/bills/166-65-1">Bill 166</a> — An Act Respecting Women's Health</li>
+        <li><a href="/en/bills/213-65-1">Bill 213</a> — An Act Respecting a Women's Health Strategy</li>
+        <li><a href="/en/bills/215-65-1">Bill 215</a> — An Act Respecting a Women's Health Strategy</li>
+        <li><a href="/en/bills/298-65-1">Bill 298</a> — An Act Respecting Women's Health</li>
+        <li><a href="/en/bills/20-65-1">Bill 20</a> — An Act Respecting the Installation of Wood Chip Heating Systems in New Public Buildings</li>
+        <li><a href="/en/bills/110-65-1">Bill 110</a> — An Act to Expand Work-integrated Learning Programs</li>
+        <li><a href="/en/bills/144-65-1">Bill 144</a> — An Act to Amend Chapter 10 of the Acts of 1994-95, the Workers' Compensation Act</li>
+        <li><a href="/en/bills/277-65-1">Bill 277</a> — An Act to Amend Chapter 10 of the Acts of 1994-95, the Workers' Compensation Act</li>
+        <li><a href="/en/bills/272-65-1">Bill 272</a> — An Act to Amend Chapter 10 of the Acts of 1994-95, the Workers' Compensation Act, to Provide Care and Dignity for Injured Workers</li>
+        <li><a href="/en/bills/275-65-1">Bill 275</a> — An Act Respecting the Qualifications of Workers' Compensation Board Caseworkers</li>
+        <li><a href="/en/bills/93-65-1">Bill 93</a> — An Act to Expand Nova Scotia's Workforce</li>
+        <li><a href="/en/bills/155-65-1">Bill 155</a> — An Act to Amened Chapter 228 of the Acts of 1920, An Act to Incorporate The Yarmouth Gold and Country Club</li>
+      </ul>
+      <p class="pr-note"><a href="/en/bills">All bills →</a></p>
+    </div>
+
+
+    <!-- Reste des projets (3e et suivants) — la bande jaune ci-dessus
+         s'intercale ainsi entre le 2e et le 3e projet. -->
+    <div id="billsListRest"></div>
+  </section>
+
+  <!-- MINISTRES & DÉPUTÉS -->
+  
+
+  <!-- PROJETS DE LOI -->
+  
+
+  <!-- VOTES -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
+
+  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
+       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
+       quelqu'un de Bathurst n'y trouvait rien. DossierNovaScotia a maintenant la sienne, avec les
+       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
+       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
+       /api/represente, qui envoie le tout par courriel. -->
+  
+
+  <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
+  
+
+
+  <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
+  
+
+  <!-- PAGE CACHÉE — la BD « l'idée derrière le site ». Aucun onglet n'y mène :
+       accessible seulement par le « et moi » du bas de page (à côté de
+       « Construit avec Claude »). goToTab('bd') fonctionne sans bouton d'onglet. -->
+  <!-- /mon-dossier : l'espace de la personne connectée, côté ASSEMBLÉE seulement (Martin,
+       22 sept. 2026 : « mes dossiers provincial et les villes doivent être complètement séparés »).
+       Les villes y ont leur section (#villes) depuis le 30 sept. 2026 ; avant, /mes-dossiers. Tout le contenu
+       est rempli par commun/dq.js (renderMonDossier) : rien de personnel n'est dans le HTML. -->
+  <!-- LES RÈGLES (Martin, 5 oct. 2026 : « on pourrait quasiment faire une page de ça… à côté de
+       Facebook »). Les règles de sources du site, écrites une fois pour être montrées à quelqu'un :
+       tout ce que les encadrés de méthode disent page par page, réuni. Lien dans le pied de page. -->
+  
+
+  <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
+  
+
+  <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
+       le kit du site, « morte dans l'œuf », et pas de blanc sur noir). Vercel sert 404.html, avec le
+       code 404, pour toute adresse qui n'existe pas ; avant, c'était le message brut de l'hébergeur,
+       en anglais. Fabriquée comme les autres pages (scripts/build-section-pages.js, vue
+       « introuvable »), donc avec l'en-tête, le menu et le pied du site.
+       « Morte dans l'œuf » est le libellé des projets de loi jamais rendus plus loin que la
+       présentation. Le faux vote est ÉTIQUETÉ comme une blague : ce site n'invente jamais de donnée. -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+
+  
+
+  
+
+</div>
+
+<!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
+     lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
+<footer>
+  <nav class="footer-nav" aria-label="Plan du site">
+    <a href="/en/" data-i18n="nav.apercu">Overview</a>
+    <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
+    <a href="/en/bills" data-i18n="nav.projets">Bills</a>
+    <a href="/en/votes" data-i18n="nav.votes">Votes</a>
+    <a href="/en/new-laws" data-i18n="fil.nouvelleslois">New laws</a>
+    <a href="/en/glossary" data-i18n="nav.lexique">Glossary</a>
+    <a href="/en/sources" data-i18n="fil.bd">Site updates</a>
+    <a href="/mon-dossier?lang=en" data-i18n="nav.mondossier">My file</a>
+    <span class="footer-nav-villes"><span data-i18n="footer.villes">Cities:</span>
+      <a class="lienRtv" href="/en/represent-your-city">+ <span data-i18n="nav.rtv">Represent your city</span></a>
+    </span>
+  </nav>
+  <div class="footer-inner">
+  <span class="footer-left-line"><span id="footerLeft">Unofficial site — public data from Nova Scotia's House of Assembly ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-right-group">
+    <a class="footer-gh" href="/en/rules" data-i18n="footer.regles">The rules</a>
+    <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernovascotia" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
+  </span>
+  </div>
+</footer>
+
+<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/commun/apercu.js"></script>
+<script src="/commun/dq.js"></script>
+<!-- Vercel Web Analytics — sans cookie, sans donnée personnelle (donc pas de
+     bannière de consentement requise). Le script est servi automatiquement par
+     Vercel quand Web Analytics est activé dans le tableau de bord du projet. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer="" src="/_vercel/insights/script.js"></script>
+
+
+</body></html>

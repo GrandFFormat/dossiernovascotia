@@ -83,6 +83,51 @@
       "source": "/abonnement",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/en/nouvelles-lois",
+      "destination": "/en/new-laws",
+      "permanent": true
+    },
+    {
+      "source": "/en/projets-de-loi",
+      "destination": "/en/bills",
+      "permanent": true
+    },
+    {
+      "source": "/en/ministres",
+      "destination": "/en/ministers",
+      "permanent": true
+    },
+    {
+      "source": "/en/lexique",
+      "destination": "/en/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/en/regles",
+      "destination": "/en/rules",
+      "permanent": true
+    },
+    {
+      "source": "/en/benevoles",
+      "destination": "/en/volunteers",
+      "permanent": true
+    },
+    {
+      "source": "/en/represente-ta-ville",
+      "destination": "/en/represent-your-city",
+      "permanent": true
+    },
+    {
+      "source": "/en/projets-de-loi/:page",
+      "destination": "/en/bills/:page",
+      "permanent": true
+    },
+    {
+      "source": "/en/ministres/:page",
+      "destination": "/en/ministers/:page",
+      "permanent": true
     }
   ]
 }
