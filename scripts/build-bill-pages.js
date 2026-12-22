@@ -149,7 +149,7 @@ export function construirePagesProjets() {
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Chambre d\'assemblée de la Nouvelle-Écosse.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative de la Nouvelle-Écosse.'].filter(Boolean).join(' ');
     const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'House of Assembly of Nova Scotia.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
@@ -222,7 +222,7 @@ export function construirePagesProjets() {
 ${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (nslegislature.ca)' : 'Le projet de loi sur le site de la Chambre d\'assemblée (nslegislature.ca)'}</a></p>
+${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (nslegislature.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (nslegislature.ca)'}</a></p>
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));

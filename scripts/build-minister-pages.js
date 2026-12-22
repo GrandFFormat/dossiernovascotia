@@ -144,7 +144,7 @@ export function construirePagesMinistres() {
     // (ministres/photos/<slug>.webp, repris de la version du 7 nov. 2026), sinon Wikimedia Commons.
     const photoParti = existsSync(`${DOSSIER}/photos/${slug}.webp`) ? `/${DOSSIER}/photos/${slug}.jpg` : null;
     if (photoParti) w.photo = null;
-    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://nslegislature.ca/" rel="noopener">${deux('Chambre d\'assemblée de la Nouvelle-Écosse', 'House of Assembly of Nova Scotia')}</a></figcaption></figure>`
+    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://nslegislature.ca/" rel="noopener">${deux('Assemblée législative de la Nouvelle-Écosse', 'House of Assembly of Nova Scotia')}</a></figcaption></figure>`
       : w.photo ?`<figure class="min-photo"><img src="${esc(w.photo.src)}" width="${w.photo.largeur}" height="${w.photo.hauteur}" alt="${esc(m.name)}"><figcaption>${esc(w.photo.auteur)}, ${w.photo.licenceUrl ? `<a href="${esc(w.photo.licenceUrl)}" rel="noopener license">${esc(w.photo.licence)}</a>` : esc(w.photo.licence)} · <a href="${esc(w.photo.fiche)}" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : '';
 
     const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${m.name}, minister — DossierNovaScotia`)}">
@@ -175,7 +175,7 @@ export function construirePagesMinistres() {
         : `<p><b class="presence-pastille presence-avenir">${deux('À venir', 'Coming')}</b> ${deux('Aucun vote nominal encore pour cette personne.', 'No recorded division yet for this person.')}</p>`}
 
       ${mandats || passees ? `<h2>${deux('Historique', 'History')}</h2>` : ''}
-      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à la Chambre d\'assemblée.' : `${mandats}e mandat à la Chambre d\'assemblée.`, mandats === 1 ? 'First term in the House of Assembly.' : `Term no. ${mandats} in the House of Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
+      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l\'Assemblée législative.' : `${mandats}e mandat à l\'Assemblée législative.`, mandats === 1 ? 'First term in the House of Assembly.' : `Term no. ${mandats} in the House of Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
 
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 

@@ -1,0 +1,581 @@
+{
+ "profils": {
+  "barbara-adams": {
+   "courriel": "barbadamsmla@gmail.com",
+   "telephone": "902-406-0656",
+   "postes": [
+    "Deputy Premier",
+    "Deputy President of the Executive Council",
+    "Minister of Seniors and Long-term Care",
+    "Minister responsible for Military Relations"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/BarbaraAdams.jpg",
+   "h1": "Honourable Barbara Adams",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:13:42.996Z"
+  },
+  "scott-armstrong": {
+   "courriel": "mlascottarmstrong@gmail.com",
+   "telephone": "902-639-8679",
+   "postes": [
+    "Attorney General and Minister of Justice",
+    "Provincial Secretary",
+    "Minister of Equity and Anti-Racism"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/ScottArmstrong.jpg",
+   "h1": "Honourable Scott Armstrong",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:13:53.060Z"
+  },
+  "jill-balser": {
+   "courriel": "hello@digbyannapolis.ca",
+   "telephone": "902-308-1992",
+   "postes": [
+    "Minister of Service Nova Scotia",
+    "Minister of Cyber Security and Digital Solutions"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/Jill_Balser.jpg",
+   "h1": "Honourable Jill Balser",
+   "cabinet": true,
+   "luLe": "2026-12-22T00:23:23.248Z"
+  },
+  "danielle-barkhouse": {
+   "courriel": "barkhousemla@gmail.com",
+   "telephone": "902-275-2501",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/DanielleBarkhouse.jpg",
+   "h1": "Honourable Danielle Barkhouse",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:23:43.105Z"
+  },
+  "trevor-boudreau": {
+   "courriel": "Info@trevorboudreau.ca",
+   "telephone": "902-535-2297",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/TrevorBoudreau.jpg",
+   "h1": "Honourable Trevor Boudreau",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:14:43.100Z"
+  },
+  "claude-bourgeois": {
+   "courriel": "claudebourgeoismla@gmail.com",
+   "telephone": "902-224-3624",
+   "postes": [],
+   "photo": null,
+   "h1": "Claude Bourgeois",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:15:02.852Z"
+  },
+  "david-bowlby": {
+   "courriel": "mladavidbowlby@gmail.com",
+   "telephone": "902-526-3283",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/DavidBowlby.jpg",
+   "h1": "David Bowlby",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:15:13.095Z"
+  },
+  "rick-burns": {
+   "courriel": "info@rickburnsmla.ca",
+   "telephone": "902-404-4393",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/RickBurns-Cropped.jpg",
+   "h1": "Rick Burns",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:15:23.126Z"
+  },
+  "claudia-chender": {
+   "courriel": "claudiachender@nsmla.ca",
+   "telephone": "902-406-2301",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/ClaudiaChender-Cropped.jpg",
+   "h1": "Claudia Chender",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:24:03.438Z"
+  },
+  "brian-comer": {
+   "courriel": "briancomermla@gmail.com",
+   "telephone": "902-564-8679",
+   "postes": [
+    "Minister of Addictions and Mental Health"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/BrianComer.jpg",
+   "h1": "Honourable Brian Comer",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:15:53.147Z"
+  },
+  "kendra-coombes": {
+   "courriel": "kendracoombes@nsmla.ca",
+   "telephone": "902-567-1339",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/KendraCoombes.jpg",
+   "h1": "Kendra Coombes",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:16:03.274Z"
+  },
+  "susan-corkum-greek": {
+   "courriel": "susancorkumgreekmla@gmail.com",
+   "telephone": "902-634-8708",
+   "postes": [
+    "Minister of Opportunities and Social Development"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/SusanCorkumGreek.jpg",
+   "h1": "Honourable Susan Corkum-Greek",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:16:13.266Z"
+  },
+  "becky-druhan": {
+   "courriel": "info@beckydruhan.ca",
+   "telephone": "902-530-5449",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/BeckyDruhan.jpg",
+   "h1": "Honourable Becky Druhan",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:24:13.427Z"
+  },
+  "adegoke-fadare": {
+   "courriel": "adegoke@adegokefadare.ca",
+   "telephone": "902-457-0364",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/AdegokeFadare.jpg",
+   "h1": "Adegoke Fadare",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:24:23.160Z"
+  },
+  "krista-gallagher": {
+   "courriel": "kristagallagher@nsmla.ca",
+   "telephone": "902-454-8365",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/KristaGallagher.jpg",
+   "h1": "Krista Gallagher",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:17:02.866Z"
+  },
+  "twila-rose-grosse": {
+   "courriel": "mlatwilagrosse@gmail.com",
+   "telephone": "902-377-3299",
+   "postes": [
+    "Minister of African Nova Scotian Affairs",
+    "Minister of the Public Service Commission"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/TwilaGrosse-Cropped_0.jpg",
+   "h1": "Honourable Twila Grosse",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:17:12.902Z"
+  },
+  "timothy-halman": {
+   "courriel": "timhalmanmla@gmail.com",
+   "telephone": "902-469-7353",
+   "postes": [
+    "Minister of Environment and Climate Change",
+    "Minister of Service Efficiency",
+    "Chair of Treasury and Policy Board"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/halmancropped.png",
+   "h1": "Honourable Timothy Halman",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:17:22.662Z"
+  },
+  "lina-hamid": {
+   "courriel": "linahamid@nsmla.ca",
+   "telephone": "902-404-3220",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/LinaHamid.jpg",
+   "h1": "Lina Hamid",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:24:33.475Z"
+  },
+  "suzy-hansen": {
+   "courriel": "suzyhansen@nsmla.ca",
+   "telephone": "902-455-7300",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/SuzyHansen.jpg",
+   "h1": "Suzy Hansen",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:18:03.083Z"
+  },
+  "nick-hilton": {
+   "courriel": "info@nickhilton.ca",
+   "telephone": "902-742-7777",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/NickHilton-Cropped.jpg",
+   "h1": "Nick Hilton",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:18:23.094Z"
+  },
+  "tim-houston": {
+   "courriel": "pictoueastamanda@gmail.com",
+   "telephone": "902-695-3582",
+   "postes": [
+    "Premier",
+    "President of the Executive Council",
+    "Minister of Intergovernmental Affairs",
+    "Minister of Energy",
+    "Minister of Trade"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/TimHouston-Cropped.jpg",
+   "h1": "Honourable Tim Houston",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:18:33.456Z"
+  },
+  "brad-bj-johns": {
+   "courriel": "mlabradjohns@gmail.com",
+   "telephone": "902-865-6467",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/BradJohns.jpg",
+   "h1": "Honourable Brad Johns",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:18:43.305Z"
+  },
+  "lisa-lachance": {
+   "courriel": "lisalachance@nsmla.ca",
+   "telephone": "902-220-3021",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/LisaLachance_0.jpg",
+   "h1": "Lisa Lachance",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:18:53.319Z"
+  },
+  "colton-leblanc": {
+   "courriel": "info@coltonleblanc.ca",
+   "telephone": "902-648-2020",
+   "postes": [
+    "Minister of Growth, Development and Defence Industries",
+    "Minister of Acadian Affairs and Francophonie"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/ColtonLeBlanc.jpg",
+   "h1": "Honourable Colton LeBlanc",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:19:13.080Z"
+  },
+  "susan-leblanc": {
+   "courriel": "susanleblanc@nsmla.ca",
+   "telephone": "902-463-6670",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/Susan_Leblanc_0.jpg",
+   "h1": "Susan Leblanc",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:24:43.263Z"
+  },
+  "john-.-lohr": {
+   "courriel": "johnlohrmla@gmail.com",
+   "telephone": "902-365-3420",
+   "postes": [
+    "Minister of Finance and Treasury Board",
+    "Minister of Labour Relations"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/JohnLohr.jpg",
+   "h1": "Honourable John Lohr",
+   "cabinet": true,
+   "luLe": "2026-12-22T00:25:03.213Z"
+  },
+  "john_a_macdonald": {
+   "courriel": "mlahantseast@gmail.com",
+   "telephone": "902-883-8649",
+   "postes": [
+    "Minister of Municipal Affairs"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/JohnAMacDonald.jpg",
+   "h1": "Honourable John A. MacDonald",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:20:13.594Z"
+  },
+  "danny-macgillivray": {
+   "courriel": "dannymla@bellaliant.com",
+   "telephone": "902-752-3646",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/DannyMacGillivray-Cropped.jpg",
+   "h1": "Danny MacGillivray",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:20:32.991Z"
+  },
+  "marco-macleod": {
+   "courriel": "info@marcomacleod.com",
+   "telephone": "902-485-8958",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/MarcoMacLeod.jpg",
+   "h1": "Honourable Marco MacLeod",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:20:53.333Z"
+  },
+  "kyle-macquarrie": {
+   "courriel": "mla@kylemacquarrie.ca",
+   "telephone": "902-258-2216",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/KyleMacQuarrie-Cropped.jpg",
+   "h1": "Kyle MacQuarrie",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:21:13.830Z"
+  },
+  "brendan-o.-maguire": {
+   "courriel": "brendan@brendanmaguire.ca",
+   "telephone": "902-444-0147",
+   "postes": [
+    "Minister of Education and Early Childhood Development"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/BrendanMaguire.jpg",
+   "h1": "Honourable Brendan Maguire",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:21:33.103Z"
+  },
+  "leah-martin": {
+   "courriel": "leahmartinmla@gmail.com",
+   "telephone": "902-462-8907",
+   "postes": [
+    "Minister of Communications",
+    "Minister responsible for L'nu Affairs",
+    "Minister responsible for the Advisory Council on the Status of Women Act",
+    "Minister responsible for Youth"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/LeahMartin_0.jpg",
+   "h1": "Honourable Leah Martin",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:21:53.026Z"
+  },
+  "kim-masland": {
+   "courriel": "Kim.maslandmla@gmail.com",
+   "telephone": "902-354-5470",
+   "postes": [
+    "Minister of Emergency Management"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/KimMasland_0.jpg",
+   "h1": "Honourable Kim Masland",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:22:03.972Z"
+  },
+  "brad-mcgowan": {
+   "courriel": "bradmcgowanMLA@gmail.com",
+   "telephone": "902-435-3848",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/BradMcGowan.jpg",
+   "h1": "Brad McGowan",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:22:13.194Z"
+  },
+  "derek-mombourquette": {
+   "courriel": "info@mombourquette.ca",
+   "telephone": "902-562-8870",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/DerrickMombourquette_0.jpg",
+   "h1": "Honourable Derek Mombourquette",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:22:23.735Z"
+  },
+  "greg-morrow": {
+   "courriel": "gregmorrow4gt@gmail.com",
+   "telephone": "902-533-2777",
+   "postes": [
+    "Minister of Agriculture"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/GregMorrow.jpg",
+   "h1": "Honourable Greg Morrow",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:22:33.572Z"
+  },
+  "tim-outhit": {
+   "courriel": "timouthitmla@gmail.com",
+   "telephone": "782-540-9849",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/TimOuthit.jpg",
+   "h1": "Tim Outhit",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:22:53.239Z"
+  },
+  "chris-palmer": {
+   "courriel": "chrispalmermla@gmail.com",
+   "telephone": "902-375-2554",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/chris-palmer-full.jpg",
+   "h1": "Chris Palmer",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:25:23.136Z"
+  },
+  "iain-rankin": {
+   "courriel": "info@iainrankin.ca",
+   "telephone": "902-404-7036",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/IainRankin-Cropped.jpg",
+   "h1": "Honourable Iain Rankin",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:23:34.482Z"
+  },
+  "dave-ritcey": {
+   "courriel": "mlaritcey@gmail.com",
+   "telephone": "902-897-0884",
+   "postes": [
+    "Minister of Communities, Culture, Tourism and Heritage",
+    "Minister of Gaelic Affairs"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/DaveRitcey.jpg",
+   "h1": "Honourable Dave Ritcey",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:23:54.375Z"
+  },
+  "ryan-robicheau": {
+   "courriel": "info@claremla.ca",
+   "telephone": "902-769-7518",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/RyanRobicheau.jpg",
+   "h1": "Ryan Robicheau",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:24:13.541Z"
+  },
+  "tory-rushton": {
+   "courriel": "toryrushtonmla@bellaliant.com",
+   "telephone": "902-597-4039",
+   "postes": [
+    "Minister of Natural Resources"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/ToryRushton.jpg",
+   "h1": "Honourable Tory Rushton",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:24:23.651Z"
+  },
+  "melissa-sheehy-richard": {
+   "courriel": "melissa.mlaoffice@gmail.com",
+   "telephone": "902-798-0121",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/melissa-sheehy-richard-full.jpg",
+   "h1": "Melissa Sheehy-Richard",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:24:43.499Z"
+  },
+  "kent-smith": {
+   "courriel": "Easternshore.MLA@novascotia.ca",
+   "telephone": "902-989-3772",
+   "postes": [
+    "Minister of Fisheries and Aquaculture"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/KentSmith-Cropped.jpg",
+   "h1": "Honourable Kent Smith",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:24:53.418Z"
+  },
+  "elizabeth-smith-mccrossin": {
+   "courriel": "mla@esmithmccrossinmla.com",
+   "telephone": "902-661-2288",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/ElizabethSmithMcCrossin.jpg",
+   "h1": "Elizabeth Smith-McCrossin",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:25:13.709Z"
+  },
+  "damian-stoilov": {
+   "courriel": "contact@damianstoilovmla.com",
+   "telephone": "902-405-3518",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/DamianStoilov.jpg",
+   "h1": "Damian Stoilov",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:25:33.469Z"
+  },
+  "tom-taggart": {
+   "courriel": "Tom.Taggartmla@gmail.com",
+   "telephone": "902-641-2335",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/TomTaggart.jpg",
+   "h1": "Tom Taggart",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:25:43.434Z"
+  },
+  "michelle-thompson": {
+   "courriel": "michellethompsonmla@gmail.com",
+   "telephone": "902-863-4266",
+   "postes": [
+    "Minister of Health and Wellness",
+    "Minister responsible for the Office of Healthcare Professionals Recruitment",
+    "Minister responsible for Healthcare Redevelopment"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/MichelleThompson-Cropped.jpg",
+   "h1": "Honourable Michelle Thompson",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:25:53.643Z"
+  },
+  "fred-tilley": {
+   "courriel": "mla@northsidewestmount.ca",
+   "telephone": "902-736-0546",
+   "postes": [
+    "Minister of Public Works"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/FredTilley.jpg",
+   "h1": "Honourable Fred Tilley",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:26:13.389Z"
+  },
+  "dianne-timmins": {
+   "courriel": "DianneTimminsMLA@gmail.com",
+   "telephone": "902-736-0301",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/DianneTimmins.jpg",
+   "h1": "Dianne Timmins",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:25:43.226Z"
+  },
+  "julie-vanexan": {
+   "courriel": "mlajulievanexan@gmail.com",
+   "telephone": "902-365-6210",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/JulieVanexan.jpg",
+   "h1": "Julie Vanexan",
+   "cabinet": false,
+   "luLe": "2026-12-22T00:26:03.164Z"
+  },
+  "john-white": {
+   "courriel": "Johnwhitemla@outlook.com",
+   "telephone": "902-849-8930",
+   "postes": [
+    "Minister of Housing"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/JohnWhite.jpg",
+   "h1": "Honourable John White",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:27:03.688Z"
+  },
+  "rod-wilson": {
+   "courriel": "rodwilson@nsmla.ca",
+   "telephone": "902-943-0221",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/RodWilson-Cropped.jpg",
+   "h1": "Rod Wilson",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:27:13.636Z"
+  },
+  "brian-wong": {
+   "courriel": "brianwongmla@gmail.com",
+   "telephone": "902-576-3411",
+   "postes": [
+    "Minister of Advanced Education"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/BrianWong.jpg",
+   "h1": "Honourable Brian Wong",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:27:23.721Z"
+  },
+  "paul-wozney": {
+   "courriel": "paulwozney@nsmla.ca",
+   "telephone": "902-864-6271",
+   "postes": [],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/PaulWozney.jpg",
+   "h1": "Paul Wozney",
+   "cabinet": false,
+   "luLe": "2026-12-21T21:27:33.690Z"
+  },
+  "nolan-young": {
+   "courriel": "nolan.young@shelburnemla.ca",
+   "telephone": "902-875-6362",
+   "postes": [
+    "Minister of Labour, Skills and Immigration"
+   ],
+   "photo": "https://nslegislature.ca/sites/default/files/mlas/images/NolanYoung-Cropped.jpg",
+   "h1": "Honourable Nolan Young",
+   "cabinet": true,
+   "luLe": "2026-12-21T21:27:53.698Z"
+  }
+ },
+ "source": "https://nslegislature.ca/members/profiles-table",
+ "scrapedAt": "2026-12-22T01:34:49.240Z",
+ "presidence": {
+  "nom": "Danielle Barkhouse",
+  "luLe": "2026-12-22T01:34:49.240Z"
+ }
+}

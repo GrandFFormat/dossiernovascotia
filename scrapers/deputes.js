@@ -11,8 +11,9 @@
 //      retire ; la jonction passe par cleNom() et, pour les parrains, par le slug du profil.
 //   2. Le profil d'un·e ministre donne deux adresses : le bureau de circonscription (« E-mail: … »
 //      sous « Constituency office ») et l'adresse d'affaires du ministère. On garde la première.
-//   3. La page du Speaker (/members/speaker) tombe souvent en HTTP 500 : la présidence est lue dans
-//      le profil (« Speaker » dans les responsabilités) ou laissée vide, jamais devinée.
+//   3. Le profil de la présidence ne dit PAS qu'elle préside. On la lit sur /members/speaker, « The
+//      current Speaker … is the Honourable X. ». La page tombe souvent en HTTP 500 : la dernière
+//      lecture réussie reste en cache. Jamais lue : la présidence reste vide, jamais devinée.
 //
 // Le nombre de sièges est lu sur la page d'accueil française (« Représentation des partis (56
 // sièges) »), une source distincte du tableau : c'est le contrôle de l'étape 4.
@@ -160,6 +161,11 @@ async function main() {
     }
     if ((lus + rates.length) % 10 === 0) writeFileSync(PROFILS, JSON.stringify(profils, null, 1) + '\n');
   }
+  try {
+    const m = texte(await lire('/members/speaker')).match(/current Speaker of the Nova Scotia House of Assembly is (?:the )?(?:Honourable |Hon\. )?([^.]{4,60})\./i);
+    if (m) profils.presidence = { nom: m[1].trim(), luLe: new Date().toISOString() };
+    else console.log('  ⚠ /members/speaker : phrase de la présidence introuvable, dernière lecture gardée');
+  } catch (e) { console.log(`  présidence : ${e.message.slice(-20)}, dernière lecture gardée`); }
   profils.source = HOTE + SOURCE;
   profils.scrapedAt = new Date().toISOString();
   if (!existsSync('data')) mkdirSync('data');
@@ -170,7 +176,7 @@ async function main() {
     d.telephone = p.telephone ?? null;
     d.postes = p.postes ?? [];
     d.photoOfficielle = p.photo ?? null;
-    if (d.postes.some((x) => /^Speaker\b/i.test(x))) d.role = 'speaker';
+    if (d.postes.some((x) => /^Speaker\b/i.test(x)) || (profils.presidence && cleNom(profils.presidence.nom) === d.cle)) d.role = 'speaker';
   }
   console.log(`  profils : ${lus} lus, ${deputes.length - lus - rates.length} repris du cache${rates.length ? `, ${rates.length} refusés : ${rates.join(', ')}` : ''}`);
 
@@ -248,7 +254,7 @@ async function main() {
   console.log(`  circonscriptions distinctes : ${districts.size}${districts.size === deputes.length ? '' : ' ⚠ ne correspond pas au nombre de membres'}`);
   console.log(`  clés de jonction uniques : ${clesDoubles.length ? `NON — ${clesDoubles.join(', ')} ⚠` : 'oui'}`);
   console.log(`  avec courriel : ${deputes.filter((d) => d.courriel).length} · avec téléphone : ${deputes.filter((d) => d.telephone).length}`);
-  console.log(`  présidence : ${deputes.find((d) => d.role === 'speaker')?.name ?? '⚠ non trouvée dans les profils'}`);
+  console.log(`  présidence : ${deputes.find((d) => d.role === 'speaker')?.name ?? '⚠ non trouvée'}`);
   console.log(`  Conseil exécutif : ${ministers.length} (crochets « Cabinet » du tableau : ${crochets})${ministers.length !== crochets ? ' ⚠ écart' : ''} · premier ministre : ${ministers.find((m) => m.premier)?.name ?? '⚠ absent'}`);
 }
 

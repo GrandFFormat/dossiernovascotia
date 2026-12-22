@@ -32,6 +32,9 @@
 //   node scrapers/ns-resumes.js --limit 4       un petit lot (4 projets) pour relire à la main
 //   node scrapers/ns-resumes.js                 tout ce qui manque
 //   node scrapers/ns-resumes.js --session 2     une seule session
+//   node scrapers/ns-resumes.js --hors-ligne    seulement les textes déjà en cache
+//   node scrapers/ns-resumes.js --nums 36,68    ces projets seulement
+//   node scrapers/ns-resumes.js --groupe        un seul envoi, à moitié prix (pour un gros lot)
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -46,13 +49,14 @@ const TITRES = 'data/titres-fr.json';
 const CACHE_TEXTES = 'data/textes';
 
 const MODELE = 'claude-sonnet-5';
-const VERSION_CONSIGNE = 3;        // à incrémenter quand la consigne change
+const VERSION_CONSIGNE = 4;        // à incrémenter quand la consigne change
 // v2 (18 déc. 2026) : la v1 venait de l'Alberta. Elle disait que les « Explanatory Notes » sont à
 // la fin du projet puis recopient la loi en vigueur, donc de s'en méfier. Mesuré sur les 42 textes
 // de N.-É. : elles sont AVANT « BE IT ENACTED » dans 40 cas, jamais après. Elles décrivent ce
 // que le projet ferait, donc la v1 écartait la meilleure source.
 // v3 (18 déc. 2026, T.-N.-L.) : le premier lot d'essai avait écrit le terme du Québec ; le nom de
 // l'assemblée est fixé dans la consigne. En Nouvelle-Écosse : « Assemblée législative ».
+// v4 (21 déc. 2026, N.-É.) : « on or after November 1 » était rendu par « après le 1er novembre ».
 const MAX_SIGNES = Infinity;   // aucun plafond : la N.-É. a peu de très longs projets, et Martin a tranché pour « sans plafond »
 const MAX_PUCES = 7;
 const MAX_JETONS_SORTIE = 2000;    // deux listes de puces et un titre : jamais coupé au milieu
@@ -79,6 +83,7 @@ Substance:
 - Do not describe the legislative process (readings, committee, royal assent) — the site already shows that elsewhere. Say what the bill DOES.
 - Prefer concrete changes that reach people — amounts, obligations, prohibitions, new bodies, dates — over legal machinery.
 - Never recompute or round a figure: copy it as the text gives it.
+- Keep dates exact in both languages: "on or after November 1" is « à compter du 1er novembre » or « le 1er novembre ou après », never « après le 1er novembre ».
 - If the text is procedural, too short or too technical to summarise honestly, set sansContenu to true and return empty bullet lists (still give titre_fr). That is a valid answer, and a better one than padding.`;
 
 const OUTIL = {
@@ -143,7 +148,11 @@ async function texteOfficiel(projet) {
     // Le robot repart d'un disque vide : data/textes/ est hors de git. Si textes.js n'a pas
     // tourné, on va chercher la page nous-mêmes et on garnit le cache, comme lui.
     if (!projet.url) return null;
-    html = await lire(projet.url);
+    // --hors-ligne : la récolte lit déjà le site ; on ne double pas ses lectures.
+    if (aDrapeau('hors-ligne')) return undefined;
+    // Un HTTP 500 (fréquent ici) saute CE projet, sans titre seul : il sera repris au passage suivant.
+    try { html = await lire(projet.url); }
+    catch (e) { console.log(`  projet ${projet.numero} — texte refusé par la source (${e.message.slice(-20)})`); return undefined; }
     writeFileSync(chemin, html, 'utf8');
   }
   const brut = htmlEnTexte(html);
@@ -166,6 +175,7 @@ async function main() {
   const limite = Number(valeur('limit')) || Infinity;
   const session = valeur('session') ? Number(valeur('session')) : null;
   const essai = aDrapeau('dry-run');
+  const nums = valeur('nums')?.split(',') || null;
 
   const deja = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf8')) : { resumes: {} };
   const resumes = deja.resumes || {};
@@ -175,6 +185,7 @@ async function main() {
   // Les plus récents d'abord : la session en cours compte le plus.
   const projets = projetsFichier.bills
     .filter((p) => !session || p.introSession === session)
+    .filter((p) => !nums || nums.includes(String(p.num)))
     .sort((a, b) => (b.introSession - a.introSession) || String(a.num).localeCompare(String(b.num), 'en', { numeric: true }));
   console.log(`Résumés en langage clair — ${projets.length} projets de loi`);
   console.log(`modèle ${MODELE}, consigne v${VERSION_CONSIGNE}${essai ? ' — ESSAI, rien ne sera dépensé' : ''}`);
@@ -187,6 +198,7 @@ async function main() {
   for (const projet of projets) {
     projet.numero = `${projet.legislature}-${projet.introSession}-${projet.num}`;
     const texte = await texteOfficiel(projet);
+    if (texte === undefined) continue;   // pas lu cette fois-ci : on ne conclut rien
     if (!texte) {
       console.log(`  projet ${projet.numero} — aucun texte lisible`);
       if (!titres.titres[projet.numero] && (projet.titleEn || projet.title)) titresSeuls.push(projet);
@@ -260,30 +272,34 @@ async function main() {
     } else console.log(`  ${projet.numero} — titre seul ÉCARTÉ (réponse mal formée)`);
     enregistrer();
   }
-  for (const x of lot) {
+  // Quatre projets à la fois : 309 à la file prendraient près d'une heure.
+  const demande = (x) => {
     const entete = x.tronque
       ? `\n\nWARNING: the text below was TRUNCATED at ${MAX_SIGNES} characters. Summarise what you read, without pretending to cover the rest.`
       : '';
     const titre = x.projet.titleEn || x.projet.title;
-    const reponse = await anthropic.messages.create({
+    return {
       model: MODELE,
       max_tokens: MAX_JETONS_SORTIE,
       system: CONSIGNE + entete,
       tools: [OUTIL],
       tool_choice: { type: 'tool', name: 'resume' },
       messages: [{ role: 'user', content: `Bill ${x.projet.num}, ${titre}\n\n${x.texte}` }],
-    });
+    };
+  };
+  // Le tarif d'un envoi groupé (Batches API) est la moitié du plein tarif.
+  const recevoir = (x, reponse, rabais = 1) => {
 
     const sortie = reponse.content.find((c) => c.type === 'tool_use')?.input;
     if (!sortie) throw new Error(`projet ${x.projet.numero} : le modèle n'a pas répondu par l'outil.`);
     const u = reponse.usage;
-    coutReel += (u.input_tokens / 1e6) * TARIF.entree + (u.output_tokens / 1e6) * TARIF.sortie;
+    coutReel += rabais * ((u.input_tokens / 1e6) * TARIF.entree + (u.output_tokens / 1e6) * TARIF.sortie);
 
     let puces = { en: [], fr: [] };
     if (!sortie.sansContenu) {
       try {
         puces = { en: normaliserPuces(sortie.puces_en, x, 'en'), fr: normaliserPuces(sortie.puces_fr, x, 'fr') };
-      } catch (e) { console.log(`  ${x.projet.numero} — ÉCARTÉ : ${e.message}`); continue; }
+      } catch (e) { console.log(`  ${x.projet.numero} — ÉCARTÉ : ${e.message}`); return; }
     }
     if (typeof sortie.titre_fr === 'string' && sortie.titre_fr.trim() && sortie.titre_fr.length < 300) {
       titres.titres[x.projet.numero] = apostropheFr(sortie.titre_fr.trim().replace(/^Projet de loi\s+\S+\s*,\s*/i, ''));
@@ -304,7 +320,41 @@ async function main() {
     const etat = sortie.sansContenu ? 'sans contenu à résumer' : `${puces.en.length} + ${puces.fr.length} puces`;
     console.log(`  ${x.projet.numero} — ${etat}${x.tronque ? ', texte tronqué' : ''}`);
     enregistrer();   // après chaque projet : un arrêt en cours de route ne fait rien repayer
+  };
+  if (aDrapeau('groupe') && lot.length) {
+    // --groupe : tout le lot en un envoi, à moitié prix ; la réponse vient en minutes ou en heures.
+    // L'identifiant est noté dans data/textes/lot-resumes.txt : --reprendre-lot ID relit un envoi déjà payé.
+    let id = valeur('reprendre-lot');
+    if (!id) {
+      id = (await anthropic.messages.batches.create({
+        requests: lot.map((x) => ({ custom_id: x.projet.numero, params: demande(x) })),
+      })).id;
+      writeFileSync('data/textes/lot-resumes.txt', `${id}\n`);
+    }
+    console.log(`  envoi groupé ${id}`);
+    for (;;) {
+      const e = await anthropic.messages.batches.retrieve(id);
+      if (e.processing_status === 'ended') break;
+      await new Promise((ok) => setTimeout(ok, 20000));
+    }
+    const parNumero = new Map(lot.map((x) => [x.projet.numero, x]));
+    for await (const res of await anthropic.messages.batches.results(id)) {
+      const x = parNumero.get(res.custom_id);
+      if (!x) continue;
+      if (res.result.type !== 'succeeded') { console.log(`  ${res.custom_id} — ÉCHEC : ${res.result.type}`); continue; }
+      try { recevoir(x, res.result.message, 0.5); } catch (e) { console.log(`  ${res.custom_id} — ÉCHEC : ${String(e.message).slice(0, 160)}`); }
+    }
+    enregistrer();
+    console.log(`\n${faits} projets résumés (FR + EN), ${coutReel.toFixed(2)} $ US réellement dépensés.`);
+    return;
   }
+  const file = [...lot];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (file.length) {
+      const x = file.shift();
+      try { recevoir(x, await anthropic.messages.create(demande(x))); } catch (e) { console.log(`  ${x.projet.numero} — ÉCHEC : ${String(e.message).slice(0, 160)}`); }
+    }
+  }));
   enregistrer();
   console.log(`\n${faits} projets résumés (FR + EN), ${coutReel.toFixed(2)} $ US réellement dépensés.`);
 }

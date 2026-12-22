@@ -13,8 +13,8 @@
 ## Assemblée législative de la Nouvelle-Écosse
 
 - [Projets de loi](https://dossiernovascotia.ca/projets-de-loi): les 309 projets de loi de la 65e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
-- [Votes nominatifs](https://dossiernovascotia.ca/votes): 0 votes par appel nominal, député·e par député·e, sans interprétation.
-- [Ministres et député·e·s](https://dossiernovascotia.ca/ministres): les 21 membres du Conseil exécutif, les 56 député·e·s, leur circonscription et leur présence aux votes.
+- [Votes nominatifs](https://dossiernovascotia.ca/votes): 21 votes par appel nominal, député·e par député·e, sans interprétation.
+- [Ministres et député·e·s](https://dossiernovascotia.ca/ministres): les 23 membres du Conseil exécutif, les 56 député·e·s, leur circonscription et leur présence aux votes.
 - [Lexique](https://dossiernovascotia.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
 - [Les règles du site](https://dossiernovascotia.ca/regles): d'où viennent les données et ce que le site s'interdit.
 - [Mises à jour du site](https://dossiernovascotia.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.

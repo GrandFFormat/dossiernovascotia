@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
+     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+</script>
+<script src="/commun/consentement.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* La langue, avant d'afficher quoi que ce soit — EXACTEMENT la décision de langueDeDepart
+   (commun/dq.js) : « ?lang=en » dans l'adresse, sinon le choix gardé dans dvq:langue (commun à
+   tout le site) ; en revenant par Précédent ou Suivant, le choix gardé passe avant l'adresse.
+   En anglais, la page reste cachée le temps que dq.js la traduise : 1,5 s au plus, même s'il
+   échoue. lang="en" n'est posé qu'au moment de traduire (dq.js) : si la traduction n'arrive pas,
+   la page française ne s'annonce pas en anglais.
+   Tout est dans une fonction : une variable globale ici entrerait en collision avec les
+   déclarations de dq.js et le ferait planter en entier. */
+(function(){
+  try{
+    var valide = function(l){ return l === 'en' || l === 'fr'; };
+    var gardee = null;
+    try{ gardee = localStorage.getItem('dvq:langue'); }catch(e){}
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var parHistorique = !!nav && nav.type === 'back_forward';
+    var choix = (parHistorique && valide(gardee)) ? gardee : (valide(q) ? q : gardee);
+    if(choix !== 'en') return;
+    var racine = document.documentElement;
+    racine.classList.add('dq-en');
+    setTimeout(function(){ racine.classList.add('dq-pret'); }, 1500);
+  }catch(e){}
+})();
+</script>
+<title>Projet de loi 90 (N.-É.) : Loi modifiant le chapitre 2 des Lois de 2010, la Loi sur… — DossierNovaScotia</title>
+<meta name="description" content="Projet de loi 90 : À compter de l’exercice financier débutant le 1er avril 2025, le ministre des Finances doit faire rapport des mandats spéciaux et…">
+<link rel="canonical" href="https://dossiernovascotia.ca/projets-de-loi/90-65-1">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernovascotia.ca/projets-de-loi/90-65-1">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernovascotia.ca/en/projets-de-loi/90-65-1">
+<link rel="alternate" hreflang="x-default" href="https://dossiernovascotia.ca/projets-de-loi/90-65-1">
+<!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
+     21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E4FC1">
+
+<!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DossierNovaScotia">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Projet de loi 90 (N.-É.) : Loi modifiant le chapitre 2 des Lois de 2010, la Loi sur… — DossierNovaScotia">
+<meta property="og:description" content="Projet de loi 90 : À compter de l’exercice financier débutant le 1er avril 2025, le ministre des Finances doit faire rapport des mandats spéciaux et…">
+<meta property="og:url" content="https://dossiernovascotia.ca/projets-de-loi/90-65-1">
+<meta property="og:image" content="https://dossiernovascotia.ca/dossiernovascotia-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DossierNovaScotia — veille citoyenne de l’Assemblée législative de la Nouvelle-Écosse">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projet de loi 90 (N.-É.) : Loi modifiant le chapitre 2 des Lois de 2010, la Loi sur… — DossierNovaScotia">
+<meta name="twitter:description" content="Projet de loi 90 : À compter de l’exercice financier débutant le 1er avril 2025, le ministre des Finances doit faire rapport des mandats spéciaux et…">
+<meta name="twitter:image" content="https://dossiernovascotia.ca/dossiernovascotia-partage.png">
+
+<link rel="icon" type="image/svg+xml" href="/commun/ns.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/ns-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/ns-512.png">
+<link rel="apple-touch-icon" href="/commun/ns-512.png">
+
+<!-- Données structurées (aide Google à comprendre le site) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://dossiernovascotia.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projets de loi",
+          "item": "https://dossiernovascotia.ca/projets-de-loi"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Projet de loi 90",
+          "item": "https://dossiernovascotia.ca/projets-de-loi/90-65-1"
+        }
+      ]
+    },
+    {
+      "@type": "Legislation",
+      "name": "Loi modifiant le chapitre 2 des Lois de 2010, la Loi sur les finances",
+      "alternateName": "Projet de loi 90",
+      "legislationIdentifier": "65-1-90",
+      "legislationJurisdiction": "Nova Scotia",
+      "legislationType": "Public de député·e",
+      "inLanguage": "fr-CA",
+      "legislationDate": "2025-03-18",
+      "author": {
+        "@type": "Person",
+        "name": "Elizabeth Smith-McCrossin"
+      },
+      "sameAs": "https://nslegislature.ca/legc/bills/65th_1st/1st_read/b090.htm",
+      "url": "https://dossiernovascotia.ca/projets-de-loi/90-65-1"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/commun/dq.css">
+<!-- Le design de la Nouvelle-Écosse (ns.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/ns.css">
+</head>
+<body data-page="projets" data-donnees="bills,deputesRaw,stats">
+<a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
+
+<!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
+     données par renderTicker() (appelé une fois les datasets chargés). -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-text" id="tickerA">● DossierNovaScotia — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNovaScotia — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div id="dq-topbar">
+<header class="top">
+  <div class="brand">
+    <div class="brand-text" role="button" tabindex="0" aria-label="Retour à l'aperçu" onclick="goToTab('apercu')">
+      <!-- Volontairement un div, et non un titre de niveau 1 : le nom du site se
+           répète sur chaque page, alors que le titre de niveau 1 doit annoncer
+           le sujet de LA page. C'est le titre de une de la vue active qui joue
+           ce rôle, et le générateur de pages de section s'en assure.
+           (Pas de balise écrite en toutes lettres dans ce commentaire : elle
+           fausserait les outils qui comptent les titres à l'expression
+           régulière.) -->
+      <div class="brand-title">Dossier<span class="brand-blue">Nova Scotia</span></div>
+      <p>Qui siège, qui légifère, qui vote quoi</p>
+    </div>
+    <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
+         Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0"
+       title="Aller au site fédéral — DossierCanada"
+       aria-label="Aller au site fédéral — DossierCanada"
+       onclick="goToFederal(event)">
+      <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>
+    </a>
+    <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
+         7 novembre. Deux raisons de la ramener ici : ce menu ne mène pas à une section du site
+         mais à d'AUTRES sites, et dans la barre il vivait à l'intérieur d'un conteneur qui défile
+         (nav.tabs, overflow-x:auto). Or overflow-x:auto force overflow-y:auto : le panneau qui
+         descend sous la barre était découpé, donc invisible, et son débordement faisait
+         apparaître une barre de défilement grise en travers des onglets. Hors de la barre, le
+         conflit n'existe pas. -->
+    <details class="villes-menu" id="villesMenu">
+      <summary class="city-flip nav-villes" title="Les volets municipaux" aria-label="Les volets municipaux">
+        <span data-i18n="nav.villes">Villes</span>
+      </summary>
+      <ul>
+        <!-- Nouvelle-Écosse : aucun volet de ville pour l'instant. -->
+        <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
+      </ul>
+    </details>
+    <!-- Les volets municipaux (DossierVille) : un bouton « Villes » qui ouvre la liste.
+         Vrais liens <a href> : le clavier, le clic du milieu et « ouvrir dans un
+         nouvel onglet » fonctionnent sans une ligne de code. La barre oblique finale
+         est OBLIGATOIRE — sans elle, les chemins relatifs du volet (assets/, data/)
+         se résolvent depuis la racine du site. Plus de rel="nofollow" depuis le
+         21 sept. 2026 : les volets sont ouverts aux moteurs de recherche. Le chemin dit /quebec/ : c'est la
+         liste, sous « Villes », qui dit qu'il s'agit de la ville. -->
+  </div>
+  <!-- Nav DANS la ligne du header (maquette : logo | menu | contrôles sur
+       UNE seule rangée). Sur mobile, le nav devient le panneau plein écran
+       du hamburger (position:fixed), peu importe où il vit dans le DOM. -->
+  <nav class="tabs">
+    <div class="close-menu" id="closeMenuBtn"><span data-i18n="nav.close">Fermer</span> ✕</div>
+    <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
+         /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
+    <a href="/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Aperçu</span></a>
+    <a href="/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministres</span></a>
+    <a class="active" aria-current="page" href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
+    <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
+         loi, et /votes reste lié du pied de page et de la page des projets. -->
+    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première -->
+    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
+    <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
+         pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
+  </nav>
+  <div class="header-ctrls">
+    <a class="lien-benevoles" href="/benevoles" aria-label="S’impliquer / Get involved" title="S’impliquer / Get involved"><img class="paix-clair" src="/commun/paix-plein.svg" alt="" width="21" height="22"><img class="paix-sombre" src="/commun/paix-contour.svg" alt="" width="21" height="22"></a>
+    <div class="font-size-ctrl" id="fontSizeCtrl">
+      <button id="fontMinus" aria-label="Réduire le texte">A−</button>
+      <span id="fontPct">100%</span>
+      <button id="fontPlus" aria-label="Agrandir le texte">A+</button>
+    </div>
+    <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
+         vient donc entièrement de aria-label, que le JS tient à jour. -->
+    <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Passer au thème sombre" title="Passer au thème sombre"></button>
+    <button class="lang-toggle" id="langToggle">English</button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+</div>
+
+<script>
+/* Bascule le bloc logo+menu en mode compact après un peu de défilement.
+   Hystérésis (80 vs 20) pour éviter le clignotement autour du seuil. */
+(function(){
+  var bar = document.getElementById('dq-topbar');
+  var compact = false;
+  function onScroll(){
+    var y = window.scrollY;
+    if(!compact && y > 80){ compact = true; bar.classList.add('compact'); }
+    else if(compact && y < 20){ compact = false; bar.classList.remove('compact'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+// Ouvre le site fédéral DossierCanada dans un nouvel onglet.
+function goToFederal(evt){
+  if(evt) evt.stopPropagation();
+  window.open('https://dossiercanada.ca/', '_blank', 'noopener');
+}
+// Feuille d'érable : flippe jaune ↔ rouge toutes les 20 secondes.
+(function(){
+  var leaf = document.getElementById('mapleFlip');
+  if(!leaf) return;
+  setInterval(function(){ leaf.classList.toggle('is-red'); }, 20000);
+})();
+
+// Menu « Villes » : compte les clics vers chaque volet municipal (événement
+// personnalisé Vercel Web Analytics — onglet « Events » du tableau de bord), et
+// referme le menu quand on clique ailleurs ou qu'on appuie sur Échap.
+(function(){
+  var menu = document.getElementById('villesMenu');
+  if(!menu) return;
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.va) window.va('event', { name: 'clic_icone_ville', data: { ville: a.getAttribute('href') } });
+    });
+  });
+  document.addEventListener('click', function(e){ if(menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+})();
+</script>
+
+<div class="app" id="contenu" tabindex="-1">
+
+  <!-- APERÇU -->
+  <section class="view active" id="view-projets">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><a href="/projets-de-loi" data-i18n="fil.projets">Projets de loi</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Projet de loi 90</span></nav>
+    <!-- Hero de vue (refonte brutaliste) -->
+    <div class="view-hero">
+      <div class="hero-h1 hero-h1-md">
+        <h1 class="hero-sujet">Projet de loi 90 : Loi modifiant le chapitre 2 des Lois de 2010, la Loi sur les finances</h1>
+        <span data-i18n="projhero.l1">Projets de loi,</span>
+        <span class="hero-outline" data-i18n="projhero.l2">traduits en clair.</span>
+      </div>
+      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son étape réelle et la date de chaque lecture. <b>Le texte intégral reste toujours à un clic, sur nslegislature.ca.</b></p>
+
+      <!-- Recherche façon maquette + 4 filtres rapides (actif = noir/jaune) -->
+      <div class="projets-controls">
+        <div class="brutal-search">
+          <span class="bs-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="searchBills" data-i18n-placeholder="ph.searchBills" placeholder="Numéro, titre ou mot-clé…">
+        </div>
+        <!-- Tri par activité. La logique existait déjà (toggleBillsSort) mais
+             AUCUN bouton ne la déclenchait : la liste était figée sur « activité
+             la plus récente » sans que personne puisse en sortir. -->
+        <button class="sort-toggle" id="sortToggle" onclick="toggleBillsSort()">↓ Activité récente</button>
+        <div class="quick-filters" id="billsQuickFilters"></div>
+      </div>
+    </div>
+
+    <!-- Bande légende : le chemin d'un projet (les 3 étapes RÉELLES du site) -->
+    <div class="legend-strip bleed">
+      <span class="legend-label" data-i18n="legend.label">Le chemin d'un projet de loi :</span>
+      <span class="legend-chips">
+        <span class="bstep" data-i18n="legend.s1">Première lecture</span><span class="legend-arrow">→</span>
+        <a class="bstep bstep-lien" href="/lexique#etape-etude" data-i18n="legend.s2">Deuxième lecture et comité</a><span class="legend-arrow">→</span>
+        <a class="bstep bstep-lien" href="/lexique#etape-adoption" data-i18n="legend.s3">Troisième lecture / Sanction</a>
+      </span>
+      <!-- #etapes : les étapes du Lexique, plutôt que le haut de la page (lobbyistes d'abord). -->
+      <a class="legend-link" href="/lexique#etapes" data-i18n="legend.link">C'est quoi ces étapes ? → Lexique</a>
+    </div>
+    <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
+         comprises, reste sur /votes (30 oct. 2026). -->
+    <p class="archives-note" id="lienTousVotes"><a href="/votes" data-i18n="projets.tousvotes">Tous les votes nominaux, motions comprises →</a></p>
+
+    <!-- Titre de résultats (change avec le filtre actif) -->
+    <div class="section-head min-group-head" id="billsResultHead">
+      <div><h2 id="billsResultTitle">Tous les projets</h2></div>
+      <span class="head-note" id="billsResultNote"></span>
+    </div>
+
+    <div id="billsList"><article class="bill-prerendu">
+<h2><span class="enbref-tag">En bref · </span>Dès avril 2025, le ministre des Finances devrait présenter un rapport annuel sur les mandats spéciaux pour examen par le Comité des subsides de l’Assemblée législative.</h2>
+<p class="titre-officiel-court"><b>Titre officiel, en anglais :</b> An Act to Amend Chapter 2 of the Acts of 2010, the Finance Act</p>
+<p>Déposé en première lecture le 18 mars 2025 · Parrain : Elizabeth Smith-McCrossin</p>
+<ul class="bill-summary-list"><li>À compter de l’exercice financier débutant le 1er avril 2025, le ministre des Finances doit faire rapport des mandats spéciaux et affectations de crédits de l’année</li><li>Le ministre doit déposer ce rapport sans délai à l’Assemblée législative, ou dès la première séance si elle ne siège pas</li><li>Le président doit renvoyer le rapport au Comité plénier des subsides</li><li>Les règles d’étude des prévisions budgétaires s’appliquent, avec les adaptations nécessaires, à l’étude de ce rapport</li><li>Le Comité plénier des subsides peut étudier le rapport pendant un maximum de quinze heures</li></ul>
+<p><a href="https://nslegislature.ca/legc/bills/65th_1st/1st_read/b090.htm" rel="noopener">Le projet de loi sur le site de l'Assemblée législative (nslegislature.ca)</a></p>
+</article></div>
+    <div class="prerendu" data-prerendu="bills">
+      <h2>Les autres projets de la 1re session</h2>
+      <ul aria-label="Projets de loi">
+        <li><a href="/projets-de-loi/240-65-1">Projet de loi 240</a> — Loi établissant un comité consultatif 2ELGBTQIA+</li>
+        <li><a href="/projets-de-loi/58-65-1">Projet de loi 58</a> — Loi établissant une déclaration des droits des personnes 2ELGBTQIA+</li>
+        <li><a href="/projets-de-loi/214-65-1">Projet de loi 214</a> — Loi modifiant le chapitre 18 des Lois de 2006, la Loi sur la pratique sage-femme</li>
+        <li><a href="/projets-de-loi/112-65-1">Projet de loi 112</a> — Loi modifiant le chapitre 7 des Lois de 2011, la Loi sur l’équité du prix des médicaments, afin d’élargir l’accès à la PrEP</li>
+        <li><a href="/projets-de-loi/285-65-1">Projet de loi 285</a> — Loi visant à améliorer l’accès aux soins primaires</li>
+        <li><a href="/projets-de-loi/106-65-1">Projet de loi 106</a> — Loi visant à assurer la responsabilité publique à l’égard des lois non proclamées</li>
+        <li><a href="/projets-de-loi/287-65-1">Projet de loi 287</a> — Loi établissant un plan d’action sur l’accès aux soins d’urgence</li>
+        <li><a href="/projets-de-loi/246-65-1">Projet de loi 246</a> — Loi concernant un cadre provincial sur le trouble déficitaire de l’attention avec hyperactivité</li>
+        <li><a href="/projets-de-loi/11-65-1">Projet de loi 11</a> — Loi sur l’efficacité administrative et l’imputabilité en matière de santé</li>
+        <li><a href="/projets-de-loi/212-65-1">Projet de loi 212</a> — Loi concernant des mesures administratives relatives au logement</li>
+        <li><a href="/projets-de-loi/12-65-1">Projet de loi 12</a> — Loi concernant l’éducation supérieure et la recherche</li>
+        <li><a href="/projets-de-loi/167-65-1">Projet de loi 167</a> — Loi visant à rendre les services de garde d’enfants abordables et accessibles</li>
+        <li><a href="/projets-de-loi/207-65-1">Projet de loi 207</a> — Loi visant à rendre les services de garde abordables et accessibles</li>
+        <li><a href="/projets-de-loi/254-65-1">Projet de loi 254</a> — Loi sur l’accession à la propriété abordable pour les Néo-Écossais</li>
+        <li><a href="/projets-de-loi/181-65-1">Projet de loi 181</a> — Loi sur la responsabilisation en matière de logement abordable</li>
+        <li><a href="/projets-de-loi/222-65-1">Projet de loi 222</a> — Loi sur la responsabilisation en matière de logement abordable</li>
+        <li><a href="/projets-de-loi/278-65-1">Projet de loi 278</a> — Loi sur la reconnaissance du patrimoine afro-néo-écossais</li>
+        <li><a href="/projets-de-loi/179-65-1">Projet de loi 179</a> — Loi sur la stabilité du revenu des producteurs agricoles</li>
+        <li><a href="/projets-de-loi/40-65-1">Projet de loi 40</a> — Loi établissant le Secrétariat à l’agriculture et à la sécurité alimentaire</li>
+        <li><a href="/projets-de-loi/66-65-1">Projet de loi 66</a> — Loi sur la stratégie d’expansion agricole</li>
+        <li><a href="/projets-de-loi/6-65-1">Projet de loi 6</a> — Loi concernant l’agriculture, l’énergie et les ressources naturelles</li>
+        <li><a href="/projets-de-loi/81-65-1">Projet de loi 81</a> — Loi de 2025 sur les crédits budgétaires</li>
+        <li><a href="/projets-de-loi/247-65-1">Projet de loi 247</a> — Loi de 2026 sur les crédits</li>
+        <li><a href="/projets-de-loi/63-65-1">Projet de loi 63</a> — Loi de modernisation de l’aquaculture en Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/80-65-1">Projet de loi 80</a> — Loi modifiant le chapitre 23 des Lois révisées de 1989, la Loi sur l’évaluation foncière</li>
+        <li><a href="/projets-de-loi/9-65-1">Projet de loi 9</a> — Loi visant à réduire les barrières au commerce interprovincial dans le Canada atlantique</li>
+        <li><a href="/projets-de-loi/8-65-1">Projet de loi 8</a> — Loi sur la coalition atlantique</li>
+        <li><a href="/projets-de-loi/115-65-1">Projet de loi 115</a> — Loi modifiant la Loi sur l’Atlantic Provinces Special Education Authority</li>
+        <li><a href="/projets-de-loi/294-65-1">Projet de loi 294</a> — Loi visant à améliorer l’accès aux évaluations du trouble du spectre de l’autisme pour les jeunes enfants</li>
+        <li><a href="/projets-de-loi/146-65-1">Projet de loi 146</a> — Loi modifiant le chapitre 90 des Lois de 1915, Loi constituant en personne morale le Banook Canoe Club, Limited, et modifiant le chapitre 285 des Lois de 1903, intitulé « Loi constituant en personne morale The Banook Canoe Club, Limited »</li>
+        <li><a href="/projets-de-loi/187-65-1">Projet de loi 187</a> — Loi déclarant que Windsor, en Nouvelle-Écosse, est le berceau du hockey sur glace</li>
+        <li><a href="/projets-de-loi/114-65-1">Projet de loi 114</a> — Loi modifiant le chapitre 18 des Lois de 1998, la Loi sur le gouvernement municipal, et le chapitre 39 des Lois de 2008, la Charte de la municipalité régionale de Halifax, afin d’habiliter les municipalités à taxer les propriétés vacantes</li>
+        <li><a href="/projets-de-loi/161-65-1">Projet de loi 161</a> — Loi concernant l’équité des communautés frontalières</li>
+        <li><a href="/projets-de-loi/260-65-1">Projet de loi 260</a> — Loi modifiant le chapitre 27 des Lois de 2000, la Loi sur le soutien à l’emploi et l’aide au revenu, concernant l’égalité du soutien pour les personnes sans abri</li>
+        <li><a href="/projets-de-loi/156-65-1">Projet de loi 156</a> — Loi dissolvant la Commission du musée de Bridgewater</li>
+        <li><a href="/projets-de-loi/251-65-1">Projet de loi 251</a> — Loi sur la présence aux votes budgétaires</li>
+        <li><a href="/projets-de-loi/199-65-1">Projet de loi 199</a> — Loi exigeant la divulgation des répercussions budgétaires</li>
+        <li><a href="/projets-de-loi/121-65-1">Projet de loi 121</a> — Loi modifiant la Loi sur le code du bâtiment</li>
+        <li><a href="/projets-de-loi/218-65-1">Projet de loi 218</a> — Loi visant à construire plus rapidement davantage de maisons modèles</li>
+        <li><a href="/projets-de-loi/261-65-1">Projet de loi 261</a> — Loi sur l’achat de produits canadiens</li>
+        <li><a href="/projets-de-loi/200-65-1">Projet de loi 200</a> — Loi modifiant la Loi sur le contrôle du cannabis</li>
+        <li><a href="/projets-de-loi/74-65-1">Projet de loi 74</a> — Loi visant à protéger la ligne ferroviaire du Cap-Breton</li>
+        <li><a href="/projets-de-loi/233-65-1">Projet de loi 233</a> — Loi sur la protection de la voie ferrée du Cap-Breton</li>
+        <li><a href="/projets-de-loi/28-65-1">Projet de loi 28</a> — Loi prévoyant l’élaboration d’une charte pour la municipalité régionale du Cap-Breton</li>
+        <li><a href="/projets-de-loi/105-65-1">Projet de loi 105</a> — Loi sur la viabilité de la Municipalité régionale de Cap-Breton</li>
+        <li><a href="/projets-de-loi/216-65-1">Projet de loi 216</a> — Loi augmentant la prestation pour proches aidants</li>
+        <li><a href="/projets-de-loi/202-65-1">Projet de loi 202</a> — Loi établissant l’Organisation de la garde d’enfants de la Nouvelle-Écosse et un système centralisé d’inscription et de liste d’attente pour les services de garde</li>
+        <li><a href="/projets-de-loi/189-65-1">Projet de loi 189</a> — Loi concernant la transition énergétique propre et l’abordabilité de l’électricité</li>
+        <li><a href="/projets-de-loi/160-65-1">Projet de loi 160</a> — Loi visant à assurer la clarté des prix à l’épicerie</li>
+        <li><a href="/projets-de-loi/259-65-1">Projet de loi 259</a> — Loi visant à assurer la clarté des prix en épicerie</li>
+        <li><a href="/projets-de-loi/273-65-1">Projet de loi 273</a> — Loi modifiant le chapitre 92 des Lois révisées de 1989, la Loi sur la protection du consommateur, concernant les contrats d’abonnement</li>
+        <li><a href="/projets-de-loi/43-65-1">Projet de loi 43</a> — Loi modifiant le chapitre 3 des Lois de 2019, la Loi sur la protection du littoral</li>
+        <li><a href="/projets-de-loi/250-65-1">Projet de loi 250</a> — Loi visant à élargir le Programme de prévention du cancer colorectal</li>
+        <li><a href="/projets-de-loi/67-65-1">Projet de loi 67</a> — Loi visant à soutenir les serres commerciales et domestiques</li>
+        <li><a href="/projets-de-loi/177-65-1">Projet de loi 177</a> — Loi sur le plafonnement des loyers commerciaux</li>
+        <li><a href="/projets-de-loi/69-65-1">Projet de loi 69</a> — Loi établissant une assemblée communautaire de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/196-65-1">Projet de loi 196</a> — Loi modifiant le chapitre 4 des Lois de 1995-1996, la Loi sur les collèges communautaires</li>
+        <li><a href="/projets-de-loi/95-65-1">Projet de loi 95</a> — Loi sur l’utilisation communautaire des installations des écoles publiques</li>
+        <li><a href="/projets-de-loi/85-65-1">Projet de loi 85</a> — Loi visant à créer une stratégie économique globale</li>
+        <li><a href="/projets-de-loi/197-65-1">Projet de loi 197</a> — Loi visant à créer une stratégie économique globale</li>
+        <li><a href="/projets-de-loi/206-65-1">Projet de loi 206</a> — Loi visant à éviter les conflits d’intérêts chez les députés de l’Assemblée législative, les membres du Conseil exécutif et les employés publics</li>
+        <li><a href="/projets-de-loi/243-65-1">Projet de loi 243</a> — Loi établissant un fonds d’atténuation des répercussions de la construction pour les entreprises</li>
+        <li><a href="/projets-de-loi/136-65-1">Projet de loi 136</a> — Loi modifiant la loi sur les renseignements relatifs au consommateur</li>
+        <li><a href="/projets-de-loi/54-65-1">Projet de loi 54</a> — Loi modifiant le chapitre 104 des Lois révisées de 1989, la Loi sur les frais et dépens</li>
+        <li><a href="/projets-de-loi/42-65-1">Projet de loi 42</a> — Loi établissant une stratégie transfrontalière de services d’ambulance d’urgence</li>
+        <li><a href="/projets-de-loi/291-65-1">Projet de loi 291</a> — Loi visant à protéger les ressources en eau et les abonnés d’électricité des répercussions des centres de données</li>
+        <li><a href="/projets-de-loi/173-65-1">Projet de loi 173</a> — Loi sur le financement du transport en commun municipal</li>
+        <li><a href="/projets-de-loi/135-65-1">Projet de loi 135</a> — Loi concernant la prestation de soins de santé mentale plus sécuritaires aux Néo-Écossais</li>
+        <li><a href="/projets-de-loi/297-65-1">Projet de loi 297</a> — Loi concernant la divulgation de renseignements pour la protection contre la violence conjugale</li>
+        <li><a href="/projets-de-loi/249-65-1">Projet de loi 249</a> — Loi modifiant le chapitre 7 des Lois de 2017, la Loi sur les images intimes et la cyberprotection, relativement aux images intimes générées artificiellement</li>
+        <li><a href="/projets-de-loi/57-65-1">Projet de loi 57</a> — Loi instituant la Journée de la trisomie 21</li>
+        <li><a href="/projets-de-loi/96-65-1">Projet de loi 96</a> — Loi modifiant l’annexe A du chapitre 1 des Lois de 2018, la Loi sur l’éducation, concernant les fermetures d’écoles pour cause de conditions météorologiques</li>
+        <li><a href="/projets-de-loi/44-65-1">Projet de loi 44</a> — Loi élargissant les programmes d’efficacité énergétique aux petits propriétaires</li>
+        <li><a href="/projets-de-loi/205-65-1">Projet de loi 205</a> — Loi modifiant le chapitre 5 des lois de 2011, la Loi électorale, et le chapitre 1 (supplément de 1992) des lois révisées de 1989, la Loi sur l’Assemblée législative</li>
+        <li><a href="/projets-de-loi/132-65-1">Projet de loi 132</a> — Loi sur la responsabilisation des investissements des services publics d’électricité et la concurrence en matière de transport</li>
+        <li><a href="/projets-de-loi/209-65-1">Projet de loi 209</a> — Loi concernant les intérêts sur la facturation estimée par les services publics d’électricité</li>
+        <li><a href="/projets-de-loi/129-65-1">Projet de loi 129</a> — Loi visant à renforcer les normes de fiabilité des services publics d’électricité</li>
+        <li><a href="/projets-de-loi/33-65-1">Projet de loi 33</a> — Loi modifiant le chapitre 4 des Lois de 1992, la Loi sur le service d’urgence « 911 »</li>
+        <li><a href="/projets-de-loi/237-65-1">Projet de loi 237</a> — Loi prévoyant la reddition de comptes concernant les services d’urgence</li>
+        <li><a href="/projets-de-loi/116-65-1">Projet de loi 116</a> — Loi sur la responsabilisation et la transparence des services d’urgence</li>
+        <li><a href="/projets-de-loi/100-65-1">Projet de loi 100</a> — Loi modifiant le chapitre 5 des Lois de 2005, la Loi sur les services de santé d’urgence, pour rendre les transports en ambulance gratuits</li>
+        <li><a href="/projets-de-loi/32-65-1">Projet de loi 32</a> — Loi modifiant le chapitre 8 des Lois de 1990, la Loi sur la gestion des urgences, concernant les alertes d’urgence</li>
+        <li><a href="/projets-de-loi/83-65-1">Projet de loi 83</a> — Loi visant à protéger les travailleurs de la Nouvelle-Écosse contre les tarifs douaniers au moyen de suppléments d’assurance-emploi</li>
+        <li><a href="/projets-de-loi/109-65-1">Projet de loi 109</a> — Loi mettant fin aux abus liés aux baux à durée déterminée</li>
+        <li><a href="/projets-de-loi/7-65-1">Projet de loi 7</a> — Loi sur l’abordabilité de l’énergie</li>
+        <li><a href="/projets-de-loi/97-65-1">Projet de loi 97</a> — Loi visant à améliorer les dépistages du cancer du sein</li>
+        <li><a href="/projets-de-loi/228-65-1">Projet de loi 228</a> — Loi concernant le racisme environnemental</li>
+        <li><a href="/projets-de-loi/79-65-1">Projet de loi 79</a> — Loi modifiant le chapitre 7 des Lois de 2011, la Loi sur l’équité du prix des médicaments, concernant le Programme d’assurance-médicaments pour personnes âgées</li>
+        <li><a href="/projets-de-loi/300-65-1">Projet de loi 300</a> — Loi sur l’évaluation équitable de l’efficacité énergétique</li>
+        <li><a href="/projets-de-loi/119-65-1">Projet de loi 119</a> — Loi visant à assurer une représentation équitable pour les députés indépendants de l’Assemblée législative</li>
+        <li><a href="/projets-de-loi/308-65-1">Projet de loi 308</a> — Loi sur la continuité de la propriété familiale</li>
+        <li><a href="/projets-de-loi/174-65-1">Projet de loi 174</a> — Loi modifiant le chapitre 31 des Lois de 2001, la Loi sur les enquêtes relatives aux décès</li>
+        <li><a href="/projets-de-loi/107-65-1">Projet de loi 107</a> — Loi sur les troubles du spectre de l’alcoolisation fœtale</li>
+        <li><a href="/projets-de-loi/4-65-1">Projet de loi 4</a> — Loi modifiant la Loi sur les finances</li>
+        <li><a href="/projets-de-loi/25-65-1">Projet de loi 25</a> — Loi modifiant le chapitre 2 des Lois de 2010, la Loi sur les finances</li>
+        <li><a href="/projets-de-loi/195-65-1">Projet de loi 195</a> — Loi modifiant le chapitre 2 des Lois de 2010, la Loi sur les finances</li>
+        <li><a href="/projets-de-loi/194-65-1">Projet de loi 194</a> — Loi établissant un Bureau de responsabilité financière</li>
+        <li><a href="/projets-de-loi/68-65-1">Projet de loi 68</a> — Loi de 2025 sur certaines mesures financières et autres mesures gouvernementales</li>
+        <li><a href="/projets-de-loi/198-65-1">Projet de loi 198</a> — Loi concernant certaines mesures financières et autres mesures gouvernementales</li>
+        <li><a href="/projets-de-loi/158-65-1">Projet de loi 158</a> — Loi visant à promouvoir et à encourager la sécurité incendie et les services d’incendie</li>
+        <li><a href="/projets-de-loi/288-65-1">Projet de loi 288</a> — Loi visant à prévenir le cancer professionnel chez les pompiers</li>
+        <li><a href="/projets-de-loi/102-65-1">Projet de loi 102</a> — Loi modifiant le chapitre 25 des Lois de 1996, la Loi sur les pêches et les ressources côtières, et le chapitre 504 des Lois révisées de 1989, la Loi sur la faune</li>
+        <li><a href="/projets-de-loi/34-65-1">Projet de loi 34</a> — Loi sur l’interdiction des produits chimiques éternels</li>
+        <li><a href="/projets-de-loi/84-65-1">Projet de loi 84</a> — Loi sur la gratuité de la contraception</li>
+        <li><a href="/projets-de-loi/76-65-1">Projet de loi 76</a> — Loi créant un programme de thermopompes gratuites</li>
+        <li><a href="/projets-de-loi/36-65-1">Projet de loi 36</a> — Loi sur le libre-échange et la mobilité au Canada</li>
+        <li><a href="/projets-de-loi/75-65-1">Projet de loi 75</a> — Loi prévoyant des tests gratuits de l’eau de puits</li>
+        <li><a href="/projets-de-loi/104-65-1">Projet de loi 104</a> — Loi modifiant le chapitre 1 des lois de 1994-1995, la Loi sur l’environnement</li>
+        <li><a href="/projets-de-loi/150-65-1">Projet de loi 150</a> — Loi sur l’accès à l’information et la protection de la vie privée</li>
+        <li><a href="/projets-de-loi/108-65-1">Projet de loi 108</a> — Loi modifiant le chapitre 4 des Lois de 1994-95, la Loi sur le contrôle du jeu</li>
+        <li><a href="/projets-de-loi/239-65-1">Projet de loi 239</a> — Loi de prévention de la violence fondée sur le sexe</li>
+        <li><a href="/projets-de-loi/2-65-1">Projet de loi 2</a> — Loi sur le financement de la prévention de la violence fondée sur le sexe</li>
+        <li><a href="/projets-de-loi/1-65-1">Projet de loi 1</a> — Loi concernant l’organisation et l’administration gouvernementales</li>
+        <li><a href="/projets-de-loi/241-65-1">Projet de loi 241</a> — Loi concernant une étude sur les prix d’épicerie et l’abordabilité alimentaire en Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/41-65-1">Projet de loi 41</a> — Loi de mise en œuvre d’un projet pilote de revenu de base garanti</li>
+        <li><a href="/projets-de-loi/56-65-1">Projet de loi 56</a> — Loi concernant la trisomie 21</li>
+        <li><a href="/projets-de-loi/35-65-1">Projet de loi 35</a> — Loi modifiant le chapitre 32 des Lois de 2014, la Loi sur les régies de la santé</li>
+        <li><a href="/projets-de-loi/284-65-1">Projet de loi 284</a> — Loi sur l’ombudsman de la santé et la responsabilité en matière de sécurité des patients</li>
+        <li><a href="/projets-de-loi/122-65-1">Projet de loi 122</a> — Loi modifiant la loi sur les services de santé et l’assurance-maladie</li>
+        <li><a href="/projets-de-loi/286-65-1">Projet de loi 286</a> — Loi modifiant le chapitre 32 des Lois de 2014, la Loi sur les régies de la santé, afin d’accroître la responsabilisation en matière de santé</li>
+        <li><a href="/projets-de-loi/53-65-1">Projet de loi 53</a> — Loi sur les soins de santé pour les nouvelles mères et les futures mères</li>
+        <li><a href="/projets-de-loi/86-65-1">Projet de loi 86</a> — Loi établissant la Fiducie pour la santé de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/283-65-1">Projet de loi 283</a> — Loi visant à encourager la dénonciation d’actes répréhensibles et à protéger les lanceurs d’alerte en santé</li>
+        <li><a href="/projets-de-loi/111-65-1">Projet de loi 111</a> — Loi visant à protéger la dénonciation par les travailleurs de la santé</li>
+        <li><a href="/projets-de-loi/169-65-1">Projet de loi 169</a> — Loi aidant les travailleurs acharnés de la Nouvelle-Écosse à progresser</li>
+        <li><a href="/projets-de-loi/262-65-1">Projet de loi 262</a> — Loi visant à aider les travailleurs à progresser</li>
+        <li><a href="/projets-de-loi/234-65-1">Projet de loi 234</a> — Loi visant à aider les travailleuses et travailleurs à progresser</li>
+        <li><a href="/projets-de-loi/65-65-1">Projet de loi 65</a> — Loi concernant un Groupe de travail sur l’itinérance</li>
+        <li><a href="/projets-de-loi/120-65-1">Projet de loi 120</a> — Loi modifiant le chapitre 203 des Lois révisées de 1989, la loi sur les foyers de soins spéciaux, relativement au confort dans les soins de longue durée</li>
+        <li><a href="/projets-de-loi/165-65-1">Projet de loi 165</a> — Loi visant à honorer les membres et anciens membres des Forces armées canadiennes en Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/126-65-1">Projet de loi 126</a> — Loi modifiant le chapitre 208 des Lois révisées de 1989, la Loi sur les hôpitaux</li>
+        <li><a href="/projets-de-loi/3-65-1">Projet de loi 3</a> — Loi modifiant le chapitre 1 (Supplément de 1992) des Lois révisées de 1989, la Loi sur l’Assemblée législative</li>
+        <li><a href="/projets-de-loi/22-65-1">Projet de loi 22</a> — Loi modifiant le chapitre 1 (supplément de 1992) des Lois révisées de 1989, la Loi sur l’Assemblée législative</li>
+        <li><a href="/projets-de-loi/203-65-1">Projet de loi 203</a> — Loi modifiant la Loi sur l’Assemblée législative</li>
+        <li><a href="/projets-de-loi/248-65-1">Projet de loi 248</a> — Loi modifiant le chapitre 1 (supplément de 1992) des Lois révisées de 1989, la Loi sur l’Assemblée législative, concernant la réforme et des milieux de travail sains</li>
+        <li><a href="/projets-de-loi/176-65-1">Projet de loi 176</a> — Loi visant à accroître l’offre de logements</li>
+        <li><a href="/projets-de-loi/123-65-1">Projet de loi 123</a> — Loi modifiant la Loi sur l’offre et les services de logement</li>
+        <li><a href="/projets-de-loi/52-65-1">Projet de loi 52</a> — Loi visant à améliorer l’accès aux traitements contre le cancer</li>
+        <li><a href="/projets-de-loi/271-65-1">Projet de loi 271</a> — Loi visant à améliorer l’accès aux soins de santé des femmes</li>
+        <li><a href="/projets-de-loi/229-65-1">Projet de loi 229</a> — Loi sur l’amélioration de l’infrastructure commerciale de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/170-65-1">Projet de loi 170</a> — Loi améliorant les conditions de travail sur les chantiers de construction</li>
+        <li><a href="/projets-de-loi/290-65-1">Projet de loi 290</a> — Loi sur le soutien à l’éducation inclusive et la sécurité des élèves</li>
+        <li><a href="/projets-de-loi/182-65-1">Projet de loi 182</a> — Loi modifiant le chapitre 27 des Lois de 2000, la Loi sur le soutien à l’emploi et l’aide au revenu, concernant l’égalité du soutien pour les personnes sans abri</li>
+        <li><a href="/projets-de-loi/152-65-1">Projet de loi 152</a> — Loi modifiant le chapitre 217 des Lois révisées de 1989, la Loi de l’impôt sur le revenu, concernant le montant personnel de base</li>
+        <li><a href="/projets-de-loi/73-65-1">Projet de loi 73</a> — Loi modifiant la Loi de l’impôt sur le revenu</li>
+        <li><a href="/projets-de-loi/255-65-1">Projet de loi 255</a> — Loi visant à accroître la concurrence dans le secteur de l’épicerie</li>
+        <li><a href="/projets-de-loi/224-65-1">Projet de loi 224</a> — Loi modifiant le chapitre 385 des Lois révisées de 1989, la Loi sur les biens réels, afin d’éliminer les contrôles de propriété visant les concurrents qui restreignent l’accès à l’alimentation</li>
+        <li><a href="/projets-de-loi/296-65-1">Projet de loi 296</a> — Loi visant à éliminer les mesures de contrôle foncier entre concurrents qui restreignent l’accès à l’alimentation</li>
+        <li><a href="/projets-de-loi/89-65-1">Projet de loi 89</a> — Loi reconnaissant la Journée internationale contre l’homophobie, la biphobie et la transphobie</li>
+        <li><a href="/projets-de-loi/55-65-1">Projet de loi 55</a> — Loi sur la prévention de la violence entre partenaires intimes</li>
+        <li><a href="/projets-de-loi/27-65-1">Projet de loi 27</a> — Loi modifiant le chapitre 16 des Lois de 1998, la Loi sur les jurys</li>
+        <li><a href="/projets-de-loi/21-65-1">Projet de loi 21</a> — Loi de 2025 modifiant l’administration de la justice</li>
+        <li><a href="/projets-de-loi/134-65-1">Projet de loi 134</a> — Loi de l’automne 2025 modifiant l’administration de la justice</li>
+        <li><a href="/projets-de-loi/201-65-1">Projet de loi 201</a> — Loi concernant la justice et les services sociaux</li>
+        <li><a href="/projets-de-loi/26-65-1">Projet de loi 26</a> — Loi sur l’amélioration du système de justice</li>
+        <li><a href="/projets-de-loi/19-65-1">Projet de loi 19</a> — Loi de Keira</li>
+        <li><a href="/projets-de-loi/204-65-1">Projet de loi 204</a> — Loi modifiant le chapitre 76 des Lois de 1983, Loi relative à la taxation par la ville de Kentville des propriétés industrielles et commerciales du parc industriel régional de la vallée de l’Annapolis</li>
+        <li><a href="/projets-de-loi/29-65-1">Projet de loi 29</a> — Loi modifiant le Code des normes du travail afin de stimuler l’économie et de réduire les inégalités de revenu</li>
+        <li><a href="/projets-de-loi/31-65-1">Projet de loi 31</a> — Loi modifiant le Code des normes du travail relativement aux congés de maladie</li>
+        <li><a href="/projets-de-loi/219-65-1">Projet de loi 219</a> — Loi modifiant le Code des normes du travail</li>
+        <li><a href="/projets-de-loi/256-65-1">Projet de loi 256</a> — Loi modifiant le Code des normes de travail</li>
+        <li><a href="/projets-de-loi/281-65-1">Projet de loi 281</a> — Loi modifiant le Code des normes du travail</li>
+        <li><a href="/projets-de-loi/157-65-1">Projet de loi 157</a> — Loi modifiant le chapitre 108 des Lois de 1954, la Loi sur le service d’incendie de LaHave et du district</li>
+        <li><a href="/projets-de-loi/306-65-1">Projet de loi 306</a> — Loi visant à sensibiliser aux effets nocifs du plomb et à renforcer la protection de l’environnement et la sécurité publique</li>
+        <li><a href="/projets-de-loi/191-65-1">Projet de loi 191</a> — Loi concernant le Bureau du directeur parlementaire du budget</li>
+        <li><a href="/projets-de-loi/307-65-1">Projet de loi 307</a> — Loi visant à limiter les effets nocifs des boissons énergisantes</li>
+        <li><a href="/projets-de-loi/45-65-1">Projet de loi 45</a> — Loi visant à soutenir l’action locale en matière de changements climatiques</li>
+        <li><a href="/projets-de-loi/163-65-1">Projet de loi 163</a> — Loi établissant le Fonds d’infrastructure pour les épiceries locales</li>
+        <li><a href="/projets-de-loi/94-65-1">Projet de loi 94</a> — Loi visant à rétablir les conseils scolaires locaux</li>
+        <li><a href="/projets-de-loi/171-65-1">Projet de loi 171</a> — Loi concernant une stratégie de prestation des soins de longue durée</li>
+        <li><a href="/projets-de-loi/128-65-1">Projet de loi 128</a> — Loi modifiant le chapitre 31 des Lois de 1996, la Loi sur la taxe de vente</li>
+        <li><a href="/projets-de-loi/274-65-1">Projet de loi 274</a> — Loi modifiant le chapitre 91 des Lois de 1960, Loi permettant aux résidents des districts municipaux numéros un et deux de la municipalité du district de Lunenburg de se doter d’un service de protection contre les incendies</li>
+        <li><a href="/projets-de-loi/137-65-1">Projet de loi 137</a> — Loi sur la réduction du fardeau réglementaire et l’efficacité des services pour favoriser la croissance économique</li>
+        <li><a href="/projets-de-loi/268-65-1">Projet de loi 268</a> — Loi visant à rendre gratuits les soins de santé reproductive des femmes</li>
+        <li><a href="/projets-de-loi/60-65-1">Projet de loi 60</a> — Loi prévoyant un réseau de santé maritime</li>
+        <li><a href="/projets-de-loi/17-65-1">Projet de loi 17</a> — Loi modifiant le chapitre 38 des Lois de 2011, la Loi sur les médecins, concernant les agressions sexuelles commises par des médecins</li>
+        <li><a href="/projets-de-loi/113-65-1">Projet de loi 113</a> — Loi créant un registre des personnes médicalement à risque</li>
+        <li><a href="/projets-de-loi/37-65-1">Projet de loi 37</a> — Loi établissant une Déclaration des droits en santé mentale</li>
+        <li><a href="/projets-de-loi/118-65-1">Projet de loi 118</a> — Loi établissant des équipes mobiles de soins en santé mentale</li>
+        <li><a href="/projets-de-loi/99-65-1">Projet de loi 99</a> — Loi modifiant la Loi sur les sages-femmes</li>
+        <li><a href="/projets-de-loi/183-65-1">Projet de loi 183</a> — Loi modifiant le chapitre 3 des Lois de 2016, la Loi sur les ressources minérales</li>
+        <li><a href="/projets-de-loi/217-65-1">Projet de loi 217</a> — Loi visant à mettre fin à l’utilisation abusive des ententes de confidentialité</li>
+        <li><a href="/projets-de-loi/117-65-1">Projet de loi 117</a> — Loi modifiant la Loi sur les véhicules à moteur</li>
+        <li><a href="/projets-de-loi/141-65-1">Projet de loi 141</a> — Loi de 2025 sur la modernisation municipale</li>
+        <li><a href="/projets-de-loi/280-65-1">Projet de loi 280</a> — Loi visant à protéger la ferme de recherche de Nappan</li>
+        <li><a href="/projets-de-loi/14-65-1">Projet de loi 14</a> — Loi sur l’évaluation des possibilités liées aux ressources naturelles</li>
+        <li><a href="/projets-de-loi/15-65-1">Projet de loi 15</a> — Loi interdisant les ententes de non-divulgation avec les partis politiques</li>
+        <li><a href="/projets-de-loi/13-65-1">Projet de loi 13</a> — Loi concernant les ententes de non-divulgation</li>
+        <li><a href="/projets-de-loi/305-65-1">Projet de loi 305</a> — </li>
+        <li><a href="/projets-de-loi/139-65-1">Projet de loi 139</a> — Loi visant à assurer la transparence et la reddition de comptes en matière de cybersécurité à Nova Scotia Power</li>
+        <li><a href="/projets-de-loi/188-65-1">Projet de loi 188</a> — Loi visant à amorcer un examen réglementaire et un examen de la propriété de Nova Scotia Power Incorporated</li>
+        <li><a href="/projets-de-loi/266-65-1">Projet de loi 266</a> — Loi établissant une banque de loyer de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/70-65-1">Projet de loi 70</a> — Loi visant à soutenir les entreprises et les travailleurs de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/0-65-1">Projet de loi 0</a> — Loi concernant les serments d’office</li>
+        <li><a href="/projets-de-loi/47-65-1">Projet de loi 47</a> — Loi modifiant la Loi sur la sécurité des patients</li>
+        <li><a href="/projets-de-loi/185-65-1">Projet de loi 185</a> — Loi modifiant le chapitre 13 des Lois de 2012, la Loi sur la sécurité des patients</li>
+        <li><a href="/projets-de-loi/98-65-1">Projet de loi 98</a> — Loi sur l’équité salariale et la transparence salariale</li>
+        <li><a href="/projets-de-loi/263-65-1">Projet de loi 263</a> — Loi sur l’examen de la réglementation fondée sur le rendement</li>
+        <li><a href="/projets-de-loi/46-65-1">Projet de loi 46</a> — Loi modifiant la Loi sur les renseignements médicaux personnels</li>
+        <li><a href="/projets-de-loi/59-65-1">Projet de loi 59</a> — Loi sur le recrutement des médecins</li>
+        <li><a href="/projets-de-loi/164-65-1">Projet de loi 164</a> — Loi concernant une stratégie de réduction de la pauvreté</li>
+        <li><a href="/projets-de-loi/23-65-1">Projet de loi 23</a> — Loi visant à réduire les factures d’électricité et à soutenir l’économie verte de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/193-65-1">Projet de loi 193</a> — Loi sur la stimulation de l’économie par l’énergie</li>
+        <li><a href="/projets-de-loi/149-65-1">Projet de loi 149</a> — Loi sur l’alimentation électrique des installations extracôtières</li>
+        <li><a href="/projets-de-loi/124-65-1">Projet de loi 124</a> — Loi visant à prévenir la contamination de l’eau potable</li>
+        <li><a href="/projets-de-loi/131-65-1">Projet de loi 131</a> — Loi sur la protection de la vie privée et du crédit</li>
+        <li><a href="/projets-de-loi/140-65-1">Projet de loi 140</a> — Loi sur la protection des données privées</li>
+        <li><a href="/projets-de-loi/184-65-1">Projet de loi 184</a> — Loi sur la protection de la nature</li>
+        <li><a href="/projets-de-loi/230-65-1">Projet de loi 230</a> — Loi modifiant le chapitre 367 des Lois révisées de 1989, la Loi sur les parcs provinciaux, et visant à protéger la nature et les parcs provinciaux</li>
+        <li><a href="/projets-de-loi/127-65-1">Projet de loi 127</a> — Loi visant à protéger les Néo-Écossais</li>
+        <li><a href="/projets-de-loi/220-65-1">Projet de loi 220</a> — Loi visant à protéger les locataires contre les pratiques déloyales</li>
+        <li><a href="/projets-de-loi/236-65-1">Projet de loi 236</a> — Loi modifiant le chapitre 475 des Lois révisées de 1989, la loi sur les syndicats professionnels, afin de protéger les travailleurs contre les fermetures de représailles</li>
+        <li><a href="/projets-de-loi/175-65-1">Projet de loi 175</a> — Loi visant à protéger les locataires contre les pratiques injustes</li>
+        <li><a href="/projets-de-loi/39-65-1">Projet de loi 39</a> — Loi concernant la création d’un service ambulancier provincial</li>
+        <li><a href="/projets-de-loi/125-65-1">Projet de loi 125</a> — Loi établissant une Commission consultative provinciale des lacs</li>
+        <li><a href="/projets-de-loi/235-65-1">Projet de loi 235</a> — Loi modifiant le chapitre 246 des Lois révisées de 1989, le Code des normes d’emploi, et le chapitre 475 des Lois révisées de 1989, la Loi sur les syndicats, concernant l’intégrité des investissements publics</li>
+        <li><a href="/projets-de-loi/88-65-1">Projet de loi 88</a> — Loi modifiant le chapitre 12 des Lois de 2011, la Loi sur les marchés publics</li>
+        <li><a href="/projets-de-loi/269-65-1">Projet de loi 269</a> — Loi sur la sécurité publique</li>
+        <li><a href="/projets-de-loi/208-65-1">Projet de loi 208</a> — Loi modifiant le chapitre 380 des Lois révisées de 1989, la Loi sur les services publics, concernant un plan tarifaire</li>
+        <li><a href="/projets-de-loi/210-65-1">Projet de loi 210</a> — Loi modifiant le chapitre 380 des Lois révisées de 1989, la Loi sur les services publics, concernant un examen des économies possibles chez Nova Scotia Power Incorporated</li>
+        <li><a href="/projets-de-loi/211-65-1">Projet de loi 211</a> — Loi modifiant le chapitre 380 des Lois révisées de 1989, la Loi sur les services publics, afin de restreindre le rendement des capitaux propres de Nova Scotia Power Incorporated</li>
+        <li><a href="/projets-de-loi/225-65-1">Projet de loi 225</a> — Loi établissant le Fonds d’infrastructure pour le transport rapide</li>
+        <li><a href="/projets-de-loi/82-65-1">Projet de loi 82</a> — Loi modifiant le chapitre 385 des Lois révisées de 1989, la Loi sur les biens réels, afin d’éliminer les mesures de contrôle foncier anticoncurrentielles qui restreignent l’accès à la nourriture ou aux médicaments</li>
+        <li><a href="/projets-de-loi/50-65-1">Projet de loi 50</a> — Loi sur l’admissibilité et la prestation du supplément au loyer</li>
+        <li><a href="/projets-de-loi/62-65-1">Projet de loi 62</a> — Loi sur les maisons-départ en location-achat</li>
+        <li><a href="/projets-de-loi/64-65-1">Projet de loi 64</a> — Loi visant à assurer l’équité envers les locataires</li>
+        <li><a href="/projets-de-loi/258-65-1">Projet de loi 258</a> — Loi sur les droits des locataires</li>
+        <li><a href="/projets-de-loi/142-65-1">Projet de loi 142</a> — Loi modifiant le chapitre 197 des Lois révisées de 1989, la Loi sur les services de santé et d’assurance, afin de rendre gratuits les soins de santé reproductive</li>
+        <li><a href="/projets-de-loi/257-65-1">Projet de loi 257</a> — Loi sur le traitement résidentiel et le rétablissement en matière de dépendance</li>
+        <li><a href="/projets-de-loi/77-65-1">Projet de loi 77</a> — Loi modifiant le chapitre 401 des Lois révisées de 1989, la Loi sur la location résidentielle, concernant la résiliation anticipée pour violence familiale</li>
+        <li><a href="/projets-de-loi/180-65-1">Projet de loi 180</a> — Loi modifiant le chapitre 401 des Lois révisées de 1989, la Loi sur la location résidentielle, concernant la protection des propriétaires d’animaux de compagnie</li>
+        <li><a href="/projets-de-loi/265-65-1">Projet de loi 265</a> — Loi modifiant le chapitre 401 des Lois révisées de 1989, la Loi sur la location résidentielle, concernant les détecteurs de monoxyde de carbone et de radon</li>
+        <li><a href="/projets-de-loi/5-65-1">Projet de loi 5</a> — Loi concernant l’exécution de la loi sur la location résidentielle</li>
+        <li><a href="/projets-de-loi/87-65-1">Projet de loi 87</a> — Loi donnant aux Néo-Écossais le droit aux soins primaires</li>
+        <li><a href="/projets-de-loi/270-65-1">Projet de loi 270</a> — Loi sur le droit à la réparation</li>
+        <li><a href="/projets-de-loi/92-65-1">Projet de loi 92</a> — Loi visant à accorder une aide financière en raison des frais liés à la construction routière</li>
+        <li><a href="/projets-de-loi/172-65-1">Projet de loi 172</a> — Loi visant à assurer la reddition de comptes concernant les fermetures de salles d’urgence</li>
+        <li><a href="/projets-de-loi/154-65-1">Projet de loi 154</a> — Loi sur l’exactitude des données relatives au logement et à l’économie en milieu rural</li>
+        <li><a href="/projets-de-loi/178-65-1">Projet de loi 178</a> — Loi modifiant le chapitre 401 des Lois révisées de 1989, la Loi sur la location résidentielle, concernant la sécurité et la propreté des logements</li>
+        <li><a href="/projets-de-loi/267-65-1">Projet de loi 267</a> — Loi concernant la sécurité des températures intérieures</li>
+        <li><a href="/projets-de-loi/292-65-1">Projet de loi 292</a> — Loi concernant des températures sécuritaires dans les écoles publiques</li>
+        <li><a href="/projets-de-loi/299-65-1">Projet de loi 299</a> — Loi sur l’usage sécuritaire, sain et responsable de la technologie dans les écoles</li>
+        <li><a href="/projets-de-loi/38-65-1">Projet de loi 38</a> — Loi modifiant le chapitre 31 des Lois de 1996, la Loi sur la taxe de vente, concernant les articles essentiels pour enfants</li>
+        <li><a href="/projets-de-loi/151-65-1">Projet de loi 151</a> — Loi modifiant le chapitre 31 des Lois de 1996, la Loi sur la taxe de vente, concernant les services vétérinaires</li>
+        <li><a href="/projets-de-loi/264-65-1">Projet de loi 264</a> — Loi modifiant le chapitre 254 des Lois révisées de 1989, la Loi sur les bibliothèques, pour sauver les bibliothèques publiques</li>
+        <li><a href="/projets-de-loi/302-65-1">Projet de loi 302</a> — Loi visant à prévenir le vol de ferraille et de cuivre</li>
+        <li><a href="/projets-de-loi/138-65-1">Projet de loi 138</a> — Loi sur la prestation de services de sécurité et de services d’enquête</li>
+        <li><a href="/projets-de-loi/282-65-1">Projet de loi 282</a> — Loi établissant un protecteur des aînés</li>
+        <li><a href="/projets-de-loi/279-65-1">Projet de loi 279</a> — Loi visant à soutenir les centres pour aînés en Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/238-65-1">Projet de loi 238</a> — Loi concernant la couverture des appareils auditifs dans le cadre du programme Pharmacare pour personnes âgées</li>
+        <li><a href="/projets-de-loi/253-65-1">Projet de loi 253</a> — Loi visant à améliorer l’efficacité des services</li>
+        <li><a href="/projets-de-loi/16-65-1">Projet de loi 16</a> — Loi visant à protéger les victimes qui divulguent une agression sexuelle</li>
+        <li><a href="/projets-de-loi/18-65-1">Projet de loi 18</a> — Loi visant à soutenir les victimes d’agression sexuelle</li>
+        <li><a href="/projets-de-loi/147-65-1">Projet de loi 147</a> — Loi concernant les ratios minimums infirmière-patient</li>
+        <li><a href="/projets-de-loi/242-65-1">Projet de loi 242</a> — Loi établissant un poste de commissaire aux petites entreprises et améliorant l’équité dans les différends commerciaux et la location commerciale</li>
+        <li><a href="/projets-de-loi/133-65-1">Projet de loi 133</a> — Loi visant à contrôler l’accès aux plateformes de médias sociaux à accès restreint selon l’âge</li>
+        <li><a href="/projets-de-loi/232-65-1">Projet de loi 232</a> — Loi visant à contrôler l’accès aux plateformes de médias sociaux à accès restreint selon l’âge</li>
+        <li><a href="/projets-de-loi/143-65-1">Projet de loi 143</a> — Loi concernant le financement du programme SolarHomes</li>
+        <li><a href="/projets-de-loi/190-65-1">Projet de loi 190</a> — Loi modifiant le chapitre 158 des Lois de 1919, Loi constituant en personne morale les fiduciaires de l’église St. Matthew’s de Halifax, et consolidant les fiduciaires de Fort Massey United Church, St. Andrew’s United Church et St. Matthew’s United Church</li>
+        <li><a href="/projets-de-loi/10-65-1">Projet de loi 10</a> — Loi prévoyant l’évaluation des programmes statutaires</li>
+        <li><a href="/projets-de-loi/226-65-1">Projet de loi 226</a> — Loi visant à renforcer la protection des consommateurs à l’égard des points de récompense, de la discrimination de prix fondée sur la surveillance et des garanties</li>
+        <li><a href="/projets-de-loi/303-65-1">Projet de loi 303</a> — Loi renforçant l’économie de l’innovation</li>
+        <li><a href="/projets-de-loi/231-65-1">Projet de loi 231</a> — Loi visant à renforcer l’équité en matière d’accidents du travail</li>
+        <li><a href="/projets-de-loi/49-65-1">Projet de loi 49</a> — Loi sur l’intégrité des grèves et la protection des travailleurs</li>
+        <li><a href="/projets-de-loi/192-65-1">Projet de loi 192</a> — Loi sur un encadrement renforcé du lobbyisme</li>
+        <li><a href="/projets-de-loi/223-65-1">Projet de loi 223</a> — Loi concernant une stratégie provinciale de logement étudiant</li>
+        <li><a href="/projets-de-loi/276-65-1">Projet de loi 276</a> — Loi concernant une stratégie de prévention du suicide</li>
+        <li><a href="/projets-de-loi/186-65-1">Projet de loi 186</a> — Loi visant à soutenir les services de protection contre les incendies</li>
+        <li><a href="/projets-de-loi/227-65-1">Projet de loi 227</a> — Loi visant à soutenir les brasseurs artisanaux locaux</li>
+        <li><a href="/projets-de-loi/295-65-1">Projet de loi 295</a> — Loi visant à renforcer le système alimentaire local de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/103-65-1">Projet de loi 103</a> — Loi modifiant le chapitre 10 des Lois de 1994-1995, la Loi sur les accidents du travail, afin de soutenir les sauveteurs miniers</li>
+        <li><a href="/projets-de-loi/244-65-1">Projet de loi 244</a> — Loi sur le soutien aux petites entreprises</li>
+        <li><a href="/projets-de-loi/61-65-1">Projet de loi 61</a> — Loi sur la reddition de comptes en matière de pratiques forestières durables</li>
+        <li><a href="/projets-de-loi/71-65-1">Projet de loi 71</a> — Loi visant à éliminer le paiement de taxes sur taxe</li>
+        <li><a href="/projets-de-loi/245-65-1">Projet de loi 245</a> — Loi établissant une stratégie de croissance du secteur technologique et de développement des talents pour la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/24-65-1">Projet de loi 24</a> — Loi concernant l’accès temporaire aux terrains adjacents et modifiant le chapitre 23 des Lois de 2021, la Loi sur l’Agence conjointe de transport régional</li>
+        <li><a href="/projets-de-loi/48-65-1">Projet de loi 48</a> — Loi modifiant le chapitre 211 des Lois de 1902, Loi constituant en personne morale les fiduciaires de l’église baptiste Third Cornwallis ou Billtown, comté de Kings</li>
+        <li><a href="/projets-de-loi/289-65-1">Projet de loi 289</a> — Loi sur la prévention des maladies transmises par les tiques</li>
+        <li><a href="/projets-de-loi/78-65-1">Projet de loi 78</a> — Loi modifiant le chapitre 469 des Lois révisées de 1989, la Loi sur la définition de l’heure</li>
+        <li><a href="/projets-de-loi/51-65-1">Projet de loi 51</a> — Loi modifiant la Loi sur les syndicats professionnels</li>
+        <li><a href="/projets-de-loi/130-65-1">Projet de loi 130</a> — Loi sur la sécurité routière</li>
+        <li><a href="/projets-de-loi/148-65-1">Projet de loi 148</a> — Loi sur la modernisation du réseau de transport d’électricité</li>
+        <li><a href="/projets-de-loi/159-65-1">Projet de loi 159</a> — Loi de mise en œuvre des appels à l’action de la Commission de vérité et réconciliation du Canada</li>
+        <li><a href="/projets-de-loi/91-65-1">Projet de loi 91</a> — Loi instituant la Journée de sensibilisation et de célébration des personnes bispirituelles et autochtones LGBTQQIA+</li>
+        <li><a href="/projets-de-loi/162-65-1">Projet de loi 162</a> — Loi sur l’engagement envers la Déclaration des Nations Unies sur les droits des peuples autochtones</li>
+        <li><a href="/projets-de-loi/293-65-1">Projet de loi 293</a> — Loi visant à assurer un accès universel à une alimentation scolaire locale et nutritive</li>
+        <li><a href="/projets-de-loi/153-65-1">Projet de loi 153</a> — Loi concernant la vente de véhicules usagés</li>
+        <li><a href="/projets-de-loi/72-65-1">Projet de loi 72</a> — Loi concernant la vente de véhicules usagés</li>
+        <li><a href="/projets-de-loi/221-65-1">Projet de loi 221</a> — Loi prévoyant un examen du programme de services aux victimes</li>
+        <li><a href="/projets-de-loi/145-65-1">Projet de loi 145</a> — Loi habilitant les centrales électriques virtuelles</li>
+        <li><a href="/projets-de-loi/301-65-1">Projet de loi 301</a> — Loi concernant l’utilisation équitable et l’évaluation des ressources en eau de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/304-65-1">Projet de loi 304</a> — Loi concernant une stratégie provinciale de préparation à la sécheresse et de sécurité de l’eau</li>
+        <li><a href="/projets-de-loi/252-65-1">Projet de loi 252</a> — Loi concernant un budget du bien-être</li>
+        <li><a href="/projets-de-loi/168-65-1">Projet de loi 168</a> — Loi visant à assurer la sécurité de l’eau de puits et de la qualité de l’air intérieur pour les résidents près des exploitations minières</li>
+        <li><a href="/projets-de-loi/101-65-1">Projet de loi 101</a> — Loi modifiant le chapitre 27 des Lois de 1998, la Loi sur la protection des aires de nature sauvage</li>
+        <li><a href="/projets-de-loi/30-65-1">Projet de loi 30</a> — Loi autorisant le Windsor Curling Club à se convertir en société en vertu de la Societies Act</li>
+        <li><a href="/projets-de-loi/166-65-1">Projet de loi 166</a> — Loi sur la stratégie en matière de santé des femmes</li>
+        <li><a href="/projets-de-loi/213-65-1">Projet de loi 213</a> — Loi concernant une stratégie de santé des femmes</li>
+        <li><a href="/projets-de-loi/215-65-1">Projet de loi 215</a> — Loi sur la Stratégie sur la santé des femmes</li>
+        <li><a href="/projets-de-loi/298-65-1">Projet de loi 298</a> — Loi sur la stratégie de santé des femmes</li>
+        <li><a href="/projets-de-loi/20-65-1">Projet de loi 20</a> — Loi concernant l’installation de systèmes de chauffage aux granules de bois dans les nouveaux édifices publics</li>
+        <li><a href="/projets-de-loi/110-65-1">Projet de loi 110</a> — Loi visant à élargir les programmes d’apprentissage intégré au travail</li>
+        <li><a href="/projets-de-loi/144-65-1">Projet de loi 144</a> — Loi modifiant la Loi sur les accidents du travail</li>
+        <li><a href="/projets-de-loi/277-65-1">Projet de loi 277</a> — Loi modifiant le chapitre 10 des Lois de 1994-95, la Loi sur les accidents du travail</li>
+        <li><a href="/projets-de-loi/272-65-1">Projet de loi 272</a> — Loi modifiant le chapitre 10 des lois de 1994-1995, la Loi sur les accidents du travail, afin d’assurer les soins et la dignité des travailleurs blessés</li>
+        <li><a href="/projets-de-loi/275-65-1">Projet de loi 275</a> — Loi sur les qualifications des agents des sinistres de la Commission des accidents du travail</li>
+        <li><a href="/projets-de-loi/93-65-1">Projet de loi 93</a> — Loi visant à accroître la main-d’œuvre de la Nouvelle-Écosse</li>
+        <li><a href="/projets-de-loi/155-65-1">Projet de loi 155</a> — Loi modifiant le chapitre 228 des Lois de 1920, Loi constituant en personne morale le Yarmouth Golf and Country Club</li>
+      </ul>
+      <p class="pr-note"><a href="/projets-de-loi">Tous les projets de loi →</a></p>
+    </div>
+
+
+    <!-- Reste des projets (3e et suivants) — la bande jaune ci-dessus
+         s'intercale ainsi entre le 2e et le 3e projet. -->
+    <div id="billsListRest"></div>
+  </section>
+
+  <!-- MINISTRES & DÉPUTÉS -->
+  
+
+  <!-- PROJETS DE LOI -->
+  
+
+  <!-- VOTES -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
+
+  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
+       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
+       quelqu'un de Bathurst n'y trouvait rien. DossierNovaScotia a maintenant la sienne, avec les
+       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
+       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
+       /api/represente, qui envoie le tout par courriel. -->
+  
+
+  <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
+  
+
+
+  <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
+  
+
+  <!-- PAGE CACHÉE — la BD « l'idée derrière le site ». Aucun onglet n'y mène :
+       accessible seulement par le « et moi » du bas de page (à côté de
+       « Construit avec Claude »). goToTab('bd') fonctionne sans bouton d'onglet. -->
+  <!-- /mon-dossier : l'espace de la personne connectée, côté ASSEMBLÉE seulement (Martin,
+       22 sept. 2026 : « mes dossiers provincial et les villes doivent être complètement séparés »).
+       Les villes y ont leur section (#villes) depuis le 30 sept. 2026 ; avant, /mes-dossiers. Tout le contenu
+       est rempli par commun/dq.js (renderMonDossier) : rien de personnel n'est dans le HTML. -->
+  <!-- LES RÈGLES (Martin, 5 oct. 2026 : « on pourrait quasiment faire une page de ça… à côté de
+       Facebook »). Les règles de sources du site, écrites une fois pour être montrées à quelqu'un :
+       tout ce que les encadrés de méthode disent page par page, réuni. Lien dans le pied de page. -->
+  
+
+  <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
+  
+
+  <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
+       le kit du site, « morte dans l'œuf », et pas de blanc sur noir). Vercel sert 404.html, avec le
+       code 404, pour toute adresse qui n'existe pas ; avant, c'était le message brut de l'hébergeur,
+       en anglais. Fabriquée comme les autres pages (scripts/build-section-pages.js, vue
+       « introuvable »), donc avec l'en-tête, le menu et le pied du site.
+       « Morte dans l'œuf » est le libellé des projets de loi jamais rendus plus loin que la
+       présentation. Le faux vote est ÉTIQUETÉ comme une blague : ce site n'invente jamais de donnée. -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+
+  
+
+  
+
+</div>
+
+<!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
+     lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
+<footer>
+  <nav class="footer-nav" aria-label="Plan du site">
+    <a href="/" data-i18n="nav.apercu">Aperçu</a>
+    <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
+    <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
+    <a href="/votes" data-i18n="nav.votes">Votes</a>
+    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
+    <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
+    <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
+    <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
+    <span class="footer-nav-villes"><span data-i18n="footer.villes">Villes :</span>
+      <a class="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a>
+    </span>
+  </nav>
+  <div class="footer-inner">
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l’Assemblée législative de la Nouvelle-Écosse ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-right-group">
+    <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
+    <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernovascotia" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+  </span>
+  </div>
+</footer>
+
+<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/commun/apercu.js"></script>
+<script src="/commun/dq.js"></script>
+<!-- Vercel Web Analytics — sans cookie, sans donnée personnelle (donc pas de
+     bannière de consentement requise). Le script est servi automatiquement par
+     Vercel quand Web Analytics est activé dans le tableau de bord du projet. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

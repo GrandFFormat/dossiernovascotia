@@ -1,0 +1,6494 @@
+{
+ "legislature": 65,
+ "source": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1",
+ "scrapedAt": "2026-12-22T01:38:59.777Z",
+ "note": "Votes nominatifs lus dans le Hansard de la House of Assembly de la Nouvelle-Écosse, séance par séance. La plupart des projets de loi y sont adoptés de vive voix : l’absence de vote nominatif ne veut pas dire l’absence de vote. Quand le Hansard nomme moins de personnes que le greffier n’en a comptées, les totaux sont ceux du greffier et la carte le dit.",
+ "seancesLues": 67,
+ "seancesIllisibles": [],
+ "votesNonPublies": [],
+ "avertissements": [
+  "house_25feb26 : noms 12/39, greffier 12/40 — publié avec le décompte du greffier",
+  "house_25feb26 : projet n° 72 cité, mais ses dates ne collent pas au vote — vote publié sans projet",
+  "house_25feb26 : noms 38/12, greffier 40/12 — publié avec le décompte du greffier"
+ ],
+ "count": 21,
+ "votes": [
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 1,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25feb26#HPage582",
+   "date": "2025-02-26",
+   "title": "Amendement",
+   "titleEn": "Amendment",
+   "stage": "Amendement",
+   "stageEn": "Amendment",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 12,
+    "contre": 40,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 2,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25feb26#HPage594",
+   "date": "2025-02-26",
+   "title": "Amendement",
+   "titleEn": "Amendment",
+   "stage": "Amendement",
+   "stageEn": "Amendment",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 12,
+    "contre": 40,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "abstentions": [],
+   "avertissement": "Le Hansard nomme 12 pour et 39 contre, mais le greffier a compté 12 pour et 40 contre : un ou des noms manquent au compte rendu.",
+   "avertissementEn": "The Hansard names 12 yeas and 39 nays, but the Clerk counted 12 yeas and 40 nays: one or more names are missing from the record."
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 3,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25feb26#HPage595",
+   "date": "2025-02-26",
+   "title": "Résolution",
+   "titleEn": "Resolution",
+   "stage": "Résolution",
+   "stageEn": "Resolution",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 40,
+    "contre": 12,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": [],
+   "avertissement": "Le Hansard nomme 38 pour et 12 contre, mais le greffier a compté 40 pour et 12 contre : un ou des noms manquent au compte rendu.",
+   "avertissementEn": "The Hansard names 38 yeas and 12 nays, but the Clerk counted 40 yeas and 12 nays: one or more names are missing from the record."
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 4,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25mar05#HPage940",
+   "date": "2025-03-05",
+   "title": "Deuxième lecture – Projet de loi 36, Loi sur le libre-échange et la mobilité au Canada",
+   "titleEn": "Second Reading – Bill 36, An Act Respecting Free Trade and Mobility within Canada",
+   "stage": "Deuxième lecture",
+   "stageEn": "Second Reading",
+   "subject": "Projet de loi 36, Loi sur le libre-échange et la mobilité au Canada",
+   "subjectEn": "Bill 36, An Act Respecting Free Trade and Mobility within Canada",
+   "extrait": null,
+   "billNum": 36,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 50,
+    "contre": 0,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 21,
+     "lastName": "Houston",
+     "riding": "Pictou East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "contre": [],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 5,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25mar24#HPage1470",
+   "date": "2025-03-24",
+   "title": "Troisième lecture – Projet de loi 68, Loi de 2025 sur certaines mesures financières et autres mesures gouvernementales",
+   "titleEn": "Third Reading – Bill 68, An Act Respecting Certain Financial and Other Government Measures",
+   "stage": "Troisième lecture",
+   "stageEn": "Third Reading",
+   "subject": "Projet de loi 68, Loi de 2025 sur certaines mesures financières et autres mesures gouvernementales",
+   "subjectEn": "Bill 68, An Act Respecting Certain Financial and Other Government Measures",
+   "extrait": null,
+   "billNum": 68,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 36,
+    "contre": 8,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 6,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25mar25#HPage1549",
+   "date": "2025-03-25",
+   "title": "Troisième lecture – Projet de loi 6, Loi concernant l’agriculture, l’énergie et les ressources naturelles",
+   "titleEn": "Third Reading – Bill 6, An Act Respecting Agriculture, Energy and Natural Resources",
+   "stage": "Troisième lecture",
+   "stageEn": "Third Reading",
+   "subject": "Projet de loi 6, Loi concernant l’agriculture, l’énergie et les ressources naturelles",
+   "subjectEn": "Bill 6, An Act Respecting Agriculture, Energy and Natural Resources",
+   "extrait": null,
+   "billNum": 6,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 39,
+    "contre": 11,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 21,
+     "lastName": "Houston",
+     "riding": "Pictou East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 7,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26feb27#HPage2767",
+   "date": "2026-02-27",
+   "title": "Deuxième lecture",
+   "titleEn": "Second Reading",
+   "stage": "Deuxième lecture",
+   "stageEn": "Second Reading",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 27,
+    "contre": 0,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "contre": [],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 8,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar09#HPage3345",
+   "date": "2026-03-09",
+   "title": "Deuxième lecture – Projet de loi 212, Loi concernant des mesures administratives relatives au logement",
+   "titleEn": "Second Reading – Bill 212, An Act Respecting Administrative Measures for Housing",
+   "stage": "Deuxième lecture",
+   "stageEn": "Second Reading",
+   "subject": "Projet de loi 212, Loi concernant des mesures administratives relatives au logement",
+   "subjectEn": "Bill 212, An Act Respecting Administrative Measures for Housing",
+   "extrait": null,
+   "billNum": 212,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 36,
+    "contre": 13,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 9,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar09#HPage3347",
+   "date": "2026-03-09",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 38,
+    "contre": 10,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 10,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar11#HPage3684",
+   "date": "2026-03-11",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 9,
+    "contre": 27,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 11,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar13#HPage3936",
+   "date": "2026-03-13",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": "The question is, how does it impact people?",
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 32,
+    "contre": 13,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 12,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar13#HPage3938",
+   "date": "2026-03-13",
+   "title": "Deuxième lecture – Projet de loi 198, Loi concernant certaines mesures financières et autres mesures gouvernementales",
+   "titleEn": "Second Reading – Bill 198, An Act Respecting Certain Financial and other Government Measures",
+   "stage": "Deuxième lecture",
+   "stageEn": "Second Reading",
+   "subject": "Projet de loi 198, Loi concernant certaines mesures financières et autres mesures gouvernementales",
+   "subjectEn": "Bill 198, An Act Respecting Certain Financial and other Government Measures",
+   "extrait": "The question is, how does it impact people?",
+   "billNum": 198,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 37,
+    "contre": 13,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 21,
+     "lastName": "Houston",
+     "riding": "Pictou East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 13,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar24#HPage4040",
+   "date": "2026-03-24",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 39,
+    "contre": 13,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 14,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar24#HPage4042",
+   "date": "2026-03-24",
+   "title": "Deuxième lecture – Projet de loi 247, Loi de 2026 sur les crédits",
+   "titleEn": "Second Reading – Bill 247, An Act to Provide for Defraying Certain Charges and Expenses of the Public Service of the Province",
+   "stage": "Deuxième lecture",
+   "stageEn": "Second Reading",
+   "subject": "Projet de loi 247, Loi de 2026 sur les crédits",
+   "subjectEn": "Bill 247, An Act to Provide for Defraying Certain Charges and Expenses of the Public Service of the Province",
+   "extrait": null,
+   "billNum": 247,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 39,
+    "contre": 13,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 15,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar25#HPage4046",
+   "date": "2026-03-25",
+   "title": "Troisième lecture – Projet de loi 247, Loi de 2026 sur les crédits",
+   "titleEn": "Third Reading – Bill 247, An Act to Provide for Defraying Certain Charges and Expenses of the Public Service of the Province",
+   "stage": "Troisième lecture",
+   "stageEn": "Third Reading",
+   "subject": "Projet de loi 247, Loi de 2026 sur les crédits",
+   "subjectEn": "Bill 247, An Act to Provide for Defraying Certain Charges and Expenses of the Public Service of the Province",
+   "extrait": null,
+   "billNum": 247,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 37,
+    "contre": 12,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 16,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar25#HPage4096",
+   "date": "2026-03-25",
+   "title": "Deuxième lecture – Projet de loi 211, Loi modifiant le chapitre 380 des Lois révisées de 1989, la Loi sur les services publics, afin de restreindre le rendement des capitaux propres de Nova Scotia Power Incorporated",
+   "titleEn": "Second Reading – Bill 211, An Act to Amend Chapter 380 of the Revised Statutes, 1989, the Public Utilities Act, to Restrict Nova Scotia Power Incorporated's Return on Equity",
+   "stage": "Deuxième lecture",
+   "stageEn": "Second Reading",
+   "subject": "Projet de loi 211, Loi modifiant le chapitre 380 des Lois révisées de 1989, la Loi sur les services publics, afin de restreindre le rendement des capitaux propres de Nova Scotia Power Incorporated",
+   "subjectEn": "Bill 211, An Act to Amend Chapter 380 of the Revised Statutes, 1989, the Public Utilities Act, to Restrict Nova Scotia Power Incorporated's Return on Equity",
+   "extrait": null,
+   "billNum": 211,
+   "resultat": "rejete",
+   "totals": {
+    "pour": 13,
+    "contre": 35,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 17,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar26#HPage4176",
+   "date": "2026-03-26",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 36,
+    "contre": 0,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    }
+   ],
+   "contre": [],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 18,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26apr02#HPage4564",
+   "date": "2026-04-02",
+   "title": "Motion",
+   "titleEn": "Motion",
+   "stage": "Motion",
+   "stageEn": "Motion",
+   "subject": null,
+   "subjectEn": null,
+   "extrait": null,
+   "billNum": null,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 39,
+    "contre": 11,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 21,
+     "lastName": "Houston",
+     "riding": "Pictou East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 19,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26apr02#HPage4566",
+   "date": "2026-04-02",
+   "title": "Troisième lecture – Projet de loi 198, Loi concernant certaines mesures financières et autres mesures gouvernementales",
+   "titleEn": "Third Reading – Bill 198, An Act Respecting Certain Financial and other Government Measures",
+   "stage": "Troisième lecture",
+   "stageEn": "Third Reading",
+   "subject": "Projet de loi 198, Loi concernant certaines mesures financières et autres mesures gouvernementales",
+   "subjectEn": "Bill 198, An Act Respecting Certain Financial and other Government Measures",
+   "extrait": null,
+   "billNum": 198,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 39,
+    "contre": 11,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 21,
+     "lastName": "Houston",
+     "riding": "Pictou East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 29,
+     "lastName": "MacLeod",
+     "riding": "Pictou West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 20,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26apr07#HPage4632",
+   "date": "2026-04-07",
+   "title": "Troisième lecture – Projet de loi 203, Loi modifiant la Loi sur l’Assemblée législative",
+   "titleEn": "Third Reading – Bill 203, An Act to Amend Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act",
+   "stage": "Troisième lecture",
+   "stageEn": "Third Reading",
+   "subject": "Projet de loi 203, Loi modifiant la Loi sur l’Assemblée législative",
+   "subjectEn": "Bill 203, An Act to Amend Chapter 1 (1992 Supplement) of the Revised Statutes, 1989, the House of Assembly Act",
+   "extrait": null,
+   "billNum": 203,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 45,
+    "contre": 0,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    },
+    {
+     "assnatId": 15,
+     "lastName": "Gallagher",
+     "riding": "Halifax Chebucto",
+     "party": "NPD"
+    }
+   ],
+   "contre": [],
+   "abstentions": []
+  },
+  {
+   "legislature": 65,
+   "session": 1,
+   "num": 21,
+   "url": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26apr08#HPage4823",
+   "date": "2026-04-08",
+   "title": "Troisième lecture – Projet de loi 201, Loi concernant la justice et les services sociaux",
+   "titleEn": "Third Reading – Bill 201, An Act Respecting Justice and Social Services",
+   "stage": "Troisième lecture",
+   "stageEn": "Third Reading",
+   "subject": "Projet de loi 201, Loi concernant la justice et les services sociaux",
+   "subjectEn": "Bill 201, An Act Respecting Justice and Social Services",
+   "extrait": null,
+   "billNum": 201,
+   "resultat": "adopte",
+   "totals": {
+    "pour": 39,
+    "contre": 12,
+    "abstentions": null
+   },
+   "presidence": 4,
+   "pour": [
+    {
+     "assnatId": 10,
+     "lastName": "Comer",
+     "riding": "Cape Breton East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 56,
+     "lastName": "Young",
+     "riding": "Shelburne",
+     "party": "PC"
+    },
+    {
+     "assnatId": 33,
+     "lastName": "Masland",
+     "riding": "Queens",
+     "party": "PC"
+    },
+    {
+     "assnatId": 26,
+     "lastName": "Lohr",
+     "riding": "Kings North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 31,
+     "lastName": "Maguire",
+     "riding": "Halifax Atlantic",
+     "party": "PC"
+    },
+    {
+     "assnatId": 1,
+     "lastName": "Adams",
+     "riding": "Eastern Passage",
+     "party": "PC"
+    },
+    {
+     "assnatId": 48,
+     "lastName": "Thompson",
+     "riding": "Antigonish",
+     "party": "PC"
+    },
+    {
+     "assnatId": 49,
+     "lastName": "Tilley",
+     "riding": "Northside-Westmount",
+     "party": "PC"
+    },
+    {
+     "assnatId": 40,
+     "lastName": "Ritcey",
+     "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+     "party": "PC"
+    },
+    {
+     "assnatId": 16,
+     "lastName": "Grosse",
+     "riding": "Preston",
+     "party": "PC"
+    },
+    {
+     "assnatId": 47,
+     "lastName": "Taggart",
+     "riding": "Colchester North",
+     "party": "PC"
+    },
+    {
+     "assnatId": 22,
+     "lastName": "Johns",
+     "riding": "Sackville-Uniacke",
+     "party": "PC"
+    },
+    {
+     "assnatId": 14,
+     "lastName": "Fadare",
+     "riding": "Clayton Park West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 12,
+     "lastName": "Corkum-Greek",
+     "riding": "Lunenburg",
+     "party": "PC"
+    },
+    {
+     "assnatId": 32,
+     "lastName": "Martin",
+     "riding": "Cole Harbour",
+     "party": "PC"
+    },
+    {
+     "assnatId": 38,
+     "lastName": "Palmer",
+     "riding": "Kings West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 43,
+     "lastName": "Sheehy-Richard",
+     "riding": "Hants West",
+     "party": "PC"
+    },
+    {
+     "assnatId": 27,
+     "lastName": "MacDonald",
+     "riding": "Hants East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 54,
+     "lastName": "Wong",
+     "riding": "Waverley-Fall River-Beaver Bank",
+     "party": "PC"
+    },
+    {
+     "assnatId": 5,
+     "lastName": "Boudreau",
+     "riding": "Richmond",
+     "party": "PC"
+    },
+    {
+     "assnatId": 34,
+     "lastName": "McGowan",
+     "riding": "Cole Harbour-Dartmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 30,
+     "lastName": "MacQuarrie",
+     "riding": "Inverness",
+     "party": "PC"
+    },
+    {
+     "assnatId": 37,
+     "lastName": "Outhit",
+     "riding": "Bedford Basin",
+     "party": "PC"
+    },
+    {
+     "assnatId": 8,
+     "lastName": "Burns",
+     "riding": "Hammonds Plains-Lucasville",
+     "party": "PC"
+    },
+    {
+     "assnatId": 51,
+     "lastName": "Vanexan",
+     "riding": "Kings South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 50,
+     "lastName": "Timmins",
+     "riding": "Victoria-The Lakes",
+     "party": "PC"
+    },
+    {
+     "assnatId": 7,
+     "lastName": "Bowlby",
+     "riding": "Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 20,
+     "lastName": "Hilton",
+     "riding": "Yarmouth",
+     "party": "PC"
+    },
+    {
+     "assnatId": 52,
+     "lastName": "White",
+     "riding": "Glace Bay-Dominion",
+     "party": "PC"
+    },
+    {
+     "assnatId": 17,
+     "lastName": "Halman",
+     "riding": "Dartmouth East",
+     "party": "PC"
+    },
+    {
+     "assnatId": 2,
+     "lastName": "Armstrong",
+     "riding": "Colchester-Musquodoboit Valley",
+     "party": "PC"
+    },
+    {
+     "assnatId": 3,
+     "lastName": "Balser",
+     "riding": "Digby-Annapolis",
+     "party": "PC"
+    },
+    {
+     "assnatId": 24,
+     "lastName": "LeBlanc",
+     "riding": "Argyle",
+     "party": "PC"
+    },
+    {
+     "assnatId": 44,
+     "lastName": "Smith",
+     "riding": "Eastern Shore",
+     "party": "PC"
+    },
+    {
+     "assnatId": 36,
+     "lastName": "Morrow",
+     "riding": "Guysborough-Tracadie",
+     "party": "PC"
+    },
+    {
+     "assnatId": 42,
+     "lastName": "Rushton",
+     "riding": "Cumberland South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 41,
+     "lastName": "Robicheau",
+     "riding": "Clare",
+     "party": "PC"
+    },
+    {
+     "assnatId": 46,
+     "lastName": "Stoilov",
+     "riding": "Bedford South",
+     "party": "PC"
+    },
+    {
+     "assnatId": 28,
+     "lastName": "MacGillivray",
+     "riding": "Pictou Centre",
+     "party": "PC"
+    }
+   ],
+   "contre": [
+    {
+     "assnatId": 9,
+     "lastName": "Chender",
+     "riding": "Dartmouth South",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 23,
+     "lastName": "Lachance",
+     "riding": "Halifax Citadel-Sable Island",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 25,
+     "lastName": "Leblanc",
+     "riding": "Dartmouth North",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 39,
+     "lastName": "Rankin",
+     "riding": "Timberlea-Prospect",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 35,
+     "lastName": "Mombourquette",
+     "riding": "Sydney-Membertou",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 45,
+     "lastName": "Smith-McCrossin",
+     "riding": "Cumberland North",
+     "party": "IND"
+    },
+    {
+     "assnatId": 55,
+     "lastName": "Wozney",
+     "riding": "Sackville-Cobequid",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 19,
+     "lastName": "Hansen",
+     "riding": "Halifax Needham",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 11,
+     "lastName": "Coombes",
+     "riding": "Cape Breton Centre-Whitney Pier",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 13,
+     "lastName": "Druhan",
+     "riding": "Lunenburg West",
+     "party": "LIB"
+    },
+    {
+     "assnatId": 53,
+     "lastName": "Wilson",
+     "riding": "Halifax Armdale",
+     "party": "NPD"
+    },
+    {
+     "assnatId": 18,
+     "lastName": "Hamid",
+     "riding": "Fairview-Clayton Park",
+     "party": "NPD"
+    }
+   ],
+   "abstentions": []
+  }
+ ]
+}

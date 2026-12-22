@@ -414,7 +414,7 @@ function prerendus(valeurs, en = false) {
     nouvellesLois: nouvellesLois(valeurs.bills),
     apercuBills: bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    newsList: bloc('newsItems', en ? 'What’s new at the House of Assembly' : 'Quoi de neuf à la Chambre d\'assemblée',
+    newsList: bloc('newsItems', en ? 'What’s new at the House of Assembly' : 'Quoi de neuf à l\'Assemblée législative',
       [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
         .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),

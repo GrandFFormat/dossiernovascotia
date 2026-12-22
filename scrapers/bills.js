@@ -230,7 +230,8 @@ async function main() {
     const datees = Object.values(dates).filter(Boolean).sort();
     const typeInfo = TYPES[f.meta?.['Bill Type'] ?? l.typeListe] ?? { type: null, typeEn: f.meta?.['Bill Type'] ?? null };
     const parrain = f.parrainSlug ? (parSlug.get(f.parrainSlug) ?? parCle.get(cleNom(f.parrainNom)) ?? null) : null;
-    const titleEn = f.titreLong || titreLisible(l.nom);
+    // L'astérisque final est un renvoi de la liste officielle, pas une partie du titre.
+    const titleEn = (f.titreLong || titreLisible(l.nom)).replace(/\s*\*+\s*$/, '');
     const titreFr = TITRES_FR?.titres?.[cle(l)] ?? null;
     const memoires = etapes.find((e) => e.etape === 'Public Bills Committee')?.liens.find((x) => /Submission/i.test(x.texte))?.href ?? null;
     const amendements = etapes.find((e) => e.liens.some((x) => /Changes Recommended/i.test(x.texte)))?.liens.find((x) => /Changes Recommended/i.test(x.texte))?.href ?? null;
@@ -245,7 +246,7 @@ async function main() {
       ...typeInfo,
       title: titreFr,             // aucun titre français officiel : traduction non officielle
       titleEn,
-      titleCatalogue: l.nom,      // la forme inversée de la liste, telle quelle
+      titleCatalogue: l.nom.replace(/\s*\*+\s*$/, ''),      // la forme inversée de la liste, telle quelle
       titleFrOfficiel: false,
       titleFrTraduit: Boolean(titreFr),
       status,
@@ -277,7 +278,7 @@ async function main() {
       sponsorSlug: f.parrainSlug ?? null,
       sponsorCle: f.parrainNom ? cleNom(f.parrainNom) : null,
       sponsorInitiales: null,
-      titleLongEn: f.titreLong ?? null,
+      titleLongEn: f.titreLong?.replace(/\s*\*+\s*$/, '') ?? null,
       ficheLueLe: f.luLe ?? null,
       ficheErreur: f.erreur ?? null,
       texteHtmlFr: null,

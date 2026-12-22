@@ -1,0 +1,400 @@
+{
+ "source": "https://nslegislature.ca/members/profiles-table",
+ "sourceFr": null,
+ "scrapedAt": "2026-12-22T01:34:59.756Z",
+ "avis": "Conseil exécutif lu dans « Current cabinet responsibilities » du profil officiel de chaque député·e (nslegislature.ca). Les titres restent en anglais : la N.-É. n’en publie aucun en français sur ces pages.",
+ "count": 23,
+ "crochetsCabinet": 23,
+ "nonJoints": 0,
+ "ministers": [
+  {
+   "name": "Barbara Adams",
+   "cle": "barbara adams",
+   "slug": "barbara-adams",
+   "role": null,
+   "roleEn": "Deputy Premier · Deputy President of the Executive Council · Minister of Seniors and Long-term Care · Minister responsible for Military Relations",
+   "rolesEn": [
+    "Deputy Premier",
+    "Deputy President of the Executive Council",
+    "Minister of Seniors and Long-term Care",
+    "Minister responsible for Military Relations"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Eastern Passage",
+   "courriel": "barbadamsmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/barbara-adams",
+   "photo": null
+  },
+  {
+   "name": "Scott Armstrong",
+   "cle": "scott armstrong",
+   "slug": "scott-armstrong",
+   "role": null,
+   "roleEn": "Attorney General and Minister of Justice · Provincial Secretary · Minister of Equity and Anti-Racism",
+   "rolesEn": [
+    "Attorney General and Minister of Justice",
+    "Provincial Secretary",
+    "Minister of Equity and Anti-Racism"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Colchester-Musquodoboit Valley",
+   "courriel": "mlascottarmstrong@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/scott-armstrong",
+   "photo": null
+  },
+  {
+   "name": "Jill Balser",
+   "cle": "jill balser",
+   "slug": "jill-balser",
+   "role": null,
+   "roleEn": "Minister of Service Nova Scotia · Minister of Cyber Security and Digital Solutions",
+   "rolesEn": [
+    "Minister of Service Nova Scotia",
+    "Minister of Cyber Security and Digital Solutions"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Digby-Annapolis",
+   "courriel": "hello@digbyannapolis.ca",
+   "fiche": "https://nslegislature.ca/members/profiles/jill-balser",
+   "photo": null
+  },
+  {
+   "name": "Brian Comer",
+   "cle": "brian comer",
+   "slug": "brian-comer",
+   "role": null,
+   "roleEn": "Minister of Addictions and Mental Health",
+   "rolesEn": [
+    "Minister of Addictions and Mental Health"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Cape Breton East",
+   "courriel": "briancomermla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/brian-comer",
+   "photo": null
+  },
+  {
+   "name": "Susan Corkum-Greek",
+   "cle": "susan greek",
+   "slug": "susan-corkum-greek",
+   "role": null,
+   "roleEn": "Minister of Opportunities and Social Development",
+   "rolesEn": [
+    "Minister of Opportunities and Social Development"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Lunenburg",
+   "courriel": "susancorkumgreekmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/susan-corkum-greek",
+   "photo": null
+  },
+  {
+   "name": "Twila Grosse",
+   "cle": "twila grosse",
+   "slug": "twila-rose-grosse",
+   "role": null,
+   "roleEn": "Minister of African Nova Scotian Affairs · Minister of the Public Service Commission",
+   "rolesEn": [
+    "Minister of African Nova Scotian Affairs",
+    "Minister of the Public Service Commission"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Preston",
+   "courriel": "mlatwilagrosse@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/twila-rose-grosse",
+   "photo": null
+  },
+  {
+   "name": "Timothy Halman",
+   "cle": "timothy halman",
+   "slug": "timothy-halman",
+   "role": null,
+   "roleEn": "Minister of Environment and Climate Change · Minister of Service Efficiency · Chair of Treasury and Policy Board",
+   "rolesEn": [
+    "Minister of Environment and Climate Change",
+    "Minister of Service Efficiency",
+    "Chair of Treasury and Policy Board"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Dartmouth East",
+   "courriel": "timhalmanmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/timothy-halman",
+   "photo": null
+  },
+  {
+   "name": "Tim Houston",
+   "cle": "tim houston",
+   "slug": "tim-houston",
+   "role": null,
+   "roleEn": "Premier · President of the Executive Council · Minister of Intergovernmental Affairs · Minister of Energy · Minister of Trade",
+   "rolesEn": [
+    "Premier",
+    "President of the Executive Council",
+    "Minister of Intergovernmental Affairs",
+    "Minister of Energy",
+    "Minister of Trade"
+   ],
+   "premier": true,
+   "party": "PC",
+   "riding": "Pictou East",
+   "courriel": "pictoueastamanda@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/tim-houston",
+   "photo": null
+  },
+  {
+   "name": "Colton LeBlanc",
+   "cle": "colton leblanc",
+   "slug": "colton-leblanc",
+   "role": null,
+   "roleEn": "Minister of Growth, Development and Defence Industries · Minister of Acadian Affairs and Francophonie",
+   "rolesEn": [
+    "Minister of Growth, Development and Defence Industries",
+    "Minister of Acadian Affairs and Francophonie"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Argyle",
+   "courriel": "info@coltonleblanc.ca",
+   "fiche": "https://nslegislature.ca/members/profiles/colton-leblanc",
+   "photo": null
+  },
+  {
+   "name": "John Lohr",
+   "cle": "john lohr",
+   "slug": "john-.-lohr",
+   "role": null,
+   "roleEn": "Minister of Finance and Treasury Board · Minister of Labour Relations",
+   "rolesEn": [
+    "Minister of Finance and Treasury Board",
+    "Minister of Labour Relations"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Kings North",
+   "courriel": "johnlohrmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/john-.-lohr",
+   "photo": null
+  },
+  {
+   "name": "John A. MacDonald",
+   "cle": "john macdonald",
+   "slug": "john_a_macdonald",
+   "role": null,
+   "roleEn": "Minister of Municipal Affairs",
+   "rolesEn": [
+    "Minister of Municipal Affairs"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Hants East",
+   "courriel": "mlahantseast@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/john_a_macdonald",
+   "photo": null
+  },
+  {
+   "name": "Brendan Maguire",
+   "cle": "brendan maguire",
+   "slug": "brendan-o.-maguire",
+   "role": null,
+   "roleEn": "Minister of Education and Early Childhood Development",
+   "rolesEn": [
+    "Minister of Education and Early Childhood Development"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Halifax Atlantic",
+   "courriel": "brendan@brendanmaguire.ca",
+   "fiche": "https://nslegislature.ca/members/profiles/brendan-o.-maguire",
+   "photo": null
+  },
+  {
+   "name": "Leah Martin",
+   "cle": "leah martin",
+   "slug": "leah-martin",
+   "role": null,
+   "roleEn": "Minister of Communications · Minister responsible for L'nu Affairs · Minister responsible for the Advisory Council on the Status of Women Act · Minister responsible for Youth",
+   "rolesEn": [
+    "Minister of Communications",
+    "Minister responsible for L'nu Affairs",
+    "Minister responsible for the Advisory Council on the Status of Women Act",
+    "Minister responsible for Youth"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Cole Harbour",
+   "courriel": "leahmartinmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/leah-martin",
+   "photo": null
+  },
+  {
+   "name": "Kim Masland",
+   "cle": "kim masland",
+   "slug": "kim-masland",
+   "role": null,
+   "roleEn": "Minister of Emergency Management",
+   "rolesEn": [
+    "Minister of Emergency Management"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Queens",
+   "courriel": "Kim.maslandmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/kim-masland",
+   "photo": null
+  },
+  {
+   "name": "Greg Morrow",
+   "cle": "greg morrow",
+   "slug": "greg-morrow",
+   "role": null,
+   "roleEn": "Minister of Agriculture",
+   "rolesEn": [
+    "Minister of Agriculture"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Guysborough-Tracadie",
+   "courriel": "gregmorrow4gt@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/greg-morrow",
+   "photo": null
+  },
+  {
+   "name": "Dave Ritcey",
+   "cle": "dave ritcey",
+   "slug": "dave-ritcey",
+   "role": null,
+   "roleEn": "Minister of Communities, Culture, Tourism and Heritage · Minister of Gaelic Affairs",
+   "rolesEn": [
+    "Minister of Communities, Culture, Tourism and Heritage",
+    "Minister of Gaelic Affairs"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Truro-Bible Hill-Millbrook-Salmon River",
+   "courriel": "mlaritcey@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/dave-ritcey",
+   "photo": null
+  },
+  {
+   "name": "Tory Rushton",
+   "cle": "tory rushton",
+   "slug": "tory-rushton",
+   "role": null,
+   "roleEn": "Minister of Natural Resources",
+   "rolesEn": [
+    "Minister of Natural Resources"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Cumberland South",
+   "courriel": "toryrushtonmla@bellaliant.com",
+   "fiche": "https://nslegislature.ca/members/profiles/tory-rushton",
+   "photo": null
+  },
+  {
+   "name": "Kent Smith",
+   "cle": "kent smith",
+   "slug": "kent-smith",
+   "role": null,
+   "roleEn": "Minister of Fisheries and Aquaculture",
+   "rolesEn": [
+    "Minister of Fisheries and Aquaculture"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Eastern Shore",
+   "courriel": "Easternshore.MLA@novascotia.ca",
+   "fiche": "https://nslegislature.ca/members/profiles/kent-smith",
+   "photo": null
+  },
+  {
+   "name": "Michelle Thompson",
+   "cle": "michelle thompson",
+   "slug": "michelle-thompson",
+   "role": null,
+   "roleEn": "Minister of Health and Wellness · Minister responsible for the Office of Healthcare Professionals Recruitment · Minister responsible for Healthcare Redevelopment",
+   "rolesEn": [
+    "Minister of Health and Wellness",
+    "Minister responsible for the Office of Healthcare Professionals Recruitment",
+    "Minister responsible for Healthcare Redevelopment"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Antigonish",
+   "courriel": "michellethompsonmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/michelle-thompson",
+   "photo": null
+  },
+  {
+   "name": "Fred Tilley",
+   "cle": "fred tilley",
+   "slug": "fred-tilley",
+   "role": null,
+   "roleEn": "Minister of Public Works",
+   "rolesEn": [
+    "Minister of Public Works"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Northside-Westmount",
+   "courriel": "mla@northsidewestmount.ca",
+   "fiche": "https://nslegislature.ca/members/profiles/fred-tilley",
+   "photo": null
+  },
+  {
+   "name": "John White",
+   "cle": "john white",
+   "slug": "john-white",
+   "role": null,
+   "roleEn": "Minister of Housing",
+   "rolesEn": [
+    "Minister of Housing"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Glace Bay-Dominion",
+   "courriel": "Johnwhitemla@outlook.com",
+   "fiche": "https://nslegislature.ca/members/profiles/john-white",
+   "photo": null
+  },
+  {
+   "name": "Brian Wong",
+   "cle": "brian wong",
+   "slug": "brian-wong",
+   "role": null,
+   "roleEn": "Minister of Advanced Education",
+   "rolesEn": [
+    "Minister of Advanced Education"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Waverley-Fall River-Beaver Bank",
+   "courriel": "brianwongmla@gmail.com",
+   "fiche": "https://nslegislature.ca/members/profiles/brian-wong",
+   "photo": null
+  },
+  {
+   "name": "Nolan Young",
+   "cle": "nolan young",
+   "slug": "nolan-young",
+   "role": null,
+   "roleEn": "Minister of Labour, Skills and Immigration",
+   "rolesEn": [
+    "Minister of Labour, Skills and Immigration"
+   ],
+   "premier": false,
+   "party": "PC",
+   "riding": "Shelburne",
+   "courriel": "nolan.young@shelburnemla.ca",
+   "fiche": "https://nslegislature.ca/members/profiles/nolan-young",
+   "photo": null
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "source": "https://nslegislature.ca/members/profiles-table",
+ "scrapedAt": "2026-12-22T01:34:59.754Z",
+ "note": "Courriel et téléphone du bureau de circonscription, tels que publiés sur le profil officiel de nslegislature.ca. Jamais de réseaux sociaux.",
+ "count": 56,
+ "contacts": [
+  {
+   "name": "Barbara Adams",
+   "email": "barbadamsmla@gmail.com",
+   "telephone": "902-406-0656",
+   "fiche": "https://nslegislature.ca/members/profiles/barbara-adams"
+  },
+  {
+   "name": "Scott Armstrong",
+   "email": "mlascottarmstrong@gmail.com",
+   "telephone": "902-639-8679",
+   "fiche": "https://nslegislature.ca/members/profiles/scott-armstrong"
+  },
+  {
+   "name": "Jill Balser",
+   "email": "hello@digbyannapolis.ca",
+   "telephone": "902-308-1992",
+   "fiche": "https://nslegislature.ca/members/profiles/jill-balser"
+  },
+  {
+   "name": "Danielle Barkhouse",
+   "email": "barkhousemla@gmail.com",
+   "telephone": "902-275-2501",
+   "fiche": "https://nslegislature.ca/members/profiles/danielle-barkhouse"
+  },
+  {
+   "name": "Trevor Boudreau",
+   "email": "Info@trevorboudreau.ca",
+   "telephone": "902-535-2297",
+   "fiche": "https://nslegislature.ca/members/profiles/trevor-boudreau"
+  },
+  {
+   "name": "Claude Bourgeois",
+   "email": "claudebourgeoismla@gmail.com",
+   "telephone": "902-224-3624",
+   "fiche": "https://nslegislature.ca/members/profiles/claude-bourgeois"
+  },
+  {
+   "name": "David Bowlby",
+   "email": "mladavidbowlby@gmail.com",
+   "telephone": "902-526-3283",
+   "fiche": "https://nslegislature.ca/members/profiles/david-bowlby"
+  },
+  {
+   "name": "Rick Burns",
+   "email": "info@rickburnsmla.ca",
+   "telephone": "902-404-4393",
+   "fiche": "https://nslegislature.ca/members/profiles/rick-burns"
+  },
+  {
+   "name": "Claudia Chender",
+   "email": "claudiachender@nsmla.ca",
+   "telephone": "902-406-2301",
+   "fiche": "https://nslegislature.ca/members/profiles/claudia-chender"
+  },
+  {
+   "name": "Brian Comer",
+   "email": "briancomermla@gmail.com",
+   "telephone": "902-564-8679",
+   "fiche": "https://nslegislature.ca/members/profiles/brian-comer"
+  },
+  {
+   "name": "Kendra Coombes",
+   "email": "kendracoombes@nsmla.ca",
+   "telephone": "902-567-1339",
+   "fiche": "https://nslegislature.ca/members/profiles/kendra-coombes"
+  },
+  {
+   "name": "Susan Corkum-Greek",
+   "email": "susancorkumgreekmla@gmail.com",
+   "telephone": "902-634-8708",
+   "fiche": "https://nslegislature.ca/members/profiles/susan-corkum-greek"
+  },
+  {
+   "name": "Becky Druhan",
+   "email": "info@beckydruhan.ca",
+   "telephone": "902-530-5449",
+   "fiche": "https://nslegislature.ca/members/profiles/becky-druhan"
+  },
+  {
+   "name": "Adegoke Fadare",
+   "email": "adegoke@adegokefadare.ca",
+   "telephone": "902-457-0364",
+   "fiche": "https://nslegislature.ca/members/profiles/adegoke-fadare"
+  },
+  {
+   "name": "Krista Gallagher",
+   "email": "kristagallagher@nsmla.ca",
+   "telephone": "902-454-8365",
+   "fiche": "https://nslegislature.ca/members/profiles/krista-gallagher"
+  },
+  {
+   "name": "Twila Grosse",
+   "email": "mlatwilagrosse@gmail.com",
+   "telephone": "902-377-3299",
+   "fiche": "https://nslegislature.ca/members/profiles/twila-rose-grosse"
+  },
+  {
+   "name": "Timothy Halman",
+   "email": "timhalmanmla@gmail.com",
+   "telephone": "902-469-7353",
+   "fiche": "https://nslegislature.ca/members/profiles/timothy-halman"
+  },
+  {
+   "name": "Lina Hamid",
+   "email": "linahamid@nsmla.ca",
+   "telephone": "902-404-3220",
+   "fiche": "https://nslegislature.ca/members/profiles/lina-hamid"
+  },
+  {
+   "name": "Suzy Hansen",
+   "email": "suzyhansen@nsmla.ca",
+   "telephone": "902-455-7300",
+   "fiche": "https://nslegislature.ca/members/profiles/suzy-hansen"
+  },
+  {
+   "name": "Nick Hilton",
+   "email": "info@nickhilton.ca",
+   "telephone": "902-742-7777",
+   "fiche": "https://nslegislature.ca/members/profiles/nick-hilton"
+  },
+  {
+   "name": "Tim Houston",
+   "email": "pictoueastamanda@gmail.com",
+   "telephone": "902-695-3582",
+   "fiche": "https://nslegislature.ca/members/profiles/tim-houston"
+  },
+  {
+   "name": "Brad Johns",
+   "email": "mlabradjohns@gmail.com",
+   "telephone": "902-865-6467",
+   "fiche": "https://nslegislature.ca/members/profiles/brad-bj-johns"
+  },
+  {
+   "name": "Lisa Lachance",
+   "email": "lisalachance@nsmla.ca",
+   "telephone": "902-220-3021",
+   "fiche": "https://nslegislature.ca/members/profiles/lisa-lachance"
+  },
+  {
+   "name": "Colton LeBlanc",
+   "email": "info@coltonleblanc.ca",
+   "telephone": "902-648-2020",
+   "fiche": "https://nslegislature.ca/members/profiles/colton-leblanc"
+  },
+  {
+   "name": "Susan Leblanc",
+   "email": "susanleblanc@nsmla.ca",
+   "telephone": "902-463-6670",
+   "fiche": "https://nslegislature.ca/members/profiles/susan-leblanc"
+  },
+  {
+   "name": "John Lohr",
+   "email": "johnlohrmla@gmail.com",
+   "telephone": "902-365-3420",
+   "fiche": "https://nslegislature.ca/members/profiles/john-.-lohr"
+  },
+  {
+   "name": "John A. MacDonald",
+   "email": "mlahantseast@gmail.com",
+   "telephone": "902-883-8649",
+   "fiche": "https://nslegislature.ca/members/profiles/john_a_macdonald"
+  },
+  {
+   "name": "Danny MacGillivray",
+   "email": "dannymla@bellaliant.com",
+   "telephone": "902-752-3646",
+   "fiche": "https://nslegislature.ca/members/profiles/danny-macgillivray"
+  },
+  {
+   "name": "Marco MacLeod",
+   "email": "info@marcomacleod.com",
+   "telephone": "902-485-8958",
+   "fiche": "https://nslegislature.ca/members/profiles/marco-macleod"
+  },
+  {
+   "name": "Kyle MacQuarrie",
+   "email": "mla@kylemacquarrie.ca",
+   "telephone": "902-258-2216",
+   "fiche": "https://nslegislature.ca/members/profiles/kyle-macquarrie"
+  },
+  {
+   "name": "Brendan Maguire",
+   "email": "brendan@brendanmaguire.ca",
+   "telephone": "902-444-0147",
+   "fiche": "https://nslegislature.ca/members/profiles/brendan-o.-maguire"
+  },
+  {
+   "name": "Leah Martin",
+   "email": "leahmartinmla@gmail.com",
+   "telephone": "902-462-8907",
+   "fiche": "https://nslegislature.ca/members/profiles/leah-martin"
+  },
+  {
+   "name": "Kim Masland",
+   "email": "Kim.maslandmla@gmail.com",
+   "telephone": "902-354-5470",
+   "fiche": "https://nslegislature.ca/members/profiles/kim-masland"
+  },
+  {
+   "name": "Brad McGowan",
+   "email": "bradmcgowanMLA@gmail.com",
+   "telephone": "902-435-3848",
+   "fiche": "https://nslegislature.ca/members/profiles/brad-mcgowan"
+  },
+  {
+   "name": "Derek Mombourquette",
+   "email": "info@mombourquette.ca",
+   "telephone": "902-562-8870",
+   "fiche": "https://nslegislature.ca/members/profiles/derek-mombourquette"
+  },
+  {
+   "name": "Greg Morrow",
+   "email": "gregmorrow4gt@gmail.com",
+   "telephone": "902-533-2777",
+   "fiche": "https://nslegislature.ca/members/profiles/greg-morrow"
+  },
+  {
+   "name": "Tim Outhit",
+   "email": "timouthitmla@gmail.com",
+   "telephone": "782-540-9849",
+   "fiche": "https://nslegislature.ca/members/profiles/tim-outhit"
+  },
+  {
+   "name": "Chris Palmer",
+   "email": "chrispalmermla@gmail.com",
+   "telephone": "902-375-2554",
+   "fiche": "https://nslegislature.ca/members/profiles/chris-palmer"
+  },
+  {
+   "name": "Iain Rankin",
+   "email": "info@iainrankin.ca",
+   "telephone": "902-404-7036",
+   "fiche": "https://nslegislature.ca/members/profiles/iain-rankin"
+  },
+  {
+   "name": "Dave Ritcey",
+   "email": "mlaritcey@gmail.com",
+   "telephone": "902-897-0884",
+   "fiche": "https://nslegislature.ca/members/profiles/dave-ritcey"
+  },
+  {
+   "name": "Ryan Robicheau",
+   "email": "info@claremla.ca",
+   "telephone": "902-769-7518",
+   "fiche": "https://nslegislature.ca/members/profiles/ryan-robicheau"
+  },
+  {
+   "name": "Tory Rushton",
+   "email": "toryrushtonmla@bellaliant.com",
+   "telephone": "902-597-4039",
+   "fiche": "https://nslegislature.ca/members/profiles/tory-rushton"
+  },
+  {
+   "name": "Melissa Sheehy-Richard",
+   "email": "melissa.mlaoffice@gmail.com",
+   "telephone": "902-798-0121",
+   "fiche": "https://nslegislature.ca/members/profiles/melissa-sheehy-richard"
+  },
+  {
+   "name": "Kent Smith",
+   "email": "Easternshore.MLA@novascotia.ca",
+   "telephone": "902-989-3772",
+   "fiche": "https://nslegislature.ca/members/profiles/kent-smith"
+  },
+  {
+   "name": "Elizabeth Smith-McCrossin",
+   "email": "mla@esmithmccrossinmla.com",
+   "telephone": "902-661-2288",
+   "fiche": "https://nslegislature.ca/members/profiles/elizabeth-smith-mccrossin"
+  },
+  {
+   "name": "Damian Stoilov",
+   "email": "contact@damianstoilovmla.com",
+   "telephone": "902-405-3518",
+   "fiche": "https://nslegislature.ca/members/profiles/damian-stoilov"
+  },
+  {
+   "name": "Tom Taggart",
+   "email": "Tom.Taggartmla@gmail.com",
+   "telephone": "902-641-2335",
+   "fiche": "https://nslegislature.ca/members/profiles/tom-taggart"
+  },
+  {
+   "name": "Michelle Thompson",
+   "email": "michellethompsonmla@gmail.com",
+   "telephone": "902-863-4266",
+   "fiche": "https://nslegislature.ca/members/profiles/michelle-thompson"
+  },
+  {
+   "name": "Fred Tilley",
+   "email": "mla@northsidewestmount.ca",
+   "telephone": "902-736-0546",
+   "fiche": "https://nslegislature.ca/members/profiles/fred-tilley"
+  },
+  {
+   "name": "Dianne Timmins",
+   "email": "DianneTimminsMLA@gmail.com",
+   "telephone": "902-736-0301",
+   "fiche": "https://nslegislature.ca/members/profiles/dianne-timmins"
+  },
+  {
+   "name": "Julie Vanexan",
+   "email": "mlajulievanexan@gmail.com",
+   "telephone": "902-365-6210",
+   "fiche": "https://nslegislature.ca/members/profiles/julie-vanexan"
+  },
+  {
+   "name": "John White",
+   "email": "Johnwhitemla@outlook.com",
+   "telephone": "902-849-8930",
+   "fiche": "https://nslegislature.ca/members/profiles/john-white"
+  },
+  {
+   "name": "Rod Wilson",
+   "email": "rodwilson@nsmla.ca",
+   "telephone": "902-943-0221",
+   "fiche": "https://nslegislature.ca/members/profiles/rod-wilson"
+  },
+  {
+   "name": "Brian Wong",
+   "email": "brianwongmla@gmail.com",
+   "telephone": "902-576-3411",
+   "fiche": "https://nslegislature.ca/members/profiles/brian-wong"
+  },
+  {
+   "name": "Paul Wozney",
+   "email": "paulwozney@nsmla.ca",
+   "telephone": "902-864-6271",
+   "fiche": "https://nslegislature.ca/members/profiles/paul-wozney"
+  },
+  {
+   "name": "Nolan Young",
+   "email": "nolan.young@shelburnemla.ca",
+   "telephone": "902-875-6362",
+   "fiche": "https://nslegislature.ca/members/profiles/nolan-young"
+  }
+ ]
+}
