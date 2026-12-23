@@ -689,7 +689,7 @@ html[data-theme="dark"] #band-mission .compare-col.compare-nous{border-left-colo
    « ca prend trop de place »). En colonne de gauche, le résumé s'étirait sur dix lignes étroites
    pendant que la moitié droite restait vide. */
 .nb-ligne-clair{grid-column:1 / -1; margin-top:4px;}
-.nb-ligne-meta{font-size:12px; line-height:1.7; color:var(--slate); white-space:nowrap;}
+.nb-ligne-meta{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:0 18px; font-size:12px; line-height:1.7; color:var(--slate);}
 .nb-ligne-meta b{color:var(--ink);}
 .nb-ligne-meta a{display:block; font-weight:600; color:var(--nb-bleu); text-decoration:none;}
 .nb-ligne-meta a:hover{text-decoration:underline;}

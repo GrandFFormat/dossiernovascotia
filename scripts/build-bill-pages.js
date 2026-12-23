@@ -208,15 +208,15 @@ export function construirePagesProjets() {
       const p = lienParrain ? `<a href="${en ? '/en' : ''}${lienParrain}">${echapper(parrain)}</a>` : echapper(parrain);
       const etape = echapper(en ? etapeEn : etapeFr);
       const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
-      // Le titre de la fiche : la phrase claire d'abord, le titre officiel dessous en petit, comme
+      // Le titre de la fiche : le titre officiel en petit d'abord, la phrase claire dessous, comme
       // billCard() et openBillFromQuery() dans commun/dq.js. L'étiquette « Titre officiel » ne porte
       // QUE sur l'anglais : l’Assemblée législative ne publie aucun titre français, celui du site est
       // une traduction. Les projets sans phrase (n° 37, n° 44) gardent leur titre seul.
       const court = enbref[b.id] && (en ? enbref[b.id].en : enbref[b.id].fr);
       const nomComplet = echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`);
       const tete = court
-        ? `<h2><span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>${echapper(court)}</h2>\n`
-          + `<p class="titre-officiel-court"><b>${en ? 'Official title:' : 'Titre officiel, en anglais :'}</b> ${echapper(b.titleEn || (en ? titreEn : titreFr))}</p>`
+        ? `<p class="sur-titre-officiel"><b>${en ? 'Bill' : 'Projet de loi n°'} ${echapper(b.num)}</b> — ${echapper(b.titleEn || (en ? titreEn : titreFr))}${en ? '' : ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>'}</p>\n`
+          + `<h2><span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>${echapper(court)}</h2>`
         : `<h2>${nomComplet}</h2>`;
       return `<div id="billsList"><article class="bill-prerendu">
 ${tete}
