@@ -92,7 +92,8 @@ export function construirePagesMinistres() {
   const brut = new Map((lire('data/bills.json', { bills: [] }).bills ?? []).map((b) => [b.id, b]));
   const affiches = new Map(lire('data/site/bills.json', []).map((b) => [b.id, b]));
   const courrielDe = new Map(Object.entries(courriels).map(([k, v]) => [norm(k), v]));
-  const auj = new Date().toISOString().slice(0, 10);
+  // La date affichée est celle de la LECTURE des données (heure locale), jamais celle de la fabrication des pages.
+  const auj = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Halifax' }).format(new Date(lire('data/ministers.json', {}).scrapedAt || Date.now()));
 
   if (existsSync(DOSSIER)) for (const f of readdirSync(DOSSIER)) if (f.endsWith('.html')) rmSync(`${DOSSIER}/${f}`);
   mkdirSync(DOSSIER, { recursive: true });
