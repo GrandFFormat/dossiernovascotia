@@ -378,18 +378,25 @@ function goToFederal(evt){
          (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
          Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
          Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
-    <div class="band band-white bleed" id="band-actu" hidden="">
+    <div class="band band-white bleed" id="band-actu">
     <div class="actu-grid">
     <div>
     <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
          abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">What actually happened</div><p class="nb-fil" data-i18n="quoideneuf.fil">The latest motions in the Assembly, newest first. “In short” is our summary. Click a motion to see its official text and its source.</p></div></div>
+    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">What actually happened</div><p class="nb-fil" data-i18n="quoideneuf.fil">Motions put to a recorded vote in the Assembly, newest first. “In short” is our summary. Click a motion to see its official text and its source.</p></div></div>
 
     <div id="body-quoideneuf">
     <div id="newsList"></div>
     <div class="prerendu" data-prerendu="newsItems">
       <ul aria-label="Journal of the House of Assembly">
-
+        <li><span class="pr-meta">April 2, 2026 —</span> Motion, carried (39 for, 11 against): End the third reading debate on Bill 198 and move to a vote.</li>
+        <li><span class="pr-meta">March 26, 2026 —</span> Motion, carried (36 for, 0 against): Extend sitting hours to 11:59 p.m. on March 26, 27 and 30.</li>
+        <li><span class="pr-meta">March 24, 2026 —</span> Motion, carried (39 for, 13 against): Accept the report of the committee of the whole that reviewed supply, meaning the spending planned in the budget.</li>
+        <li><span class="pr-meta">March 13, 2026 —</span> Motion, carried (32 for, 13 against): End the second reading debate on Bill 198 and move to a vote.</li>
+        <li><span class="pr-meta">March 11, 2026 —</span> Amendment to Bill 198, defeated (9 for, 27 against): Withdraw Bill 198, which implements measures from the 2026-27 budget, instead of giving it second reading.</li>
+        <li><span class="pr-meta">March 9, 2026 —</span> Motion, carried (38 for, 10 against): Have the House sit from 11:00 a.m. to 11:59 p.m. on March 10, instead of 1:00 p.m. to 6:00 p.m.</li>
+        <li><span class="pr-meta">February 26, 2025 —</span> Resolution 5, carried (40 for, 12 against): Change the rules of the House so that the government can limit debate time and the committee that hears the public on bills can no longer amend them.</li>
+        <li><span class="pr-meta">February 26, 2025 —</span> Amendment to Resolution 5, defeated (12 for, 40 against): Keep the Law Amendments Committee instead of replacing it with a committee that cannot amend bills.</li>
       </ul>
       <p class="pr-note">Official source: <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.</p>
     </div>

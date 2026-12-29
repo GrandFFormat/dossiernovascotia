@@ -93,6 +93,38 @@ function main() {
     });
   }
 
+  // Le Journal (28 déc. 2026) : la Chambre ne publie pas de registre des motions lisible par robot. On montre
+  // donc les motions, amendements et résolutions mis aux voix par vote nominatif (data/votes.json, lu dans le
+  // Hansard), sauf les votes sur un projet de loi, déjà sur sa fiche. Le texte officiel et « En bref » viennent
+  // de data/motions-enbref.json, relu à la main : la clé est la date et l'endroit du vote, et le compte doit
+  // concorder. Un vote récent sans phrase s'affiche quand même, avec son résultat et le lien.
+  const phrases = existsSync('data/motions-enbref.json') ? JSON.parse(readFileSync('data/motions-enbref.json', 'utf-8')) : {};
+  for (const v of lire('data/votes.json', 'votes')) {
+    if (v.billNum || !/^(motion|amendement|résolution)/i.test(v.title || '')) continue;
+    const ancre = (v.url || '').split('#')[1];
+    const e = phrases[`${v.date}|${ancre || v.title}`];
+    const p = v.totals?.pour ?? 0, c = v.totals?.contre ?? 0;
+    const b = e && e.pour === p && e.contre === c ? e : null;
+    const amendement = /^amendement/i.test(b?.nom || v.title);
+    const nom = b?.nom || String(v.title).split(' – ')[0], nomEn = b?.nomEn || String(v.titleEn || v.title).split(' – ')[0];
+    const ok = v.resultat === 'adopte', non = v.resultat === 'rejete';
+    const res = ok ? (amendement ? 'adopté' : 'adoptée') : non ? (amendement ? 'rejeté' : 'rejetée') : 'résultat au Hansard';
+    const resEn = ok ? 'carried' : non ? 'defeated' : 'result in Hansard';
+    const compte = `${p} pour, ${c} contre`, compteEn = `${p} for, ${c} against`;
+    items.push({
+      date: v.date, ordre: v.num,
+      text: `${nom}, ${res} (${compte})${b ? `\u00a0: ${b.enBref.fr}` : ''}`,
+      textEn: `${nomEn}, ${resEn} (${compteEn})${b ? `: ${b.enBref.en}` : ''}`,
+      link: v.url,
+      guid: `vote-${v.date}-${ancre || v.num}`,
+      motion: {
+        nom, nomEn, resultat: res, resultatEn: resEn, statut: ok ? 'adoptee' : non ? 'rejetee' : 'autre', compte, compteEn,
+        ...(b ? { bref: b.enBref.fr, brefEn: b.enBref.en, texte: b.texte, extrait: b.extrait || false } : {}),
+        date: v.date, sourceFr: v.url, sourceEn: v.url,
+      },
+    });
+  }
+
   // 4. Les grands événements de l'Assemblée (dissolution, élection, conseil des ministres…), écrits
   //    à la main dans data/evenements.json, chacun daté et sourcé (23 oct. 2026).
   try {
@@ -103,11 +135,14 @@ function main() {
 
   // Une session sans motion encore inscrite donne un fil vide, pas une erreur : la page le dit.
 
-  items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.ordre ?? 0) - (a.ordre ?? 0)));
   const retenus = items.slice(0, MAX_ITEMS).map((it) => {
     const l = labels(it.date);
     return { date: it.date, label: l.fr, labelEn: l.en, text: it.text, textEn: it.textEn, link: it.link, guid: it.guid, ...(it.motion ? { motion: it.motion } : {}) };
   });
+
+  // Le Journal de l'accueil (scripts/build-section-pages.js) montre les dernières, peu importe leur date.
+  writeFileSync('data/fil-motions.json', JSON.stringify(retenus, null, 1));
 
   const html = readFileSync(HTML_PATH, 'utf-8');
   const startIdx = html.indexOf(START_MARKER);
@@ -163,7 +198,7 @@ function rss(items) {
     <title>DossierNovaScotia — Quoi de neuf</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/${FEED_URL}" rel="self" type="application/rss+xml"/>
-    <description>Les motions de l’Assemblée législative de la Nouvelle-Écosse : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les motions de l’Assemblée législative de la Nouvelle-Écosse : mises aux voix par vote nominatif, adoptées ou rejetées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${entries}

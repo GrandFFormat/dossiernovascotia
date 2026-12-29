@@ -177,7 +177,7 @@ const translations = {
     'h.trouve':"Trouvez votre député",
     'h.quoideneuf':"Journal",
     'h.quoideneuf.sub':"Ce qui s’est vraiment passé",
-    'quoideneuf.fil':"Les dernières motions à l’Assemblée, de la plus récente à la plus ancienne. « En bref » est notre résumé. Cliquez sur une motion pour voir son texte officiel, en anglais, et sa source.",
+    'quoideneuf.fil':"Les motions mises aux voix par vote nominatif à l’Assemblée, de la plus récente à la plus ancienne. « En bref » est notre résumé. Cliquez sur une motion pour voir son texte officiel, en anglais, et sa source.",
     'h.lexique':"Lexique du jargon parlementaire",
     'h.lexique.sub':"Pour comprendre le reste du site sans avoir fait un cours de science politique",
     'h.personnes':"Qui gravite autour de l'Assemblée",
@@ -203,7 +203,7 @@ const translations = {
     'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Nova Scotia's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Nova Scotia law given Royal Assent in 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
     'signales.avis':"<b>No online petitions in Nova Scotia.</b> The Assembly only accepts paper petitions, tabled by an MLA. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
-    'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The latest motions in the Assembly, newest first. “In short” is our summary. Click a motion to see its official text and its source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
+    'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"Motions put to a recorded vote in the Assembly, newest first. “In short” is our summary. Click a motion to see its official text and its source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
     'nav.votes':"Votes",'nav.quoideneuf':"What's new",'nav.compte':"Account & about",'nav.trouve':"Find your MLA",
     'nav.lexique':"Glossary",'nav.personnes':"Who's involved",'nav.petitions':"Petitions",'nav.apropos':"Where this data comes from",
     'stat.ministres':"Ministers",'stat.projets':"Bills",'stat.votes':"Votes recorded",
@@ -3451,7 +3451,7 @@ function renderNews(){
     <div class="news-item">
       <div class="news-date">${j.label}</div>
       <div class="news-body">${j.items.map(n => n.motion
-        ? `<details class="nb-motion" name="nb-motions"${!enJournal && n === newsItems[0] ? " open" : ""} ontoggle="motionSeule(this)"><summary>${n.motion.bref ? `<span class="nb-motion-tete">${isEn ? n.motion.nomEn : n.motion.nom} <span class="nb-resultat nb-resultat-${/^adoptee/.test(n.motion.statut) ? 'oui' : n.motion.statut === 'rejetee' ? 'non' : 'autre'}">${isEn ? n.motion.resultatEn : n.motion.resultat}</span></span><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${isEn ? n.motion.brefEn : n.motion.bref}` : isEn ? (n.textEn||n.text) : n.text}</summary><div class="nb-motion-corps">${detailMotion(n.motion, isEn)}</div></details>`
+        ? `<details class="nb-motion" name="nb-motions"${!enJournal && n === newsItems[0] ? " open" : ""} ontoggle="motionSeule(this)"><summary>${n.motion.bref ? `<span class="nb-motion-tete">${isEn ? n.motion.nomEn : n.motion.nom} <span class="nb-resultat nb-resultat-${/^adoptee/.test(n.motion.statut) ? 'oui' : n.motion.statut === 'rejetee' ? 'non' : 'autre'}">${isEn ? n.motion.resultatEn : n.motion.resultat}</span>${n.motion.compte ? ` · ${isEn ? n.motion.compteEn : n.motion.compte}` : ''}</span><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${isEn ? n.motion.brefEn : n.motion.bref}` : isEn ? (n.textEn||n.text) : n.text}</summary><div class="nb-motion-corps">${detailMotion(n.motion, isEn)}</div></details>`
         : `<p>${isEn ? (n.textEn||n.text) : n.text}</p>`).join('')}</div>
     </div>
   `).join('') + (hasMore ? `<button class="bill-more" style="margin-top:14px; border:none; cursor:pointer;" onclick="loadMoreNews()">${moreBtn}</button>` : `<div class="no-results">${noMore}</div>`);
@@ -3462,14 +3462,15 @@ function renderNews(){
 function detailMotion(m, isEn){
   const url = isEn ? m.sourceEn : m.sourceFr;
   if(!url) return '';
-  // Alberta : la source est le procès-verbal du jour (Votes and Proceedings, AAAAMMJJ_…_vp.pdf), en anglais seulement.
-  const d = url.match(/\/(\d{4})(\d{2})(\d{2})_\d{4}_\d{2}_vp\.pdf$/i);
-  const quand = d ? new Date(Number(d[1]), Number(d[2]) - 1, Number(d[3])).toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const lien = isEn ? `Official record${quand ? ` of ${quand}` : ''} (PDF)` : `Document officiel${quand ? ` du ${quand.replace(/^1 /, '1er ')}` : ''} (PDF, en anglais)`;
+  // La source est le Hansard du jour (HTML, en anglais seulement). `extrait` : le texte même de la motion n'est pas
+  // au compte rendu ; on cite alors ce qui a été dit en Chambre, et on l'écrit.
+  const quand = m.date ? new Date(m.date + 'T12:00:00').toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 (?!,)/, isEn ? '1 ' : '1er ') : '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const auteur = m.auteur ? `<p class="nb-motion-source">${isEn ? 'Moved by' : 'Proposée par'} ${esc(m.auteur)}</p>` : '';
-  const texte = m.texte ? `<p class="nb-motion-texte" lang="en">${esc(m.texte)}</p>` : '';
-  return `${auteur}${texte}<p class="nb-motion-source">${isEn ? 'Source:' : 'Source :'} <a href="${url}" target="_blank" rel="noopener">${lien}</a></p>`;
+  const etiquette = m.extrait
+    ? (isEn ? 'Said in the House (the transcript does not give the text of the motion):' : 'Dit en Chambre, en anglais (le compte rendu ne donne pas le texte de la motion) :')
+    : (isEn ? 'Official text:' : 'Texte officiel, en anglais :');
+  const texte = m.texte ? `<p class="nb-motion-langue">${etiquette}</p><p class="nb-motion-texte" lang="en">${esc(m.texte).replace(/\n/g, '<br>')}</p>` : '';
+  return `${texte}<p class="nb-motion-source">${isEn ? 'Source:' : 'Source :'} <a href="${esc(url)}" target="_blank" rel="noopener">${isEn ? `Hansard of ${quand}` : `Hansard du ${quand} (en anglais)`} ↗</a></p>`;
 }
 
 // Une seule motion ouverte à la fois, comme les projets de loi (name= le fait déjà dans les navigateurs récents).

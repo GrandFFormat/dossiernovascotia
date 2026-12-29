@@ -4,9 +4,71 @@
     <title>DossierNovaScotia — Quoi de neuf</title>
     <link>https://dossiernovascotia.ca/</link>
     <atom:link href="https://dossiernovascotia.ca/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Les motions de l’Assemblée législative de la Nouvelle-Écosse : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les motions de l’Assemblée législative de la Nouvelle-Écosse : mises aux voix par vote nominatif, adoptées ou rejetées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>Tue, 29 Dec 2026 15:00:00 GMT</lastBuildDate>
-
+    <item>
+      <title>Motion, adoptée (39 pour, 11 contre) : Mettre fin au débat sur le projet de loi 198 en troisième lecture et passer au vote.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26apr02#HPage4564</link>
+      <guid isPermaLink="false">vote-2026-04-02-HPage4564</guid>
+      <pubDate>Thu, 02 Apr 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (39 pour, 11 contre) : Mettre fin au débat sur le projet de loi 198 en troisième lecture et passer au vote.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (36 pour, 0 contre) : Prolonger les heures de séance jusqu’à 23 h 59 les 26, 27 et 30 mars.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar26#HPage4176</link>
+      <guid isPermaLink="false">vote-2026-03-26-HPage4176</guid>
+      <pubDate>Thu, 26 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (36 pour, 0 contre) : Prolonger les heures de séance jusqu’à 23 h 59 les 26, 27 et 30 mars.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (39 pour, 13 contre) : Accepter le rapport du comité plénier qui a étudié les crédits, c’est-à-dire les dépenses prévues au budget.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar24#HPage4040</link>
+      <guid isPermaLink="false">vote-2026-03-24-HPage4040</guid>
+      <pubDate>Tue, 24 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (39 pour, 13 contre) : Accepter le rapport du comité plénier qui a étudié les crédits, c’est-à-dire les dépenses prévues au budget.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (32 pour, 13 contre) : Mettre fin au débat sur le projet de loi 198 en deuxième lecture et passer au vote.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar13#HPage3936</link>
+      <guid isPermaLink="false">vote-2026-03-13-HPage3936</guid>
+      <pubDate>Fri, 13 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (32 pour, 13 contre) : Mettre fin au débat sur le projet de loi 198 en deuxième lecture et passer au vote.</description>
+    </item>
+    <item>
+      <title>Amendement au projet de loi 198, rejeté (9 pour, 27 contre) : Retirer le projet de loi 198, qui met en œuvre des mesures du budget 2026-2027, au lieu de l’étudier en deuxième lecture.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar11#HPage3684</link>
+      <guid isPermaLink="false">vote-2026-03-11-HPage3684</guid>
+      <pubDate>Wed, 11 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Amendement au projet de loi 198, rejeté (9 pour, 27 contre) : Retirer le projet de loi 198, qui met en œuvre des mesures du budget 2026-2027, au lieu de l’étudier en deuxième lecture.</description>
+    </item>
+    <item>
+      <title>Motion, adoptée (38 pour, 10 contre) : Faire siéger l’Assemblée de 11 h à 23 h 59 le 10 mars, au lieu de 13 h à 18 h.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26mar09#HPage3347</link>
+      <guid isPermaLink="false">vote-2026-03-09-HPage3347</guid>
+      <pubDate>Mon, 09 Mar 2026 15:30:00 GMT</pubDate>
+      <description>Motion, adoptée (38 pour, 10 contre) : Faire siéger l’Assemblée de 11 h à 23 h 59 le 10 mars, au lieu de 13 h à 18 h.</description>
+    </item>
+    <item>
+      <title>Résolution 5, adoptée (40 pour, 12 contre) : Changer les règles de l’Assemblée pour que le gouvernement puisse limiter la durée des débats et que le comité qui entend le public sur les projets de loi ne puisse plus les modifier.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25feb26#HPage595</link>
+      <guid isPermaLink="false">vote-2025-02-26-HPage595</guid>
+      <pubDate>Wed, 26 Feb 2025 15:30:00 GMT</pubDate>
+      <description>Résolution 5, adoptée (40 pour, 12 contre) : Changer les règles de l’Assemblée pour que le gouvernement puisse limiter la durée des débats et que le comité qui entend le public sur les projets de loi ne puisse plus les modifier.</description>
+    </item>
+    <item>
+      <title>Amendement à la résolution 5, rejeté (12 pour, 40 contre) : Garder le Comité de modification des lois (Law Amendments Committee) au lieu de le remplacer par un comité qui ne peut pas modifier les projets de loi.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25feb26#HPage594</link>
+      <guid isPermaLink="false">vote-2025-02-26-HPage594</guid>
+      <pubDate>Wed, 26 Feb 2025 15:30:00 GMT</pubDate>
+      <description>Amendement à la résolution 5, rejeté (12 pour, 40 contre) : Garder le Comité de modification des lois (Law Amendments Committee) au lieu de le remplacer par un comité qui ne peut pas modifier les projets de loi.</description>
+    </item>
+    <item>
+      <title>Amendement à la résolution 5, rejeté (12 pour, 40 contre) : Modifier la partie de la résolution 5 qui permettrait au gouvernement de limiter la durée des débats.</title>
+      <link>https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_25feb26#HPage582</link>
+      <guid isPermaLink="false">vote-2025-02-26-HPage582</guid>
+      <pubDate>Wed, 26 Feb 2025 15:30:00 GMT</pubDate>
+      <description>Amendement à la résolution 5, rejeté (12 pour, 40 contre) : Modifier la partie de la résolution 5 qui permettrait au gouvernement de limiter la durée des débats.</description>
+    </item>
   </channel>
 </rss>
