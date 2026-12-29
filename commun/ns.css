@@ -1202,3 +1202,111 @@ html[lang="en"] #view-apercu .hero-row > .hero-cta-ligne:hover{background:#1B449
   html[lang="en"] #view-apercu .hero-manifesto p{color:var(--ink);}
   html[lang="en"] #view-apercu .hero-manifesto p b{color:var(--gold);}
 }
+
+/* ==== ACCUEIL À LA FAÇON DE LA C.-B. (Martin, 28 déc. 2026) ====
+   Le titre dans une colonne mince à gauche, le contenu à droite ; le fil en frise. Les deux langues ; html[lang] garde
+   le poids des règles par langue plus haut. Porté de DossierAlberta : même bloc sur les sites de ce design. */
+.nb-kicker{display:none;}
+html[lang] #view-apercu .nb-kicker{display:block; margin:0 0 10px; font-family:var(--nb-titre); font-weight:600; font-size:15px; line-height:1.2; letter-spacing:.13em; text-transform:uppercase; color:var(--nb-rouge-encre);}
+html[lang] .nb-recents{grid-template-columns:minmax(0,1fr); gap:40px; padding:64px 0 0;}
+html[lang] #view-apercu .nb-recents .section-head h2{font-size:clamp(28px,3.4vw,40px); line-height:.95; letter-spacing:0;}
+html[lang] .nb-recents-cote{grid-template-columns:repeat(2, minmax(0,1fr));}
+html[lang] #band-actu .actu-grid{padding:64px 0;}
+html[lang] #band-actu .actu-grid > div{grid-template-columns:minmax(0,1fr) minmax(0,3fr);}
+html[lang] #band-actu .section-head h2{margin:0 0 10px; font-family:var(--nb-titre); font-size:15px; line-height:1.2; letter-spacing:.13em; color:var(--nb-rouge-encre);}
+html[lang] #band-actu .section-head .sub{font-size:clamp(28px,3.4vw,40px); line-height:.95; letter-spacing:0; color:var(--ink);}
+html[lang] #band-actu .nb-fil{margin:14px 0 0; line-height:1.6; color:var(--slate); opacity:1;}
+html[lang] #body-quoideneuf{min-width:0; padding-left:40px; border-left:1px solid var(--ink);}
+html[lang] #band-actu .news-item{position:relative; display:block; padding:0 0 26px; border:0;}
+html[lang] #band-actu .news-item::before{content:''; position:absolute; left:-47px; top:3px; width:13px; height:13px; box-sizing:border-box; border-radius:50% !important; background:var(--card); border:1px solid var(--ink);}
+html[lang] #band-actu .news-item:first-child::before{background:var(--nb-rouge-encre);}
+html[lang] #band-actu .news-date{margin:0 0 6px; font-size:15px; color:var(--nb-rouge-encre);}
+html[lang] #band-actu :is(.news-body p, .nb-motion summary, .nb-motion-corps, .nb-motion-corps p){color:var(--ink);}
+html[lang] #band-actu .nb-motion summary::before{color:var(--nb-rouge-encre);}
+html[lang] #band-actu .nb-motion summary:focus-visible{outline-color:var(--nb-rouge-encre);}
+html[lang] #band-actu .nb-motion-corps p.nb-motion-source{background:var(--nb-surligne, var(--nb-jaune)); color:var(--ink);}
+html[lang] #band-actu .nb-motion-source a{color:inherit;}
+html[lang] #band-actu :is(.no-results, .bill-more){color:var(--slate);}
+@media (max-width:900px){
+  html[lang] #band-actu .actu-grid > div{display:block;}
+  html[lang] #view-apercu .nb-recents{padding-top:40px;}
+  html[lang] #body-quoideneuf{margin-top:24px;}
+  html[lang] #band-actu .actu-grid{padding:40px 0;}
+}
+@media (max-width:640px){
+  html[lang] .nb-recents-cote{grid-template-columns:minmax(0,1fr);}
+  html[lang] #body-quoideneuf{padding-left:26px;}
+  html[lang] #band-actu .news-item::before{left:-33px;}
+}
+/* La mission : le bout de phrase et « ce site » surlignés, comme sur DossierBC (Martin, 28 déc. 2026). */
+html[lang] #band-mission .mission-statement{line-height:1.12;}
+html[lang] #band-mission .mission-statement .hl{background:var(--nb-surligne, var(--nb-jaune)); color:var(--ink); padding:0 .12em; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+html[lang] #band-mission .compare-col:last-child .tag{display:inline-block; background:var(--nb-surligne, var(--nb-jaune)); color:var(--ink); padding:2px 6px;}
+/* L'ordre de la C.-B. (Martin, 28 déc. 2026) : projets récents, Journal, puis les deux boîtes. Les
+   « plus consultés » ne sont plus montrés. */
+html[lang] #view-apercu #band-challenged{display:none;}
+@media (max-width:900px){ html[lang] #view-apercu.active{display:flex; flex-direction:column;} }
+html[lang] #view-apercu .nb-recents{display:contents;}
+html[lang] #view-apercu .nb-recents-projets{order:11; grid-column:1 / -1; padding-top:64px;}
+html[lang] #view-apercu #band-actu{order:12;}
+html[lang] #view-apercu .nb-recents-cote{order:13; grid-column:1 / -1;}
+html[lang] #view-apercu #band-mission{order:14;}
+@media (max-width:900px){ html[lang] #view-apercu .nb-recents-projets{padding-top:40px;} }
+/* « Récemment actifs » en trois cartes sur toute la largeur (Martin, 28 déc. 2026). */
+.nb-agir.nb-agir-recents, #view-apercu .nb-agir.nb-agir-recents{display:none;}
+html[lang] #view-apercu .nb-agir.nb-agir-recents{display:flex;}
+html[lang] .nb-recents-sub{font-size:13px; line-height:1.5; margin:0 0 18px;}
+html[lang] #apercuBills.ch-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;}
+html[lang] #apercuBills a.ch-title{color:var(--ink); text-decoration:none;}
+html[lang] #apercuBills a.ch-title:hover{text-decoration:underline;}
+html[lang] .nb-recents-source{margin-top:8px;}
+@media (max-width:900px){ html[lang] #apercuBills.ch-grid{grid-template-columns:minmax(0,1fr);} }
+.nb-recents-outils{display:flex; align-items:center; gap:18px; flex:none;}
+.nb-pager{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--slate); white-space:nowrap;}
+.nb-pager[hidden]{display:none;}
+.nb-pager span{margin-right:6px;}
+.nb-pager button{width:36px; height:36px; padding:0 0 3px; border:1px solid var(--nb-filet); background:var(--card); color:var(--nb-rouge-encre); font-size:24px; line-height:1; cursor:pointer;}
+.nb-pager button:hover{background:var(--nb-rouge); color:#fff;}
+html[lang] #view-apercu .nb-recents .section-head{align-items:flex-end;}
+@media (max-width:640px){ html[lang] #view-apercu .nb-recents .section-head{flex-wrap:wrap; gap:12px;} html[lang] .nb-recents-outils{width:100%; flex-direction:row-reverse; justify-content:space-between;} }
+html[lang] #view-apercu #band-actu{background:transparent; color:var(--ink);}
+/* Texte foncé sur le surligneur, dans les deux langues et les deux thèmes. */
+html[lang] #band-actu .nb-motion-corps p.nb-motion-source{color:#1d1f20;}
+html[lang] #band-mission :is(.mission-statement .hl, .compare-col:last-child .tag){color:#1d1f20;}
+#band-actu .nb-motion-corps p.nb-motion-langue{margin:8px 0 2px; font-size:12.5px; color:var(--slate);}
+/* Les cartes gardent la même hauteur d'une page à l'autre : la place du plus long texte est toujours
+   réservée (Martin, 28 déc. 2026). Rien n'est coupé : reserverHauteurRecents() (dq.js) mesure tous les
+   projets de la liste et pose les deux hauteurs ; les valeurs d'ici servent avant le script. */
+html[lang] #view-apercu #apercuBills .sur-titre-officiel{line-height:1.4; min-height:var(--recents-officiel, 2.8em); -webkit-line-clamp:none;}
+html[lang] #view-apercu #apercuBills .ch-title{line-height:1.4; min-height:var(--recents-titre, 7em); -webkit-line-clamp:none;}
+#band-actu .nb-motion-tete{display:block; font-size:13px; color:var(--slate);}
+#band-actu .nb-motion .enbref-tag{color:var(--nb-rouge-encre);}
+/* Le résultat d'une motion en pastille : verte adoptée, rouge rejetée, grise pour le reste. Le mot reste
+   écrit : la couleur seule ne dit rien à qui ne la voit pas (Martin, 28 déc. 2026). */
+#band-actu .nb-motion-tete{margin-bottom:3px;}
+.nb-resultat{display:inline-block; margin-left:4px; padding:1px 7px; font-size:12px; font-weight:700; line-height:1.45; background:#e4e5e8; color:#33363b;}
+.nb-resultat-oui{background:#d3ecdc; color:#14532b;}
+.nb-resultat-non{background:#f9d9dd; color:#8c1526;}
+html[data-theme="dark"] .nb-resultat{background:#44464a; color:#f0f0f1;}
+html[data-theme="dark"] .nb-resultat-oui{background:#1c5a34; color:#e2f6e9;}
+html[data-theme="dark"] .nb-resultat-non{background:#7d1c2c; color:#ffe6ea;}
+/* Motions en plus gros caractères (Martin, 28 déc. 2026) : la phrase à 18 px, le reste suit. */
+html[lang] #band-actu .nb-motion summary{font-size:18px; line-height:1.5; padding-left:22px;}
+html[lang] #band-actu .nb-motion + .nb-motion{margin-top:16px;}
+html[lang] #band-actu .nb-motion-tete{font-size:15px;}
+html[lang] #band-actu .nb-resultat{font-size:14px;}
+html[lang] #band-actu .nb-motion .enbref-tag{font-size:15px;}
+html[lang] #band-actu .news-date{font-size:17px;}
+html[lang] #band-actu .nb-motion-corps{margin-left:22px;}
+html[lang] #band-actu .nb-motion-corps p{font-size:16px;}
+html[lang] #band-actu .nb-motion-corps p:is(.nb-motion-langue, .nb-motion-source){font-size:14.5px;}
+@media (max-width:640px){ html[lang] #band-actu .nb-motion summary{font-size:17px;} }
+/* Même chose dans les cartes « Récemment actifs » (Martin, 28 déc. 2026). */
+html[lang] #view-apercu #apercuBills .ch-title{font-size:17.5px;}
+html[lang] #view-apercu #apercuBills .enbref-tag{font-size:14px;}
+html[lang] #view-apercu #apercuBills .sur-titre-officiel{font-size:14px;}
+html[lang] #view-apercu #apercuBills .sur-titre-langue{font-size:13px;}
+html[lang] #view-apercu #apercuBills .ch-stage{font-size:13.5px;}
+html[lang] #view-apercu #apercuBills .ch-share :is(span, button){font-size:14px;}
+/* Sans Journal (aucune motion publiée), les deux boîtes gardent leur distance avec les cartes. */
+html[lang] #view-apercu:not(:has(#band-actu:not([hidden]))) .nb-recents-cote{margin-top:44px;}

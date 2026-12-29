@@ -112,7 +112,7 @@
      (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/ns.css">
 </head>
-<body data-page="apercu" data-donnees="newsItems,petitions,apercuBills,deputesRaw,stats" class="lang-en">
+<body data-page="apercu" data-donnees="newsItems,journalAccueil,petitions,apercuBills,deputesRaw,stats" class="lang-en">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Skip to content</a>
 
 <!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
@@ -316,9 +316,17 @@ function goToFederal(evt){
     <div class="nb-recents-projets">
     <div class="section-head" id="sec-projets-recents">
       <div>
-        <h2 data-i18n="h.billsrecent">Recently active bills</h2>
+        <div class="nb-kicker" data-i18n="kicker.projets">Bills</div>
+        <h2 data-i18n="h.billsrecent">Recently active in the Assembly</h2>
       </div>
-      <a class="nb-voir-tout" href="/en/bills" data-i18n="apercu.voirtout">See all →</a>
+      <div class="nb-recents-outils">
+        <div class="nb-pager" id="recentsPager" hidden="">
+          <span id="recentsRang" aria-live="polite"></span>
+          <button type="button" onclick="pagerRecents(-1)" aria-label="Projets précédents">‹</button>
+          <button type="button" onclick="pagerRecents(1)" aria-label="Projets suivants">›</button>
+        </div>
+        <a class="nb-voir-tout" href="/en/bills" data-i18n="apercu.voirtout">See all →</a>
+      </div>
     </div>
     <div class="nb-recents-sub" data-i18n="apercu.recent.sub">Click a bill to see its stage, the votes and its plain-language summary.</div>
     <div id="body-projets-recents">
@@ -333,6 +341,7 @@ function goToFederal(evt){
       <p class="pr-note">Official source: <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.</p>
     </div>
     </div>
+    <p class="nb-agir nb-agir-recents"><span data-i18n="signales.agir">To act officially:</span> <a href="/en/ministers" data-i18n="signales.depute">write to your MLA</a></p>
     <p class="nb-recents-source" data-i18n="apercu.source">Official source: <a href="https://nslegislature.ca/" target="_blank" rel="noopener">nslegislature.ca</a></p>
     </div>
 
@@ -374,12 +383,12 @@ function goToFederal(evt){
     <div>
     <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
          abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">What's new</h2><div class="sub" data-i18n="h.quoideneuf.sub">The latest motions in the Assembly</div><p class="nb-fil" data-i18n="quoideneuf.fil">The last 2 weeks, newest first. Click a motion to see its official source.</p></div></div>
+    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">What actually happened</div><p class="nb-fil" data-i18n="quoideneuf.fil">The latest motions in the Assembly, newest first. “In short” is our summary. Click a motion to see its official text and its source.</p></div></div>
 
     <div id="body-quoideneuf">
     <div id="newsList"></div>
     <div class="prerendu" data-prerendu="newsItems">
-      <ul aria-label="What’s new at the House of Assembly">
+      <ul aria-label="Journal of the House of Assembly">
 
       </ul>
       <p class="pr-note">Official source: <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.</p>
